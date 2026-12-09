@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import {
+  Cormorant_Garamond,
+  Playfair_Display,
+  Plus_Jakarta_Sans,
+  Raleway,
+  Spline_Sans_Mono,
+} from "next/font/google";
 import "./globals.css";
 import { getWeddingConfig } from "@/lib/supabase/repository";
 
@@ -14,6 +20,25 @@ const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
+});
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-playfair",
+});
+
+const raleway = Raleway({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-raleway",
+});
+
+const splineMono = Spline_Sans_Mono({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  variable: "--font-spline-mono",
 });
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -32,7 +57,7 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${cormorant.variable} ${jakarta.variable} antialiased`}
+      className={`${cormorant.variable} ${jakarta.variable} ${playfair.variable} ${raleway.variable} ${splineMono.variable} antialiased`}
     >
       <body className="min-h-screen bg-[#FAF7F2] text-[#222624] selection:bg-[#C5A059]/30 selection:text-[#243830]">
         {children}

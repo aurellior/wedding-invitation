@@ -39,8 +39,8 @@ export default function GiftSection({
   };
 
   return (
-    <section id="hadiah" className="relative py-20 px-4 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-5xl">
+    <section id="hadiah" className="relative py-16 px-4">
+      <div className="mx-auto">
         {/* Heading */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -53,7 +53,7 @@ export default function GiftSection({
             <Sparkles className="h-3.5 w-3.5 text-[#C5A059]" />
             Amplop Digital &amp; Tanda Kasih
           </span>
-          <h2 className="mt-4 font-serif-luxury text-4xl font-semibold text-[#1C2B24] sm:text-5xl">
+          <h2 className="mt-4 font-serif-luxury text-4xl font-semibold text-[#1C2B24]">
             Tanda Kasih Pernikahan
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#4A6358]">
@@ -64,7 +64,7 @@ export default function GiftSection({
         </motion.div>
 
         {/* Bank Account Priority Cards */}
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="mt-10 grid grid-cols-1 gap-5">
           {config.gifts.accounts.map(
             (account: BankAccount, idx: number) => {
               const isCopied = copiedId === account.id;
@@ -75,7 +75,7 @@ export default function GiftSection({
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: idx * 0.12 }}
-                  className="relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[#C5A059]/45 bg-gradient-to-br from-[#1C2B24] via-[#243830] to-[#1C2B24] p-7 text-[#FAF7F2] shadow-xl sm:p-8"
+                  className="relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[#C5A059]/45 bg-gradient-to-br from-[#1C2B24] via-[#243830] to-[#1C2B24] p-6 text-[#FAF7F2] shadow-xl"
                 >
                   {/* Subtle Gold Glow */}
                   <div className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-[#C5A059]/15 blur-2xl" />
@@ -98,7 +98,7 @@ export default function GiftSection({
                     <p className="text-[11px] uppercase tracking-[0.2em] text-[#FAF7F2]/65">
                       Nomor Rekening
                     </p>
-                    <p className="mt-1.5 font-mono text-2xl font-semibold tracking-[0.16em] text-[#E5D1A7] sm:text-3xl">
+                    <p className="mt-1.5 font-mono text-2xl font-semibold tracking-[0.16em] text-[#E5D1A7]">
                       {account.accountNumber}
                     </p>
                     <p className="mt-2 text-sm font-medium text-[#FAF7F2]">

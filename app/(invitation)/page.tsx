@@ -98,7 +98,7 @@ export default async function InvitationPage({
       config={config}
     >
       {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden border-b border-[#C5A059]/25 bg-gradient-to-b from-[#1C2B24] via-[#243830] to-[#1C2B24] px-4 py-24 text-center text-[#FAF7F2] sm:px-6 sm:py-32">
+      <section className="relative overflow-hidden border-b border-[#C5A059]/25 bg-gradient-to-b from-[#1C2B24] via-[#243830] to-[#1C2B24] px-4 py-20 text-center text-[#FAF7F2]">
         {/* Radial Botanical & Gold Ambience */}
         <div
           aria-hidden="true"
@@ -114,7 +114,7 @@ export default async function InvitationPage({
             <span>The Wedding Of</span>
           </div>
 
-          <h1 className="mt-6 font-serif-luxury text-6xl font-normal tracking-wide text-[#FAF7F2] sm:text-7xl md:text-8xl">
+          <h1 className="mt-6 font-serif-luxury text-5xl font-normal tracking-wide text-[#FAF7F2]">
             {config.couple.groom.nickname}{" "}
             <span className="font-serif-luxury italic text-[#C5A059]">
               &amp;
@@ -135,15 +135,15 @@ export default async function InvitationPage({
           </div>
 
           {/* Sacred Quote Card */}
-          <div className="mx-auto mt-12 max-w-2xl rounded-3xl border border-[#C5A059]/35 bg-[#FAF7F2]/95 p-7 text-[#222624] shadow-2xl sm:p-10">
+          <div className="mx-auto mt-10 rounded-3xl border border-[#C5A059]/35 bg-[#FAF7F2]/95 p-6 text-[#222624] shadow-2xl">
             <p
               dir="rtl"
               lang="ar"
-              className="font-serif-luxury text-2xl leading-loose text-[#1C2B24] sm:text-3xl"
+              className="font-serif-luxury text-2xl leading-loose text-[#1C2B24]"
             >
               {config.quote.arabic}
             </p>
-            <p className="mt-4 text-xs italic leading-relaxed text-[#4A6358] sm:text-sm">
+            <p className="mt-4 text-xs italic leading-relaxed text-[#4A6358]">
               &ldquo;{config.quote.translation}&rdquo;
             </p>
             <p className="mt-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#243830]">
@@ -156,16 +156,16 @@ export default async function InvitationPage({
       {/* 2. BRIDE & GROOM PROFILE SECTION */}
       <section
         id="mempelai"
-        className="relative overflow-hidden py-20 px-4 sm:px-6 lg:px-8"
+        className="relative overflow-hidden py-16 px-4"
       >
-        <div className="mx-auto max-w-5xl">
+        <div className="mx-auto">
           <div className="text-center">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#C5A059]/40 bg-[#F2ECE1] px-4 py-1 text-[11px] font-medium uppercase tracking-[0.25em] text-[#243830]">
               <Sparkles className="h-3.5 w-3.5 text-[#C5A059]" />
               Assalamu&apos;alaikum Wr. Wb.
             </span>
 
-            <h2 className="mt-4 font-serif-luxury text-4xl font-semibold text-[#1C2B24] sm:text-5xl">
+            <h2 className="mt-4 font-serif-luxury text-4xl font-semibold text-[#1C2B24]">
               Mempelai yang Berbahagia
             </h2>
 
@@ -176,9 +176,9 @@ export default async function InvitationPage({
             </p>
           </div>
 
-          <div className="mt-14 grid grid-cols-1 items-stretch gap-8 md:grid-cols-11">
+          <div className="mt-10 grid grid-cols-1 items-stretch gap-6">
             {/* Groom Card */}
-            <div className="flex flex-col items-center justify-between rounded-3xl border border-[#C5A059]/40 bg-[#FAF7F2] p-8 text-center shadow-[0_14px_40px_rgba(36,56,48,0.06)] md:col-span-5">
+            <div className="flex flex-col items-center justify-between rounded-3xl border border-[#C5A059]/40 bg-[#FAF7F2] p-7 text-center shadow-[0_14px_40px_rgba(36,56,48,0.06)]">
               <div className="flex flex-col items-center">
                 {/* Botanical Monogram Portrait Frame */}
                 <div className="relative mb-6 flex h-32 w-32 items-center justify-center rounded-full border-2 border-[#C5A059] bg-gradient-to-b from-[#243830] to-[#1C2B24] shadow-lg">
@@ -207,14 +207,14 @@ export default async function InvitationPage({
             </div>
 
             {/* Center Heart Divider */}
-            <div className="flex items-center justify-center md:col-span-1">
+            <div className="flex items-center justify-center">
               <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[#C5A059]/45 bg-[#243830] text-[#E5D1A7] shadow-md">
                 <Heart className="h-6 w-6 fill-[#C5A059] text-[#C5A059]" />
               </div>
             </div>
 
             {/* Bride Card */}
-            <div className="flex flex-col items-center justify-between rounded-3xl border border-[#C5A059]/40 bg-[#FAF7F2] p-8 text-center shadow-[0_14px_40px_rgba(36,56,48,0.06)] md:col-span-5">
+            <div className="flex flex-col items-center justify-between rounded-3xl border border-[#C5A059]/40 bg-[#FAF7F2] p-7 text-center shadow-[0_14px_40px_rgba(36,56,48,0.06)]">
               <div className="flex flex-col items-center">
                 {/* Botanical Monogram Portrait Frame */}
                 <div className="relative mb-6 flex h-32 w-32 items-center justify-center rounded-full border-2 border-[#C5A059] bg-gradient-to-b from-[#243830] to-[#1C2B24] shadow-lg">
@@ -267,19 +267,19 @@ export default async function InvitationPage({
       <GiftSection config={config} />
 
       {/* 7. CLOSING THANK YOU & FOOTER */}
-      <footer className="relative overflow-hidden border-t border-[#C5A059]/35 bg-[#1C2B24] px-4 pb-28 pt-20 text-center text-[#FAF7F2] sm:px-6">
-        <div className="mx-auto max-w-2xl">
+      <footer className="relative overflow-hidden border-t border-[#C5A059]/35 bg-[#1C2B24] px-4 pb-28 pt-16 text-center text-[#FAF7F2]">
+        <div className="mx-auto">
           <p className="text-xs uppercase tracking-[0.28em] text-[#E5D1A7]">
             Ungkapan Terima Kasih
           </p>
 
-          <h2 className="mt-4 font-serif-luxury text-4xl font-normal text-[#FAF7F2] sm:text-5xl">
+          <h2 className="mt-4 font-serif-luxury text-4xl font-normal text-[#FAF7F2]">
             {config.couple.groom.nickname}{" "}
             <span className="italic text-[#C5A059]">&amp;</span>{" "}
             {config.couple.bride.nickname}
           </h2>
 
-          <p className="mt-4 text-xs leading-relaxed text-[#FAF7F2]/80 sm:text-sm">
+          <p className="mt-4 text-xs leading-relaxed text-[#FAF7F2]/80">
             Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila
             Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu kepada
             kedua mempelai. Atas kehadiran dan doa restunya, kami ucapkan terima

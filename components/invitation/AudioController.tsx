@@ -275,11 +275,12 @@ export default function AudioController({
         }}
       />
 
-      <div
-        className="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-2"
-        onMouseEnter={() => setShowTooltip(true)}
-        onMouseLeave={() => setShowTooltip(false)}
-      >
+      <div className="pointer-events-none fixed bottom-5 left-1/2 z-40 flex w-full max-w-md -translate-x-1/2 justify-end px-4">
+        <div
+          className="pointer-events-auto flex flex-col items-end gap-2"
+          onMouseEnter={() => setShowTooltip(true)}
+          onMouseLeave={() => setShowTooltip(false)}
+        >
         <AnimatePresence>
           {showTooltip && (
             <motion.div
@@ -337,6 +338,7 @@ export default function AudioController({
               {isPlaying ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
             </span>
           </button>
+        </div>
         </div>
       </div>
     </>

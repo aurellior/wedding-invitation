@@ -172,8 +172,8 @@ export default function RsvpForm({
   };
 
   return (
-    <section id="rsvp" className="relative py-20 px-4 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-3xl">
+    <section id="rsvp" className="relative py-16 px-4">
+      <div className="mx-auto">
         {/* Heading */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -186,7 +186,7 @@ export default function RsvpForm({
             <Sparkles className="h-3.5 w-3.5 text-[#C5A059]" />
             Konfirmasi Kehadiran
           </span>
-          <h2 className="mt-4 font-serif-luxury text-4xl font-semibold text-[#1C2B24] sm:text-5xl">
+          <h2 className="mt-4 font-serif-luxury text-4xl font-semibold text-[#1C2B24]">
             RSVP Kehadiran
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#4A6358]">
@@ -201,7 +201,7 @@ export default function RsvpForm({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, delay: 0.1 }}
-          className="mt-10 overflow-hidden rounded-3xl border border-[#C5A059]/40 bg-[#FAF7F2] p-6 shadow-[0_16px_50px_rgba(36,56,48,0.08)] sm:p-10"
+          className="mt-10 overflow-hidden rounded-3xl border border-[#C5A059]/40 bg-[#FAF7F2] p-6 shadow-[0_16px_50px_rgba(36,56,48,0.08)]"
         >
           {registeredGuest ? (
             <>
@@ -295,7 +295,7 @@ export default function RsvpForm({
                   <span className="block text-xs font-semibold uppercase tracking-wider text-[#243830]">
                     Konfirmasi Kehadiran
                   </span>
-                  <div className="mt-2.5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  <div className="mt-2.5 grid grid-cols-1 gap-3">
                     {ATTENDANCE_OPTIONS.map((option) => {
                       const isSelected = attendanceStatus === option.value;
                       return (
@@ -449,11 +449,11 @@ export default function RsvpForm({
                 <Lock className="h-6 w-6 text-[#C5A059]" />
               </div>
 
-              <h3 className="mt-4 font-serif-luxury text-2xl font-semibold text-[#1C2B24] sm:text-3xl">
+              <h3 className="mt-4 font-serif-luxury text-2xl font-semibold text-[#1C2B24]">
                 Konfirmasi Kehadiran Khusus Tamu Terdaftar
               </h3>
 
-              <p className="mx-auto mt-2.5 max-w-lg text-xs leading-relaxed text-[#4A6358] sm:text-sm">
+              <p className="mx-auto mt-2.5 text-xs leading-relaxed text-[#4A6358]">
                 Formulir konfirmasi kehadiran (RSVP) ini terhubung langsung
                 dengan daftar tamu resmi mempelai. Silakan akses halaman
                 undangan melalui tautan personal yang telah kami kirimkan kepada

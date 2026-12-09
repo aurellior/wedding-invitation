@@ -173,9 +173,9 @@ export default function WishWall({
   return (
     <section
       id="ucapan"
-      className="relative bg-[#F2ECE1]/70 py-20 px-4 sm:px-6 lg:px-8"
+      className="relative bg-[#F2ECE1]/70 py-16 px-4"
     >
-      <div className="mx-auto max-w-5xl">
+      <div className="mx-auto">
         {/* Heading */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -188,7 +188,7 @@ export default function WishWall({
             <Sparkles className="h-3.5 w-3.5 text-[#C5A059]" />
             Untaian Doa &amp; Harapan
           </span>
-          <h2 className="mt-4 font-serif-luxury text-4xl font-semibold text-[#1C2B24] sm:text-5xl">
+          <h2 className="mt-4 font-serif-luxury text-4xl font-semibold text-[#1C2B24]">
             Ucapan &amp; Doa Restu
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#4A6358]">
@@ -197,16 +197,15 @@ export default function WishWall({
           </p>
         </motion.div>
 
-        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Left Column: Wish Submission Form */}
+        <div className="mt-10 grid grid-cols-1 gap-6">
+          {/* Wish Submission Form */}
           <motion.div
-            initial={{ opacity: 0, x: -16 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
-            className="lg:col-span-5"
           >
-            <div className="rounded-3xl border border-[#C5A059]/40 bg-[#FAF7F2] p-6 shadow-md sm:p-8">
+            <div className="rounded-3xl border border-[#C5A059]/40 bg-[#FAF7F2] p-5 shadow-md">
               <div className="flex items-center gap-2.5 border-b border-[#C5A059]/25 pb-4">
                 <MessageSquareHeart className="h-5 w-5 text-[#C5A059]" />
                 <h3 className="font-serif-luxury text-2xl font-semibold text-[#1C2B24]">
@@ -312,15 +311,14 @@ export default function WishWall({
             </div>
           </motion.div>
 
-          {/* Right Column: Live Scrollable Feed */}
+          {/* Live Scrollable Feed */}
           <motion.div
-            initial={{ opacity: 0, x: 16 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
-            className="lg:col-span-7"
           >
-            <div className="flex h-full flex-col rounded-3xl border border-[#C5A059]/40 bg-[#FAF7F2] p-6 shadow-md sm:p-8">
+            <div className="flex h-full flex-col rounded-3xl border border-[#C5A059]/40 bg-[#FAF7F2] p-5 shadow-md">
               <div className="flex items-center justify-between border-b border-[#C5A059]/25 pb-4">
                 <div>
                   <h3 className="font-serif-luxury text-2xl font-semibold text-[#1C2B24]">
@@ -358,7 +356,7 @@ export default function WishWall({
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <h4
-                              className="max-w-[180px] truncate text-sm font-semibold text-[#1C2B24] sm:max-w-[240px]"
+                              className="max-w-[180px] truncate text-sm font-semibold text-[#1C2B24]"
                               title={wish.sender_name}
                             >
                               {truncateText(wish.sender_name, 20)}
@@ -373,7 +371,7 @@ export default function WishWall({
                             </div>
                           </div>
 
-                          <p className="mt-2 text-xs leading-relaxed text-[#222624] sm:text-sm">
+                          <p className="mt-2 text-xs leading-relaxed text-[#222624]">
                             {wish.message}
                           </p>
 

@@ -73,9 +73,9 @@ export default function EventSchedule({
   return (
     <section
       id="acara"
-      className="relative overflow-hidden bg-[#F2ECE1]/70 py-20 px-4 sm:px-6 lg:px-8"
+      className="relative overflow-hidden bg-[#F2ECE1]/70 py-16 px-4"
     >
-      <div className="mx-auto max-w-5xl">
+      <div className="mx-auto">
         {/* Section Heading */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -88,7 +88,7 @@ export default function EventSchedule({
             <Sparkles className="h-3.5 w-3.5 text-[#C5A059]" />
             Rangkaian Acara
           </span>
-          <h2 className="mt-4 font-serif-luxury text-4xl font-semibold text-[#1C2B24] sm:text-5xl">
+          <h2 className="mt-4 font-serif-luxury text-4xl font-semibold text-[#1C2B24]">
             Waktu &amp; Tempat Bahagia
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#4A6358]">
@@ -103,22 +103,22 @@ export default function EventSchedule({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, delay: 0.1 }}
-          className="mx-auto mt-10 max-w-3xl rounded-3xl border border-[#C5A059]/35 bg-[#1C2B24] p-6 text-[#FAF7F2] shadow-xl sm:p-8"
+          className="mx-auto mt-10 rounded-3xl border border-[#C5A059]/35 bg-[#1C2B24] p-5 text-[#FAF7F2] shadow-xl"
         >
           <p className="text-center text-xs uppercase tracking-[0.28em] text-[#E5D1A7]">
             Menuju Hari Bahagia • {config.couple.weddingDateDisplay}
           </p>
 
-          <div className="mt-5 grid grid-cols-4 gap-3 sm:gap-5">
+          <div className="mt-5 grid grid-cols-4 gap-2.5">
             {countdownItems.map((item) => (
               <div
                 key={item.label}
-                className="flex flex-col items-center justify-center rounded-2xl border border-[#C5A059]/30 bg-[#243830]/90 px-2 py-4 text-center shadow-inner sm:py-5"
+                className="flex flex-col items-center justify-center rounded-2xl border border-[#C5A059]/30 bg-[#243830]/90 px-2 py-4 text-center shadow-inner"
               >
-                <span className="font-serif-luxury text-3xl font-bold tracking-wider text-[#E5D1A7] sm:text-5xl">
+                <span className="font-serif-luxury text-3xl font-bold tracking-wider text-[#E5D1A7]">
                   {String(item.value).padStart(2, "0")}
                 </span>
-                <span className="mt-1 text-[10px] font-medium uppercase tracking-[0.2em] text-[#FAF7F2]/75 sm:text-xs">
+                <span className="mt-1 text-[10px] font-medium uppercase tracking-[0.2em] text-[#FAF7F2]/75">
                   {item.label}
                 </span>
               </div>
@@ -127,7 +127,7 @@ export default function EventSchedule({
         </motion.div>
 
         {/* Event Cards Grid (Akad & Resepsi) */}
-        <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">
+        <div className="mt-10 grid grid-cols-1 gap-6">
           {config.events.map(
             (event: WeddingEventDetail, idx: number) => (
               <motion.div
@@ -136,7 +136,7 @@ export default function EventSchedule({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.7, delay: idx * 0.15 }}
-                className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[#C5A059]/35 bg-[#FAF7F2] p-7 shadow-[0_14px_40px_rgba(36,56,48,0.07)] sm:p-9"
+                className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[#C5A059]/35 bg-[#FAF7F2] p-6 shadow-[0_14px_40px_rgba(36,56,48,0.07)]"
               >
                 {/* Decorative top accent */}
                 <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#243830] via-[#C5A059] to-[#243830]" />
@@ -148,7 +148,7 @@ export default function EventSchedule({
                     </span>
                   </div>
 
-                  <h3 className="mt-2 font-serif-luxury text-3xl font-semibold text-[#1C2B24] sm:text-4xl">
+                  <h3 className="mt-2 font-serif-luxury text-3xl font-semibold text-[#1C2B24]">
                     {event.title}
                   </h3>
 
@@ -186,7 +186,7 @@ export default function EventSchedule({
                 </div>
 
                 {/* Action Buttons */}
-                <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+                <div className="mt-7 flex flex-col gap-3">
                   <a
                     href={buildGoogleCalendarUrl(event, config.couple)}
                     target="_blank"
@@ -218,9 +218,9 @@ export default function EventSchedule({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, delay: 0.2 }}
-          className="mt-10 overflow-hidden rounded-3xl border-2 border-[#C5A059]/40 bg-[#FAF7F2] p-3 shadow-lg sm:p-4"
+          className="mt-8 overflow-hidden rounded-3xl border-2 border-[#C5A059]/40 bg-[#FAF7F2] p-3 shadow-lg"
         >
-          <div className="mb-3 flex flex-col justify-between gap-2 px-2 sm:flex-row sm:items-center">
+          <div className="mb-3 flex flex-col justify-between gap-2 px-2">
             <div>
               <h4 className="font-serif-luxury text-xl font-semibold text-[#1C2B24]">
                 Peta Lokasi — {primaryEvent.venueName}
@@ -233,14 +233,14 @@ export default function EventSchedule({
               href={primaryEvent.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 self-start rounded-full border border-[#C5A059]/40 bg-[#F2ECE1] px-3.5 py-1.5 text-xs font-medium text-[#243830] transition-colors hover:bg-[#E5D1A7]/40 sm:self-auto"
+              className="inline-flex items-center gap-1.5 self-start rounded-full border border-[#C5A059]/40 bg-[#F2ECE1] px-3.5 py-1.5 text-xs font-medium text-[#243830] transition-colors hover:bg-[#E5D1A7]/40"
             >
               <Navigation className="h-3.5 w-3.5 text-[#C5A059]" />
               <span>Buka di Aplikasi Google Maps</span>
             </a>
           </div>
 
-          <div className="relative h-72 w-full overflow-hidden rounded-2xl border border-[#C5A059]/25 sm:h-80">
+          <div className="relative h-72 w-full overflow-hidden rounded-2xl border border-[#C5A059]/25">
             <iframe
               title={`Lokasi Pernikahan ${primaryEvent.venueName}`}
               src={primaryEvent.googleMapsEmbedUrl}

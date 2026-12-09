@@ -25,6 +25,18 @@
   h1, h2, h3, .font-serif-luxury {
     font-family: var(--font-serif), Georgia, serif;
   }
+
+  .font-cover-display {
+    font-family: var(--font-playfair), Georgia, serif;
+  }
+
+  .font-cover-body {
+    font-family: var(--font-raleway), system-ui, -apple-system, sans-serif;
+  }
+
+  .font-cover-mono {
+    font-family: var(--font-spline-mono), monospace;
+  }
 }
 
 /* Custom delicate scrollbar */
