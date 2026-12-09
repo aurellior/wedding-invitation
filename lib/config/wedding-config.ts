@@ -9,7 +9,6 @@ export interface BankAccount {
 export interface WeddingEventDetail {
   id: "akad" | "resepsi";
   title: string;
-  subtitle: string;
   dateDisplay: string;
   timeDisplay: string;
   startIso: string; // Format YYYYMMDDTHHmmssZ for Google Calendar
@@ -26,7 +25,6 @@ export interface PersonProfile {
   fatherName: string;
   motherName: string;
   childOrder: string;
-  instagram: string;
 }
 
 export interface WeddingContentConfig {
@@ -89,7 +87,6 @@ export const DEFAULT_WEDDING_CONFIG: WeddingContentConfig = {
       fatherName: "Bpk. H. Hendra Wijaya",
       motherName: "Ibu Hj. Ratna Kusuma",
       childOrder: "Putra Pertama",
-      instagram: "@arkawijaya",
     },
     bride: {
       nickname: "Nadia",
@@ -97,7 +94,6 @@ export const DEFAULT_WEDDING_CONFIG: WeddingContentConfig = {
       fatherName: "Bpk. Ir. Surya Pratama",
       motherName: "Ibu Dewi Anggraini, S.E.",
       childOrder: "Putri Kedua",
-      instagram: "@nadiamaharani",
     },
     hashtag: "#ArkaFoundHisNadia",
     weddingDateIso: "2026-12-12T08:00:00+07:00",
@@ -115,7 +111,6 @@ export const DEFAULT_WEDDING_CONFIG: WeddingContentConfig = {
     {
       id: "akad",
       title: "Akad Nikah",
-      subtitle: "Ikrar Suci Pernikahan",
       dateDisplay: "Sabtu, 12 Desember 2026",
       timeDisplay: "08.00 - 10.00 WIB",
       startIso: "20261212T010000Z",
@@ -131,7 +126,6 @@ export const DEFAULT_WEDDING_CONFIG: WeddingContentConfig = {
     {
       id: "resepsi",
       title: "Resepsi Pernikahan",
-      subtitle: "Syukuran & Ramah Tamah",
       dateDisplay: "Sabtu, 12 Desember 2026",
       timeDisplay: "11.00 - 14.00 WIB",
       startIso: "20261212T040000Z",

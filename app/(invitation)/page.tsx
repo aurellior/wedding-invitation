@@ -1,6 +1,6 @@
 import React from "react";
 import { notFound } from "next/navigation";
-import { Heart, Instagram, Sparkles } from "lucide-react";
+import { Heart, Sparkles } from "lucide-react";
 import {
   findGuestByName,
   getRsvpByGuestId,
@@ -204,13 +204,6 @@ export default async function InvitationPage({
                   &amp; {config.couple.groom.motherName}
                 </p>
               </div>
-
-              <div className="mt-6 pt-4 border-t border-[#C5A059]/25 w-full flex justify-center">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C5A059]/35 bg-[#F2ECE1] px-4 py-1.5 text-xs font-medium text-[#243830]">
-                  <Instagram className="h-3.5 w-3.5 text-[#C5A059]" />
-                  <span>{config.couple.groom.instagram}</span>
-                </span>
-              </div>
             </div>
 
             {/* Center Heart Divider */}
@@ -246,13 +239,6 @@ export default async function InvitationPage({
                   <br />
                   &amp; {config.couple.bride.motherName}
                 </p>
-              </div>
-
-              <div className="mt-6 pt-4 border-t border-[#C5A059]/25 w-full flex justify-center">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C5A059]/35 bg-[#F2ECE1] px-4 py-1.5 text-xs font-medium text-[#243830]">
-                  <Instagram className="h-3.5 w-3.5 text-[#C5A059]" />
-                  <span>{config.couple.bride.instagram}</span>
-                </span>
               </div>
             </div>
           </div>

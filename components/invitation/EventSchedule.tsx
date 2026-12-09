@@ -142,16 +142,13 @@ export default function EventSchedule({
                 <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#243830] via-[#C5A059] to-[#243830]" />
 
                 <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="rounded-full border border-[#C5A059]/35 bg-[#F2ECE1] px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#243830]">
-                      {event.subtitle}
-                    </span>
+                  <div className="flex items-center justify-end">
                     <span className="font-serif-luxury text-sm italic text-[#C5A059]">
                       0{idx + 1}
                     </span>
                   </div>
 
-                  <h3 className="mt-4 font-serif-luxury text-3xl font-semibold text-[#1C2B24] sm:text-4xl">
+                  <h3 className="mt-2 font-serif-luxury text-3xl font-semibold text-[#1C2B24] sm:text-4xl">
                     {event.title}
                   </h3>
 

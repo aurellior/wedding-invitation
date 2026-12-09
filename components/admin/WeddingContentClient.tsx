@@ -767,19 +767,6 @@ export default function WeddingContentClient({
                     />
                   </div>
                 </div>
-
-                <div className="flex flex-col justify-end">
-                  <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#243830]">
-                    Username Instagram
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="@username"
-                    value={config.couple.groom.instagram}
-                    onChange={(e) => updateGroom("instagram", e.target.value)}
-                    className="h-11 w-full rounded-xl border border-[#C5A059]/45 bg-[#FAF7F2] px-3.5 text-sm text-[#1C2B24]"
-                  />
-                </div>
               </div>
             </div>
 
@@ -867,19 +854,6 @@ export default function WeddingContentClient({
                       className="h-11 w-full rounded-xl border border-[#C5A059]/45 bg-[#FAF7F2] px-3.5 text-sm text-[#1C2B24]"
                     />
                   </div>
-                </div>
-
-                <div className="flex flex-col justify-end">
-                  <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#243830]">
-                    Username Instagram
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="@username"
-                    value={config.couple.bride.instagram}
-                    onChange={(e) => updateBride("instagram", e.target.value)}
-                    className="h-11 w-full rounded-xl border border-[#C5A059]/45 bg-[#FAF7F2] px-3.5 text-sm text-[#1C2B24]"
-                  />
                 </div>
               </div>
             </div>
@@ -989,35 +963,19 @@ export default function WeddingContentClient({
               </div>
 
               <div className="mt-5 space-y-4">
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div className="flex flex-col justify-end">
-                    <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#243830]">
-                      Judul Acara *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={event.title}
-                      onChange={(e) =>
-                        updateEvent(idx, "title", e.target.value)
-                      }
-                      className="h-11 w-full rounded-xl border border-[#C5A059]/45 bg-[#FAF7F2] px-3.5 text-sm text-[#1C2B24]"
-                    />
-                  </div>
-                  <div className="flex flex-col justify-end">
-                    <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#243830]">
-                      Subjudul Acara *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={event.subtitle}
-                      onChange={(e) =>
-                        updateEvent(idx, "subtitle", e.target.value)
-                      }
-                      className="h-11 w-full rounded-xl border border-[#C5A059]/45 bg-[#FAF7F2] px-3.5 text-sm text-[#1C2B24]"
-                    />
-                  </div>
+                <div className="flex flex-col justify-end">
+                  <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#243830]">
+                    Judul Acara *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={event.title}
+                    onChange={(e) =>
+                      updateEvent(idx, "title", e.target.value)
+                    }
+                    className="h-11 w-full rounded-xl border border-[#C5A059]/45 bg-[#FAF7F2] px-3.5 text-sm text-[#1C2B24]"
+                  />
                 </div>
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

@@ -53,13 +53,11 @@ const personSchema = z.object({
   fatherName: z.string().trim().min(1, "Nama ayah wajib diisi"),
   motherName: z.string().trim().min(1, "Nama ibu wajib diisi"),
   childOrder: z.string().trim().min(1, "Urutan anak wajib diisi"),
-  instagram: z.string().trim(),
 });
 
 const eventSchema = z.object({
   id: z.enum(["akad", "resepsi"]),
   title: z.string().trim().min(1, "Judul acara wajib diisi"),
-  subtitle: z.string().trim().min(1, "Subjudul acara wajib diisi"),
   dateDisplay: z.string().trim().min(1, "Tanggal acara wajib diisi"),
   timeDisplay: z.string().trim().min(1, "Waktu acara wajib diisi"),
   startIso: z.string().trim().min(1),
