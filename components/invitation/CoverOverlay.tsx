@@ -72,7 +72,7 @@ export default function CoverOverlay({
           exit={{
             opacity: 0,
             transition: {
-              duration: 0.3,
+              duration: 0.15,
               ease: [0.2, 0, 0, 1],
             },
           }}
@@ -80,17 +80,8 @@ export default function CoverOverlay({
             isOpening ? "pointer-events-none" : ""
           }`}
         >
-          {/* Backdrop for wide desktop screens outside the max-w-md gatefold card */}
-          <motion.div
-            aria-hidden="true"
-            initial={{ opacity: 1 }}
-            animate={{ opacity: isOpening ? 0 : 1 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
-            className="pointer-events-none absolute inset-0 bg-[#ECE8DF]"
-          />
-
-          {/* Gatefold Cover Container (Mobile-first max-w-md centered) */}
-          <main className="relative mx-auto flex h-full w-full max-w-md items-stretch justify-center overflow-hidden bg-[#FBF9F4] shadow-[0_0_50px_rgba(28,43,36,0.12)]">
+          {/* Gatefold Cover Container (Transparent behind doors so invitation reveals immediately) */}
+          <main className="relative mx-auto flex h-full w-full max-w-md items-stretch justify-center overflow-hidden">
             {/* Left Split Invitation Door */}
             <motion.div
               aria-hidden="true"
