@@ -6,9 +6,7 @@ import {
   CheckCircle2,
   Lock,
   ShieldCheck,
-  Sparkles,
   Users,
-  Send,
   AlertCircle,
   RefreshCw,
 } from "lucide-react";
@@ -22,27 +20,11 @@ export interface RsvpFormProps {
   isPreviewMode?: boolean;
 }
 
-const ATTENDANCE_OPTIONS: {
-  value: AttendanceStatus;
-  label: string;
-  subtitle: string;
-}[] = [
-  {
-    value: "hadir",
-    label: "Ya, Saya Akan Hadir",
-    subtitle: "InsyaAllah hadir di hari bahagia",
-  },
-  {
-    value: "tidak_hadir",
-    label: "Maaf, Berhalangan Hadir",
-    subtitle: "Mengirimkan doa terbaik dari jauh",
-  },
-  {
-    value: "ragu",
-    label: "Masih Ragu / Menyesuaikan",
-    subtitle: "Akan mengabari kembali secepatnya",
-  },
-];
+const ATTENDANCE_LABELS: Record<AttendanceStatus, string> = {
+  hadir: "Hadir",
+  tidak_hadir: "Berhalangan",
+  ragu: "Masih Ragu",
+};
 
 export default function RsvpForm({
   registeredGuest,
@@ -64,6 +46,7 @@ export default function RsvpForm({
   const [notes, setNotes] = useState<string>(initialRsvp?.notes ?? "");
   const [website, setWebsite] = useState<string>("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isEditing, setIsEditing] = useState<boolean>(!initialRsvp);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
 
@@ -103,8 +86,9 @@ export default function RsvpForm({
       };
       setSavedRsvp(simulatedRsvp);
       setSuccessMsg(
-        "Simulasi Preview Berhasil! (Data tidak disimpan ke database karena Anda sedang dalam Mode Preview Admin)."
+        `Terima kasih, ${truncateText(registeredGuest.name, 24)}. Konfirmasi kehadiran Anda (${ATTENDANCE_LABELS[attendanceStatus]}) telah dicatat dalam simulasi preview.`
       );
+      setIsEditing(false);
       setIsSubmitting(false);
       return;
     }
@@ -142,8 +126,9 @@ export default function RsvpForm({
       setSavedRsvp(result.data);
       setSuccessMsg(
         result.message ??
-          "Terima kasih! Konfirmasi kehadiran Anda telah berhasil tercatat."
+          `Terima kasih, ${truncateText(registeredGuest.name, 24)}. Konfirmasi kehadiran Anda (${ATTENDANCE_LABELS[result.data.attendance_status]}) telah kami catat.`
       );
+      setIsEditing(false);
     } catch {
       setErrorMsg("Terjadi gangguan jaringan saat mengirim konfirmasi RSVP.");
     } finally {
@@ -151,112 +136,73 @@ export default function RsvpForm({
     }
   };
 
-  const formatStatusBadge = (status: AttendanceStatus) => {
-    if (status === "hadir") {
-      return {
-        label: "Hadir",
-        className:
-          "border-emerald-700/30 bg-emerald-900/10 text-emerald-900",
-      };
-    }
-    if (status === "tidak_hadir") {
-      return {
-        label: "Berhalangan Hadir",
-        className: "border-rose-700/30 bg-rose-900/10 text-rose-900",
-      };
-    }
-    return {
-      label: "Masih Ragu",
-      className: "border-amber-700/30 bg-amber-900/10 text-amber-900",
-    };
-  };
-
   return (
-    <section id="rsvp" className="relative py-16 px-4">
-      <div className="mx-auto">
-        {/* Heading */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="text-center"
-        >
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#C5A059]/40 bg-[#F2ECE1] px-4 py-1 text-[11px] font-medium uppercase tracking-[0.25em] text-[#243830]">
-            <Sparkles className="h-3.5 w-3.5 text-[#C5A059]" />
-            Konfirmasi Kehadiran
-          </span>
-          <h2 className="mt-4 font-serif-luxury text-4xl font-semibold text-[#1C2B24]">
-            RSVP Kehadiran
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#4A6358]">
-            Kehadiran Anda merupakan kehormatan bagi kami. Mohon konfirmasikan
-            rencana kehadiran Anda untuk membantu kami mempersiapkan tempat
-            terbaik.
-          </p>
-        </motion.div>
+    <section
+      id="rsvp"
+      aria-label="RSVP"
+      className="flex flex-col items-center gap-4 bg-[#F5F3EE] px-6 py-12 text-center"
+    >
+      <motion.div
+        initial={{ opacity: 0, y: 14 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
+        className="flex flex-col items-center gap-2"
+      >
+        <h2 className="font-cover-headline text-[28px] font-semibold leading-[34px] tracking-[0.5px] text-[#3B4324]">
+          RSVP
+        </h2>
+        <p className="max-w-prose font-cover-body text-[14px] font-normal leading-[22px] tracking-[0.15px] text-[#534E40] text-pretty">
+          Mohon konfirmasi kehadiran Anda melalui formulir berikut.
+        </p>
+      </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, delay: 0.1 }}
-          className="mt-10 overflow-hidden rounded-3xl border border-[#C5A059]/40 bg-[#FAF7F2] p-6 shadow-[0_16px_50px_rgba(36,56,48,0.08)]"
-        >
-          {registeredGuest ? (
-            <>
-              {/* Verified Guest Header */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#C5A059]/25 pb-5">
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#C5A059]/45 bg-[#243830] px-4 py-1.5 text-xs font-medium text-[#E5D1A7]">
-                  <ShieldCheck className="h-4 w-4 text-[#C5A059]" />
-                  <span>Undangan Resmi • {registeredGuest.category}</span>
-                </div>
-
-                <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[#4A6358]">
-                  <Users className="h-4 w-4 text-[#C5A059]" />
-                  <span>
-                    Kuota Undangan: Maks. {registeredGuest.max_pax} Orang
-                  </span>
-                </div>
-              </div>
-
-              {/* Existing / Updated RSVP Status Banner */}
-              <AnimatePresence mode="wait">
-                {savedRsvp && (
-                  <motion.div
-                    key={savedRsvp.updated_at}
-                    initial={{ opacity: 0, y: -8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0 }}
-                    className="mt-5 rounded-2xl border border-[#C5A059]/40 bg-[#F2ECE1]/90 p-4 text-xs text-[#222624]"
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex items-center gap-2 font-semibold text-[#1C2B24]">
-                        <CheckCircle2 className="h-4 w-4 text-[#243830]" />
-                        <span>Status Kehadiran Tercatat:</span>
-                      </div>
-                      <span
-                        className={`rounded-full border px-3 py-0.5 text-[11px] font-semibold ${
-                          formatStatusBadge(savedRsvp.attendance_status)
-                            .className
-                        }`}
-                      >
-                        {formatStatusBadge(savedRsvp.attendance_status).label}
-                        {savedRsvp.attendance_status !== "tidak_hadir"
-                          ? ` • ${savedRsvp.pax} Orang`
-                          : ""}
-                      </span>
-                    </div>
-                    <p className="mt-1.5 text-[11px] text-[#4A6358]">
-                      Anda dapat memperbarui konfirmasi kehadiran kapan saja
-                      melalui formulir di bawah ini.
-                    </p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-
-              {/* Form */}
-              <form onSubmit={handleSubmit} className="mt-6 space-y-6">
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6, delay: 0.08 }}
+        className="w-full"
+      >
+        {registeredGuest ? (
+          <AnimatePresence mode="wait">
+            {savedRsvp && !isEditing ? (
+              <motion.div
+                key="rsvp-feedback"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                className="flex w-full flex-col items-center gap-3 rounded-2xl border border-[#C6C8B9] bg-[#FBF9F4] p-6 text-center"
+              >
+                <CheckCircle2
+                  className="h-7 w-7 text-[#3A4A1C]"
+                  aria-hidden="true"
+                />
+                <p className="font-cover-body text-[14px] leading-[22px] text-[#3B4324] text-pretty">
+                  {successMsg ??
+                    `Terima kasih, ${truncateText(registeredGuest.name, 24)}. Konfirmasi kehadiran Anda (${ATTENDANCE_LABELS[savedRsvp.attendance_status]}${
+                      savedRsvp.attendance_status !== "tidak_hadir"
+                        ? ` • ${savedRsvp.pax} Orang`
+                        : ""
+                    }) telah kami catat.`}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setIsEditing(true)}
+                  className="inline-flex cursor-pointer items-center justify-center rounded-full bg-[#F0EEE9] px-6 py-1.5 font-cover-body text-[12px] font-bold text-[#534E40] transition-colors hover:bg-[#EAE8E3]"
+                >
+                  Ubah Konfirmasi
+                </button>
+              </motion.div>
+            ) : (
+              <motion.form
+                key="rsvp-form"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                onSubmit={handleSubmit}
+                className="flex w-full flex-col gap-4 rounded-2xl border border-[#C6C8B9] bg-[#FBF9F4] p-6 text-left"
+              >
                 {/* Honeypot anti-bot field */}
                 <input
                   type="text"
@@ -268,89 +214,82 @@ export default function RsvpForm({
                   aria-hidden="true"
                   className="hidden"
                 />
+
+                {/* Verified Guest Metadata */}
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#C6C8B9]/60 pb-3 text-[11px] text-[#534E40]">
+                  <span className="inline-flex items-center gap-1.5 font-bold text-[#3A4A1C]">
+                    <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Undangan Resmi • {registeredGuest.category}</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <Users className="h-3.5 w-3.5 text-[#6D543E]" aria-hidden="true" />
+                    <span>Maks. {registeredGuest.max_pax} Orang</span>
+                  </span>
+                </div>
+
                 {/* Locked Guest Name */}
-                <div>
+                <div className="flex flex-col gap-1">
                   <label
                     htmlFor="rsvp-guest-name"
-                    className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[#243830]"
+                    className="flex items-center justify-between font-cover-body text-[11px] font-bold uppercase leading-[16px] tracking-[1.5px] text-[#534E40]"
                   >
-                    <span>Nama Tamu Undangan</span>
-                    <span className="inline-flex items-center gap-1 text-[11px] font-normal normal-case text-[#4A6358]">
-                      <Lock className="h-3 w-3 text-[#C5A059]" />
-                      Sesuai undangan personal
+                    <span>Nama Tamu</span>
+                    <span className="inline-flex items-center gap-1 font-normal normal-case tracking-normal text-[#76786C]">
+                      <Lock className="h-3 w-3" aria-hidden="true" />
+                      <span>Terkunci</span>
                     </span>
                   </label>
                   <input
                     id="rsvp-guest-name"
                     type="text"
-                    value={truncateText(registeredGuest.name, 20)}
+                    value={truncateText(registeredGuest.name, 28)}
                     title={registeredGuest.name}
                     readOnly
-                    className="mt-2 w-full truncate cursor-not-allowed rounded-xl border border-[#C5A059]/35 bg-[#F2ECE1] px-4 py-3 text-sm font-semibold text-[#1C2B24] focus:outline-none"
+                    className="w-full cursor-not-allowed truncate rounded-lg border border-[#C6C8B9] bg-[#F5F3EE] px-4 py-2 font-cover-body text-[14px] font-bold text-[#3B4324] focus:outline-none"
                   />
                 </div>
 
-                {/* Attendance Status Selector */}
-                <div>
-                  <span className="block text-xs font-semibold uppercase tracking-wider text-[#243830]">
+                {/* Attendance Status */}
+                <div className="flex flex-col gap-1">
+                  <label
+                    htmlFor="rsvp-status"
+                    className="font-cover-body text-[11px] font-bold uppercase leading-[16px] tracking-[1.5px] text-[#534E40]"
+                  >
                     Konfirmasi Kehadiran
-                  </span>
-                  <div className="mt-2.5 grid grid-cols-1 gap-3">
-                    {ATTENDANCE_OPTIONS.map((option) => {
-                      const isSelected = attendanceStatus === option.value;
-                      return (
-                        <button
-                          key={option.value}
-                          type="button"
-                          onClick={() => handleStatusChange(option.value)}
-                          className={`flex cursor-pointer flex-col items-start rounded-2xl border p-4 text-left transition-all ${
-                            isSelected
-                              ? "border-[#243830] bg-[#243830] text-[#FAF7F2] shadow-md"
-                              : "border-[#C5A059]/35 bg-[#FAF7F2] text-[#222624] hover:border-[#C5A059] hover:bg-[#F2ECE1]/60"
-                          }`}
-                        >
-                          <span className="text-xs font-semibold">
-                            {option.label}
-                          </span>
-                          <span
-                            className={`mt-1 text-[11px] leading-snug ${
-                              isSelected ? "text-[#E5D1A7]" : "text-[#4A6358]"
-                            }`}
-                          >
-                            {option.subtitle}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
+                  </label>
+                  <select
+                    id="rsvp-status"
+                    value={attendanceStatus}
+                    onChange={(e) =>
+                      handleStatusChange(e.target.value as AttendanceStatus)
+                    }
+                    className="w-full rounded-lg border border-[#C6C8B9] bg-[#FBF9F4] px-4 py-2 font-cover-body text-[14px] text-[#3B4324] focus:border-[#3A4A1C] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3A4A1C]/40"
+                  >
+                    <option value="hadir">Hadir</option>
+                    <option value="tidak_hadir">Berhalangan</option>
+                    <option value="ragu">Masih Ragu / Menyesuaikan</option>
+                  </select>
                 </div>
 
                 {/* Dynamic Pax Selector */}
-                <div>
-                  <div className="flex items-center justify-between">
-                    <label
-                      htmlFor="rsvp-pax"
-                      className="text-xs font-semibold uppercase tracking-wider text-[#243830]"
-                    >
-                      Jumlah Tamu yang Hadir (Pax)
-                    </label>
-                    <span className="text-[11px] text-[#4A6358]">
-                      Maksimal {registeredGuest.max_pax} orang
-                    </span>
-                  </div>
-
+                <div className="flex flex-col gap-1">
+                  <label
+                    htmlFor="rsvp-pax"
+                    className="font-cover-body text-[11px] font-bold uppercase leading-[16px] tracking-[1.5px] text-[#534E40]"
+                  >
+                    Jumlah Tamu (Pax)
+                  </label>
                   {attendanceStatus === "tidak_hadir" ? (
-                    <div className="mt-2 rounded-xl border border-[#C5A059]/30 bg-[#F2ECE1]/70 px-4 py-3 text-xs text-[#4A6358]">
+                    <div className="rounded-lg border border-[#C6C8B9]/70 bg-[#F5F3EE] px-4 py-2 font-cover-body text-[12px] text-[#534E40]">
                       Jumlah kehadiran otomatis diatur ke{" "}
-                      <strong className="text-[#1C2B24]">0 orang</strong> karena
-                      Anda memilih berhalangan hadir.
+                      <strong className="text-[#3B4324]">0 orang</strong>.
                     </div>
                   ) : (
                     <select
                       id="rsvp-pax"
                       value={pax}
                       onChange={(e) => setPax(Number(e.target.value))}
-                      className="mt-2 w-full rounded-xl border border-[#C5A059]/45 bg-[#FAF7F2] px-4 py-3 text-sm font-medium text-[#1C2B24] focus:border-[#243830] focus:outline-none focus:ring-2 focus:ring-[#C5A059]/40"
+                      className="w-full rounded-lg border border-[#C6C8B9] bg-[#FBF9F4] px-4 py-2 font-cover-body text-[14px] text-[#3B4324] focus:border-[#3A4A1C] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3A4A1C]/40"
                     >
                       {paxOptions.map((num) => (
                         <option key={num} value={num}>
@@ -362,107 +301,65 @@ export default function RsvpForm({
                 </div>
 
                 {/* Optional Notes */}
-                <div>
+                <div className="flex flex-col gap-1">
                   <label
                     htmlFor="rsvp-notes"
-                    className="block text-xs font-semibold uppercase tracking-wider text-[#243830]"
+                    className="font-cover-body text-[11px] font-bold uppercase leading-[16px] tracking-[1.5px] text-[#534E40]"
                   >
-                    Catatan Tambahan{" "}
-                    <span className="font-normal normal-case text-[#4A6358]">
-                      (Opsional)
-                    </span>
+                    Ucapan &amp; Catatan (Opsional)
                   </label>
                   <textarea
                     id="rsvp-notes"
-                    rows={3}
+                    rows={2}
                     maxLength={300}
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
-                    placeholder="Tuliskan pesan singkat atau catatan kehadiran..."
-                    className="mt-2 w-full rounded-xl border border-[#C5A059]/45 bg-[#FAF7F2] px-4 py-3 text-sm text-[#1C2B24] placeholder:text-[#4A6358]/60 focus:border-[#243830] focus:outline-none focus:ring-2 focus:ring-[#C5A059]/40"
+                    placeholder="Tulis ucapan atau catatan untuk kedua mempelai"
+                    className="w-full rounded-lg border border-[#C6C8B9] bg-[#FBF9F4] px-4 py-2 font-cover-body text-[14px] text-[#3B4324] placeholder:text-[#76786C] focus:border-[#3A4A1C] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3A4A1C]/40"
                   />
                 </div>
 
-                {/* Validation / Feedback Alerts */}
-                <AnimatePresence>
-                  {errorMsg && (
-                    <motion.div
-                      initial={{ opacity: 0, y: -6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0 }}
-                      className="flex items-start gap-2.5 rounded-xl border border-rose-500/40 bg-rose-50 p-3.5 text-xs text-rose-900"
-                    >
-                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
-                      <span>{errorMsg}</span>
-                    </motion.div>
-                  )}
-
-                  {successMsg && (
-                    <motion.div
-                      initial={{ opacity: 0, y: -6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0 }}
-                      className="flex items-start gap-2.5 rounded-xl border border-emerald-600/40 bg-emerald-50 p-4 text-xs text-emerald-950"
-                    >
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
-                      <div>
-                        <p className="font-semibold">{successMsg}</p>
-                        <p className="mt-0.5 text-[11px] text-emerald-800">
-                          Konfirmasi tercatat atas nama{" "}
-                          <strong title={registeredGuest.name}>
-                            {truncateText(registeredGuest.name, 20)}
-                          </strong>
-                          . Sampai berjumpa di hari bahagia kami!
-                        </p>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                {errorMsg && (
+                  <div className="flex items-start gap-2 rounded-lg border border-[#BA1A1A]/40 bg-[#BA1A1A]/5 p-3 text-[12px] text-[#BA1A1A]">
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                    <span>{errorMsg}</span>
+                  </div>
+                )}
 
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#243830] px-6 py-4 text-sm font-semibold tracking-wider text-[#FAF7F2] shadow-lg shadow-[#243830]/20 transition-all hover:bg-[#1C2B24] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#6D543E] px-8 py-2.5 font-cover-body text-[14px] font-bold leading-[20px] tracking-[0.5px] text-white transition-all duration-150 ease-out hover:opacity-90 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6D543E] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {isSubmitting ? (
                     <>
-                      <RefreshCw className="h-4 w-4 animate-spin text-[#E5D1A7]" />
-                      <span>Menyimpan Konfirmasi...</span>
+                      <RefreshCw className="h-4 w-4 animate-spin" />
+                      <span>Menyimpan...</span>
                     </>
                   ) : (
-                    <>
-                      <Send className="h-4 w-4 text-[#E5D1A7]" />
-                      <span>
-                        {savedRsvp
-                          ? "Perbarui Konfirmasi Kehadiran"
-                          : "Kirim Konfirmasi Kehadiran"}
-                      </span>
-                    </>
+                    <span>
+                      {savedRsvp
+                        ? "Perbarui Konfirmasi Kehadiran"
+                        : "Konfirmasi Kehadiran"}
+                    </span>
                   )}
                 </button>
-              </form>
-            </>
-          ) : (
-            /* Formal Production Notice when opened without registered personal invitation link */
-            <div className="py-4 text-center">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[#C5A059]/40 bg-[#F2ECE1] text-[#243830]">
-                <Lock className="h-6 w-6 text-[#C5A059]" />
-              </div>
-
-              <h3 className="mt-4 font-serif-luxury text-2xl font-semibold text-[#1C2B24]">
-                Konfirmasi Kehadiran Khusus Tamu Terdaftar
-              </h3>
-
-              <p className="mx-auto mt-2.5 text-xs leading-relaxed text-[#4A6358]">
-                Formulir konfirmasi kehadiran (RSVP) ini terhubung langsung
-                dengan daftar tamu resmi mempelai. Silakan akses halaman
-                undangan melalui tautan personal yang telah kami kirimkan kepada
-                Anda melalui pesan WhatsApp.
-              </p>
-            </div>
-          )}
-        </motion.div>
-      </div>
+              </motion.form>
+            )}
+          </AnimatePresence>
+        ) : (
+          <div className="flex w-full flex-col items-center gap-2 rounded-2xl border border-[#C6C8B9] bg-[#FBF9F4] p-6 text-center">
+            <Lock className="h-5 w-5 text-[#6D543E]" aria-hidden="true" />
+            <h3 className="font-cover-headline text-[18px] font-semibold text-[#3B4324]">
+              Konfirmasi Kehadiran Khusus Tamu Terdaftar
+            </h3>
+            <p className="font-cover-body text-[12px] leading-[18px] text-[#534E40]">
+              Silakan akses undangan melalui tautan personal yang telah kami
+              kirimkan kepada Anda untuk mengisi RSVP.
+            </p>
+          </div>
+        )}
+      </motion.div>
     </section>
   );
 }

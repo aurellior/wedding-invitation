@@ -1,6 +1,5 @@
 import React from "react";
 import { notFound } from "next/navigation";
-import { Heart, Sparkles } from "lucide-react";
 import {
   findGuestByName,
   getRsvpByGuestId,
@@ -10,6 +9,7 @@ import {
 import { hasPreviewAccess } from "@/lib/supabase/server";
 import type { Guest } from "@/types/wedding";
 import InvitationClientShell from "@/components/invitation/InvitationClientShell";
+import CountdownSection from "@/components/invitation/CountdownSection";
 import EventSchedule from "@/components/invitation/EventSchedule";
 import RsvpForm from "@/components/invitation/RsvpForm";
 import WishWall from "@/components/invitation/WishWall";
@@ -89,6 +89,8 @@ export default async function InvitationPage({
   const displayGuestName =
     effectiveGuest?.name ?? (rawGuestName || "Bapak/Ibu Tamu Kehormatan");
 
+  const coupleSignature = `${config.couple.bride.nickname} & ${config.couple.groom.nickname}`;
+
   return (
     <InvitationClientShell
       guestName={displayGuestName}
@@ -97,210 +99,304 @@ export default async function InvitationPage({
       isPreviewMode={isPreviewMode}
       config={config}
     >
-      {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden border-b border-[#C5A059]/25 bg-gradient-to-b from-[#1C2B24] via-[#243830] to-[#1C2B24] px-4 py-20 text-center text-[#FAF7F2]">
-        {/* Radial Botanical & Gold Ambience */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 overflow-hidden"
+      <main className="flex min-h-screen w-full flex-col bg-[#FBF9F4] font-cover-body text-[#3B4324]">
+        {/* 1. Salam & Ayat Suci */}
+        <section
+          id="salam"
+          aria-label="Salam Pembuka"
+          className="relative flex flex-col items-center gap-4 overflow-hidden bg-[#FBF9F4] px-6 py-12 text-center"
         >
-          <div className="absolute left-1/2 top-0 h-[380px] w-[520px] -translate-x-1/2 rounded-full bg-[#C5A059]/15 blur-[120px]" />
-          <div className="absolute bottom-0 left-1/2 h-[320px] w-[420px] -translate-x-1/2 rounded-full bg-[#4A6358]/20 blur-[100px]" />
-        </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/Artboard%201.png"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-top"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[#FBF9F4]/45"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#FBF9F4] to-transparent"
+          />
 
-        <div className="relative z-10 mx-auto max-w-3xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#C5A059]/40 bg-[#FAF7F2]/10 px-4 py-1.5 text-[11px] uppercase tracking-[0.28em] text-[#E5D1A7]">
-            <Sparkles className="h-3.5 w-3.5 text-[#C5A059]" />
-            <span>The Wedding Of</span>
+          <p className="relative z-10 pt-12 font-cover-headline text-[18px] font-semibold italic leading-[24px] tracking-[0.25px] text-[#3B4324]">
+            Assalamu&apos;alaikum warahmatullahi wabarakatuh
+          </p>
+
+          <blockquote className="relative z-10 max-w-prose font-cover-headline text-[17px] font-normal leading-[26px] tracking-[0.1px] text-[#3B4324] text-pretty">
+            &ldquo;{config.quote.translation}&rdquo;
+          </blockquote>
+
+          <span className="relative z-10 font-cover-body text-[12px] font-normal leading-[18px] tracking-[0.25px] text-[#534E40]">
+            ({config.quote.source})
+          </span>
+        </section>
+
+        {/* 2. Mempelai */}
+        <section
+          id="mempelai"
+          aria-label="Mempelai"
+          className="flex flex-col items-center gap-6 bg-[#FBF9F4] px-6 py-12 text-center"
+        >
+          <div className="flex flex-col items-center gap-2">
+            <span className="font-cover-body text-[11px] font-bold uppercase leading-[16px] tracking-[1.5px] text-[#534E40]">
+              MEMPELAI
+            </span>
+            <p className="max-w-prose font-cover-body text-[14px] font-normal leading-[22px] tracking-[0.15px] text-[#534E40] text-pretty">
+              Dua hati tertaut dalam ikatan suci pernikahan, dengan rasa syukur
+              yang tak terhingga atas berkah dan karunia Allah SWT.
+            </p>
           </div>
 
-          <h1 className="mt-6 font-serif-luxury text-5xl font-normal tracking-wide text-[#FAF7F2]">
-            {config.couple.groom.nickname}{" "}
-            <span className="font-serif-luxury italic text-[#C5A059]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/kholis%20vela.png"
+            alt={`Ilustrasi Mempelai ${coupleSignature} dalam busana pengantin Jawa`}
+            className="h-auto w-56 object-contain"
+          />
+
+          <div className="grid w-full grid-cols-1 items-center gap-4">
+            {/* Bride */}
+            <div className="flex flex-col items-center gap-1">
+              <h2 className="font-cover-headline text-[22px] font-semibold italic leading-[28px] tracking-[0.25px] text-[#3B4324] text-balance">
+                {config.couple.bride.fullName}
+              </h2>
+              <p className="font-cover-body text-[12px] font-normal leading-[18px] tracking-[0.25px] text-[#534E40]">
+                {config.couple.bride.childOrder} {config.couple.bride.fatherName}{" "}
+                &amp; {config.couple.bride.motherName}
+              </p>
+            </div>
+
+            <span className="font-cover-display text-[32px] font-normal leading-[36px] text-[#534E40]">
               &amp;
-            </span>{" "}
-            {config.couple.bride.nickname}
-          </h1>
-
-          <p className="mt-5 text-sm font-medium uppercase tracking-[0.3em] text-[#E5D1A7]">
-            {config.couple.weddingDateDisplay}
-          </p>
-
-          <div className="mx-auto mt-8 flex max-w-md items-center justify-center gap-4">
-            <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#C5A059]/60" />
-            <span className="font-serif-luxury text-lg italic text-[#E5D1A7]">
-              {config.couple.shortDate}
-            </span>
-            <span className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#C5A059]/60" />
-          </div>
-
-          {/* Sacred Quote Card */}
-          <div className="mx-auto mt-10 rounded-3xl border border-[#C5A059]/35 bg-[#FAF7F2]/95 p-6 text-[#222624] shadow-2xl">
-            <p
-              dir="rtl"
-              lang="ar"
-              className="font-serif-luxury text-2xl leading-loose text-[#1C2B24]"
-            >
-              {config.quote.arabic}
-            </p>
-            <p className="mt-4 text-xs italic leading-relaxed text-[#4A6358]">
-              &ldquo;{config.quote.translation}&rdquo;
-            </p>
-            <p className="mt-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#243830]">
-              — {config.quote.source} —
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. BRIDE & GROOM PROFILE SECTION */}
-      <section
-        id="mempelai"
-        className="relative overflow-hidden py-16 px-4"
-      >
-        <div className="mx-auto">
-          <div className="text-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#C5A059]/40 bg-[#F2ECE1] px-4 py-1 text-[11px] font-medium uppercase tracking-[0.25em] text-[#243830]">
-              <Sparkles className="h-3.5 w-3.5 text-[#C5A059]" />
-              Assalamu&apos;alaikum Wr. Wb.
             </span>
 
-            <h2 className="mt-4 font-serif-luxury text-4xl font-semibold text-[#1C2B24]">
-              Mempelai yang Berbahagia
-            </h2>
+            {/* Groom */}
+            <div className="flex flex-col items-center gap-1">
+              <h2 className="font-cover-headline text-[22px] font-semibold italic leading-[28px] tracking-[0.25px] text-[#3B4324] text-balance">
+                {config.couple.groom.fullName}
+              </h2>
+              <p className="font-cover-body text-[12px] font-normal leading-[18px] tracking-[0.25px] text-[#534E40]">
+                {config.couple.groom.childOrder} {config.couple.groom.fatherName}{" "}
+                &amp; {config.couple.groom.motherName}
+              </p>
+            </div>
+          </div>
+        </section>
 
-            <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[#4A6358]">
-              Maha Suci Allah yang telah menciptakan makhluk-Nya
-              berpasang-pasangan. Ya Allah, perkenankanlah kami merangkaikan
-              kasih sayang yang Kau ciptakan di antara putra-putri kami:
+        {/* 3. Countdown */}
+        <CountdownSection targetIso={config.couple.weddingDateIso} />
+
+        {/* 4. Cerita Kami (Framed by Watercolor Foliage & Masjid) */}
+        <section
+          id="cerita"
+          aria-label="Cerita Kami"
+          className="relative w-full overflow-hidden bg-[#F5F3EE]"
+        >
+          {/* Top Watercolor Foliage */}
+          <div className="relative h-44 w-full overflow-hidden">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/Artboard%201.png"
+              alt=""
+              aria-hidden="true"
+              className="h-full w-full object-cover object-top"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#F5F3EE] to-transparent"
+            />
+          </div>
+
+          <div className="relative z-10 -mt-12 flex flex-col items-center gap-6 px-6 pb-6 text-center">
+            <div className="flex flex-col items-center gap-2">
+              <span className="font-cover-body text-[11px] font-bold uppercase leading-[16px] tracking-[1.5px] text-[#534E40]">
+                CERITA KAMI
+              </span>
+              <p className="max-w-prose font-cover-headline text-[17px] font-normal italic leading-[26px] tracking-[0.1px] text-[#534E40] text-pretty">
+                Dua orang yang udah kenal satu sama lain sejak SMA. Sebatas
+                kenal nama. Saling tatap pun mata enggan singgah lama.
+              </p>
+            </div>
+
+            {/* 3 Story Milestones */}
+            <div className="grid w-full grid-cols-1 gap-6">
+              {/* Milestone 1: SMA */}
+              <article className="flex flex-col items-center gap-2 rounded-2xl border border-[#C6C8B9]/40 bg-[#FBF9F4] p-6 text-center">
+                <div className="relative h-24 w-44">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/kholisSMA.png"
+                    alt="Ilustrasi Kholis masa SMA"
+                    className="absolute inset-0 h-full w-full object-contain"
+                  />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/velaSMA.png"
+                    alt="Ilustrasi Vela masa SMA"
+                    className="absolute inset-0 h-full w-full object-contain"
+                  />
+                </div>
+                <h3 className="font-cover-headline text-[18px] font-semibold leading-[24px] tracking-[0.25px] text-[#3B4324]">
+                  SMA
+                </h3>
+                <p className="font-cover-body text-[12px] font-normal leading-[18px] tracking-[0.25px] text-[#534E40] text-pretty">
+                  Sudah saling kenal, namun hanya sebatas nama.
+                </p>
+              </article>
+
+              {/* Milestone 2: Kampus */}
+              <article className="flex flex-col items-center gap-2 rounded-2xl border border-[#C6C8B9]/40 bg-[#FBF9F4] p-6 text-center">
+                <div className="flex h-24 w-44 items-center justify-center overflow-hidden">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/undip.png"
+                    alt="Ilustrasi Patung Diponegoro Undip"
+                    className="h-full w-full scale-125 object-contain"
+                  />
+                </div>
+                <h3 className="font-cover-headline text-[18px] font-semibold leading-[24px] tracking-[0.25px] text-[#3B4324]">
+                  Kampus
+                </h3>
+                <p className="font-cover-body text-[12px] font-normal leading-[18px] tracking-[0.25px] text-[#534E40] text-pretty">
+                  Di Undip, dunia kami masih berjalan sendiri-sendiri dengan
+                  ketertarikan yang bertolak belakang.
+                </p>
+              </article>
+
+              {/* Milestone 3: Bandung */}
+              <article className="flex flex-col items-center gap-2 rounded-2xl border border-[#C6C8B9]/40 bg-[#FBF9F4] p-6 text-center">
+                <div className="relative h-24 w-44">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/kholisSMA.png"
+                    alt="Ilustrasi Kholis di Bandung"
+                    className="absolute inset-0 h-full w-full object-contain"
+                  />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/velaSMA.png"
+                    alt="Ilustrasi Vela di Bandung"
+                    className="absolute inset-0 h-full w-full object-contain"
+                  />
+                </div>
+                <h3 className="font-cover-headline text-[18px] font-semibold leading-[24px] tracking-[0.25px] text-[#3B4324]">
+                  Bandung
+                </h3>
+                <p className="font-cover-body text-[12px] font-normal leading-[18px] tracking-[0.25px] text-[#534E40] text-pretty">
+                  Akhirnya kami saling mengenal di kota orang, dan kini menuju
+                  pernikahan.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          {/* Bottom Watercolor Masjid Divider */}
+          <div className="relative h-44 w-full overflow-hidden">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/masjid%20watercolor.png"
+              alt="Ilustrasi cat air Pendopo Masjid Mangunharjo"
+              className="h-full w-full object-cover object-bottom"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#F5F3EE] to-transparent"
+            />
+          </div>
+        </section>
+
+        {/* 5. Acara & Lokasi */}
+        <EventSchedule config={config} />
+
+        {/* 6. RSVP (Strict Invite-Only) */}
+        <RsvpForm
+          guestName={displayGuestName}
+          registeredGuest={effectiveGuest}
+          initialRsvp={initialRsvp}
+          isPreviewMode={isPreviewMode}
+        />
+
+        {/* 7. Ucapan & Doa Restu (Live Realtime Wish Wall) */}
+        <WishWall
+          initialWishes={wishes}
+          defaultSenderName={displayGuestName}
+          registeredGuest={publicSafeGuest}
+        />
+
+        {/* 8. Tanda Terima Kasih */}
+        <GiftSection config={config} />
+
+        {/* 9. Penutup & Kami Yang Berbahagia */}
+        <section
+          id="penutup"
+          aria-label="Penutup"
+          className="relative flex flex-col items-center gap-8 overflow-hidden bg-[#F5F3EE] px-6 py-12 text-center"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/masjid%20watercolor.png"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-bottom opacity-60"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#FBF9F4] via-[#FBF9F4]/85 to-transparent"
+          />
+
+          <div className="relative z-10 flex flex-col items-center gap-2">
+            <span className="font-cover-body text-[11px] font-bold uppercase leading-[16px] tracking-[1.5px] text-[#534E40]">
+              PENUTUP
+            </span>
+            <p className="max-w-prose font-cover-body text-[14px] font-normal leading-[22px] tracking-[0.15px] text-[#534E40] text-pretty">
+              Kesan yang mendalam akan terukir di hati kami, diiringi ucapan
+              terima kasih yang tulus, apabila Bapak/Ibu/Saudara/i berkenan
+              hadir dan memberikan doa restu kepada kedua mempelai.
+            </p>
+            <p className="pt-1 font-cover-headline text-[18px] font-semibold italic leading-[24px] tracking-[0.25px] text-[#3B4324]">
+              Wassalamu&apos;alaikum warahmatullahi wabarakatuh
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 items-stretch gap-6">
-            {/* Groom Card */}
-            <div className="flex flex-col items-center justify-between rounded-3xl border border-[#C5A059]/40 bg-[#FAF7F2] p-7 text-center shadow-[0_14px_40px_rgba(36,56,48,0.06)]">
-              <div className="flex flex-col items-center">
-                {/* Botanical Monogram Portrait Frame */}
-                <div className="relative mb-6 flex h-32 w-32 items-center justify-center rounded-full border-2 border-[#C5A059] bg-gradient-to-b from-[#243830] to-[#1C2B24] shadow-lg">
-                  <span className="font-serif-luxury text-5xl font-semibold text-[#E5D1A7]">
-                    {config.couple.groom.nickname[0]}
-                  </span>
-                  <span className="absolute -bottom-2.5 rounded-full border border-[#C5A059]/50 bg-[#FAF7F2] px-3 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-[#243830]">
-                    The Groom
-                  </span>
-                </div>
-
-                <h3 className="font-serif-luxury text-3xl font-semibold text-[#1C2B24]">
-                  {config.couple.groom.fullName}
-                </h3>
-
-                <p className="mt-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#C5A059]">
-                  {config.couple.groom.childOrder} dari:
-                </p>
-
-                <p className="mt-1.5 text-sm leading-relaxed text-[#4A6358]">
-                  {config.couple.groom.fatherName}
-                  <br />
-                  &amp; {config.couple.groom.motherName}
-                </p>
-              </div>
-            </div>
-
-            {/* Center Heart Divider */}
-            <div className="flex items-center justify-center">
-              <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[#C5A059]/45 bg-[#243830] text-[#E5D1A7] shadow-md">
-                <Heart className="h-6 w-6 fill-[#C5A059] text-[#C5A059]" />
-              </div>
-            </div>
-
-            {/* Bride Card */}
-            <div className="flex flex-col items-center justify-between rounded-3xl border border-[#C5A059]/40 bg-[#FAF7F2] p-7 text-center shadow-[0_14px_40px_rgba(36,56,48,0.06)]">
-              <div className="flex flex-col items-center">
-                {/* Botanical Monogram Portrait Frame */}
-                <div className="relative mb-6 flex h-32 w-32 items-center justify-center rounded-full border-2 border-[#C5A059] bg-gradient-to-b from-[#243830] to-[#1C2B24] shadow-lg">
-                  <span className="font-serif-luxury text-5xl font-semibold text-[#E5D1A7]">
-                    {config.couple.bride.nickname[0]}
-                  </span>
-                  <span className="absolute -bottom-2.5 rounded-full border border-[#C5A059]/50 bg-[#FAF7F2] px-3 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-[#243830]">
-                    The Bride
-                  </span>
-                </div>
-
-                <h3 className="font-serif-luxury text-3xl font-semibold text-[#1C2B24]">
-                  {config.couple.bride.fullName}
-                </h3>
-
-                <p className="mt-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#C5A059]">
-                  {config.couple.bride.childOrder} dari:
-                </p>
-
-                <p className="mt-1.5 text-sm leading-relaxed text-[#4A6358]">
-                  {config.couple.bride.fatherName}
-                  <br />
-                  &amp; {config.couple.bride.motherName}
-                </p>
-              </div>
+          <div className="relative z-10 flex flex-col items-center gap-2">
+            <span className="font-cover-body text-[11px] font-bold uppercase leading-[16px] tracking-[1.5px] text-[#534E40]">
+              KAMI YANG BERBAHAGIA
+            </span>
+            <div className="flex flex-col items-center gap-1">
+              <p className="font-cover-body text-[12px] font-normal leading-[18px] tracking-[0.25px] text-[#534E40]">
+                Keluarga {config.couple.bride.fatherName} &amp;{" "}
+                {config.couple.bride.motherName}
+              </p>
+              <p className="font-cover-body text-[12px] font-normal leading-[18px] tracking-[0.25px] text-[#534E40]">
+                Keluarga {config.couple.groom.fatherName} &amp;{" "}
+                {config.couple.groom.motherName}
+              </p>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* 3. EVENT SCHEDULE & COUNTDOWN */}
-      <EventSchedule config={config} />
-
-      {/* 4. STRICT INVITE-ONLY RSVP FORM */}
-      <RsvpForm
-        guestName={displayGuestName}
-        registeredGuest={effectiveGuest}
-        initialRsvp={initialRsvp}
-        isPreviewMode={isPreviewMode}
-      />
-
-      {/* 5. REALTIME & OPTIMISTIC WISH WALL */}
-      <WishWall
-        initialWishes={wishes}
-        defaultSenderName={displayGuestName}
-        registeredGuest={publicSafeGuest}
-      />
-
-      {/* 6. DIGITAL ENVELOPE GIFT SECTION */}
-      <GiftSection config={config} />
-
-      {/* 7. CLOSING THANK YOU & FOOTER */}
-      <footer className="relative overflow-hidden border-t border-[#C5A059]/35 bg-[#1C2B24] px-4 pb-28 pt-16 text-center text-[#FAF7F2]">
-        <div className="mx-auto">
-          <p className="text-xs uppercase tracking-[0.28em] text-[#E5D1A7]">
-            Ungkapan Terima Kasih
+          <p className="relative z-10 pb-8 font-cover-display text-[32px] font-normal leading-[40px] text-[#3B4324]">
+            {coupleSignature}
           </p>
+        </section>
 
-          <h2 className="mt-4 font-serif-luxury text-4xl font-normal text-[#FAF7F2]">
-            {config.couple.groom.nickname}{" "}
-            <span className="italic text-[#C5A059]">&amp;</span>{" "}
-            {config.couple.bride.nickname}
-          </h2>
-
-          <p className="mt-4 text-xs leading-relaxed text-[#FAF7F2]/80">
-            Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila
-            Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu kepada
-            kedua mempelai. Atas kehadiran dan doa restunya, kami ucapkan terima
-            kasih.
+        {/* 10. Footer */}
+        <footer className="flex flex-col items-center gap-4 bg-[#3A4A1C] px-6 pb-24 pt-12 text-center text-white">
+          <p className="max-w-prose font-cover-body text-[12px] font-normal leading-[18px] tracking-[0.25px] text-white/90 text-pretty">
+            Kesan yang mendalam akan terukir di hati kami, diiringi ucapan
+            terima kasih atas doa dan kehadiran Bapak/Ibu/Saudara/i.
           </p>
-
-          <p className="mt-5 font-serif-luxury text-lg italic text-[#E5D1A7]">
-            Wassalamu&apos;alaikum Warahmatullahi Wabarakatuh
+          <p className="font-cover-display text-[32px] font-normal leading-[40px] text-white">
+            {coupleSignature}
           </p>
-
-          <div className="my-8 h-[1px] w-full bg-gradient-to-r from-transparent via-[#C5A059]/40 to-transparent" />
-
-          <p className="text-xs font-semibold tracking-[0.25em] text-[#C5A059]">
-            {config.couple.hashtag}
-          </p>
-          <p className="mt-2 text-[11px] text-[#FAF7F2]/50">
-            Luxury Botanical &amp; Warm Ivory Wedding Suite •{" "}
-            {config.couple.weddingDateDisplay}
-          </p>
-        </div>
-      </footer>
+          <span className="font-cover-body text-[12px] font-normal leading-[18px] tracking-[0.25px] text-white/90 tabular-nums">
+            {config.couple.shortDate}
+          </span>
+        </footer>
+      </main>
     </InvitationClientShell>
   );
 }

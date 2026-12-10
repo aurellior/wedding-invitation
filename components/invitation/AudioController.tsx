@@ -287,12 +287,12 @@ export default function AudioController({
               initial={{ opacity: 0, y: 6, scale: 0.95 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 6, scale: 0.95 }}
-              className="pointer-events-none max-w-[230px] rounded-xl border border-[#C5A059]/40 bg-[#1C2B24]/95 px-3.5 py-2 text-right text-xs text-[#FAF7F2] shadow-lg backdrop-blur-md"
+              className="pointer-events-none max-w-[230px] rounded-xl border border-[#C6C8B9] bg-[#FBF9F4]/95 px-3.5 py-2 text-right text-xs text-[#3B4324] shadow-lg backdrop-blur-md"
             >
-              <p className="font-medium text-[#E5D1A7]">
+              <p className="font-bold text-[#3A4A1C]">
                 {audioConfig.title}
               </p>
-              <p className="text-[10px] text-[#FAF7F2]/70">
+              <p className="text-[10px] text-[#534E40]">
                 {usingSynthFallback
                   ? "Ambient Romantic Suite (Synthesizer)"
                   : audioConfig.artist}
@@ -301,16 +301,16 @@ export default function AudioController({
           )}
         </AnimatePresence>
 
-        <div className="flex items-center gap-1.5 rounded-full border border-[#C5A059]/45 bg-[#1C2B24]/90 p-1.5 text-[#FAF7F2] shadow-[0_10px_30px_rgba(28,43,36,0.35)] backdrop-blur-md">
+        <div className="flex items-center gap-1.5 rounded-full border border-[#C6C8B9] bg-[#FBF9F4]/95 p-1.5 text-[#3B4324] shadow-[0_8px_24px_rgba(58,74,28,0.18)] backdrop-blur-md">
           <button
             type="button"
             onClick={toggleMute}
             aria-label={isMuted ? "Bunyikan musik" : "Bisukan musik"}
-            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[#E5D1A7] transition-colors hover:bg-[#243830] focus:outline-none"
+            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[#3A4A1C] transition-colors hover:bg-[#F0EEE9] focus:outline-none"
             title={isMuted ? "Unmute" : "Mute"}
           >
             {isMuted ? (
-              <VolumeX className="h-4 w-4 text-rose-300" />
+              <VolumeX className="h-4 w-4 text-[#BA1A1A]" />
             ) : (
               <Volume2 className="h-4 w-4" />
             )}
@@ -320,7 +320,7 @@ export default function AudioController({
             type="button"
             onClick={togglePlayPause}
             aria-label={isPlaying ? "Jeda musik latar" : "Putar musik latar"}
-            className="group relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-[#C5A059] text-[#1C2B24] shadow-md transition-transform hover:scale-105 focus:outline-none"
+            className="group relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-[#3A4A1C] text-white shadow-sm transition-transform hover:scale-105 focus:outline-none"
             title={isPlaying ? "Pause Musik" : "Putar Musik"}
           >
             <motion.div

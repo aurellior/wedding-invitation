@@ -58,10 +58,10 @@ export default function CoverOverlay({
     setIsOpening(true);
     openTimerRef.current = setTimeout(() => {
       onOpenInvitation();
-    }, 950);
+    }, 700);
   };
 
-  const coupleTitle = `${config.couple.groom.nickname} & ${config.couple.bride.nickname}`;
+  const coupleTitle = `${config.couple.bride.nickname} & ${config.couple.groom.nickname}`;
 
   return (
     <AnimatePresence>
@@ -72,7 +72,7 @@ export default function CoverOverlay({
           exit={{
             opacity: 0,
             transition: {
-              duration: 0.35,
+              duration: 0.3,
               ease: [0.2, 0, 0, 1],
             },
           }}
@@ -90,96 +90,93 @@ export default function CoverOverlay({
           />
 
           {/* Gatefold Cover Container (Mobile-first max-w-md centered) */}
-          <main className="relative mx-auto flex h-full w-full max-w-md items-stretch justify-center overflow-hidden shadow-[0_0_50px_rgba(28,43,36,0.12)]">
-            {/* Left Gatefold Panel (Left 50% of Watercolor Cover) */}
+          <main className="relative mx-auto flex h-full w-full max-w-md items-stretch justify-center overflow-hidden bg-[#FBF9F4] shadow-[0_0_50px_rgba(28,43,36,0.12)]">
+            {/* Left Split Invitation Door */}
             <motion.div
               aria-hidden="true"
               initial={{ x: "0%" }}
               animate={{ x: isOpening ? "-100%" : "0%" }}
               transition={{
-                duration: 0.9,
+                duration: 0.65,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="relative z-10 h-full w-1/2 overflow-hidden border-r border-[#C4C8BD]/60 bg-[#FBF9F4]"
+              className="relative z-10 h-full w-1/2 overflow-hidden border-r border-[#C6C8B9]/40 bg-[#F0EEE9]"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/gatefold_couple_cover.jpg"
-                alt="Ilustrasi cat air mempelai sisi kiri"
-                className="pointer-events-none absolute top-0 left-0 h-full object-cover object-center"
-                style={{ width: "200%", maxWidth: "none" }}
+                src="/images/Artboard%201.png"
+                alt=""
+                className="pointer-events-none absolute inset-y-0 left-0 h-full w-[200%] max-w-none object-fill"
               />
             </motion.div>
 
-            {/* Right Gatefold Panel (Right 50% of Watercolor Cover) */}
+            {/* Right Split Invitation Door */}
             <motion.div
               aria-hidden="true"
               initial={{ x: "0%" }}
               animate={{ x: isOpening ? "100%" : "0%" }}
               transition={{
-                duration: 0.9,
+                duration: 0.65,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="relative z-10 h-full w-1/2 overflow-hidden border-l border-[#C4C8BD]/60 bg-[#FBF9F4]"
+              className="relative z-10 h-full w-1/2 overflow-hidden border-l border-[#C6C8B9]/40 bg-[#F0EEE9]"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/gatefold_couple_cover.jpg"
-                alt="Ilustrasi cat air mempelai sisi kanan"
-                className="pointer-events-none absolute top-0 right-0 h-full object-cover object-center"
-                style={{ width: "200%", maxWidth: "none" }}
+                src="/images/Artboard%201.png"
+                alt=""
+                className="pointer-events-none absolute inset-y-0 right-0 h-full w-[200%] max-w-none object-fill"
               />
             </motion.div>
 
-            {/* Top Couple Names & Bottom Open Invitation Action */}
-            <motion.div
+            {/* Centered Cover Content Overlay */}
+            <motion.section
+              aria-label="Sampul Undangan"
               initial={{ opacity: 1 }}
               animate={{ opacity: isOpening ? 0 : 1 }}
               transition={{
                 duration: 0.3,
                 ease: [0.2, 0, 0, 1],
               }}
-              className={`absolute inset-0 z-20 flex flex-col items-center justify-between px-6 py-8 text-center ${
+              className={`absolute inset-0 z-20 flex flex-col items-center justify-center px-6 py-12 text-center ${
                 isOpening ? "pointer-events-none" : ""
               }`}
             >
-              {/* Top Header */}
-              <div className="flex flex-col items-center gap-1 pt-4">
-                <span className="text-[12px] font-semibold uppercase leading-[16px] tracking-widest text-[#374A2C]">
-                  Undangan Pernikahan
+              <div className="flex flex-col items-center gap-4">
+                <span className="font-cover-body text-[11px] font-bold uppercase leading-[16px] tracking-[1.5px] text-[#45483D]">
+                  UNDANGAN PERNIKAHAN
                 </span>
-                <h1 className="font-cover-display text-[32px] font-semibold italic leading-[38px] tracking-[-0.25px] text-[#1B1C19] text-balance">
+
+                <h1 className="font-cover-display text-[36px] font-normal leading-[44px] tracking-normal text-[#1B1C19] text-balance">
                   {coupleTitle}
                 </h1>
-                <p className="font-cover-mono text-[14px] font-medium leading-[20px] tracking-[0.25px] text-[#444840] tabular-nums">
+
+                <p className="font-cover-headline text-[18px] font-semibold leading-[24px] tracking-[0.25px] text-[#1B1C19] tabular-nums">
                   {config.couple.shortDate}
                 </p>
-              </div>
 
-              {/* Bottom Guest & CTA Card */}
-              <div className="flex w-full max-w-xs flex-col items-center gap-2 rounded-[24px] border border-[#C4C8BD] bg-[#FFFFFF]/95 px-6 py-4 shadow-sm">
-                <div className="flex flex-col items-center gap-1">
-                  <span className="text-[14px] leading-[22px] tracking-[0.15px] text-[#444840] text-pretty">
+                <div className="flex flex-col items-center gap-1 pt-1">
+                  <p className="font-cover-body text-[12px] font-normal leading-[18px] tracking-[0.25px] text-[#45483D] text-pretty">
                     Acara kami akan lebih khidmat dengan kehadiran
-                  </span>
+                  </p>
                   <p
-                    className="font-cover-display text-[18px] font-semibold leading-[24px] text-[#1B1C19]"
+                    className="font-cover-headline text-[18px] font-semibold italic leading-[24px] tracking-[0.25px] text-[#1B1C19]"
                     title={guestName}
                   >
-                    {truncateText(guestName, 24)}
+                    {truncateText(guestName, 28)}
                   </p>
                 </div>
 
                 <button
                   type="button"
                   onClick={handleOpenClick}
-                  className="mt-1 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#374A2C] px-6 py-4 text-[14px] font-semibold leading-[20px] tracking-[0.25px] text-[#FFFFFF] transition-colors duration-150 ease-out hover:bg-[#4E6242] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#374A2C]"
+                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-[#3A4A1C] px-8 py-2.5 font-cover-body text-[14px] font-bold leading-[20px] tracking-[0.5px] text-white transition-all duration-150 ease-out hover:opacity-90 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A4A1C]"
                 >
-                  <MailOpen className="h-[18px] w-[18px]" aria-hidden="true" />
+                  <MailOpen className="h-4 w-4" aria-hidden="true" />
                   <span>Buka Undangan</span>
                 </button>
               </div>
-            </motion.div>
+            </motion.section>
           </main>
         </motion.div>
       )}

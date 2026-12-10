@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import {
+  Cormorant,
   Cormorant_Garamond,
+  Great_Vibes,
   Playfair_Display,
   Plus_Jakarta_Sans,
+  PT_Sans,
   Raleway,
   Spline_Sans_Mono,
 } from "next/font/google";
@@ -41,6 +44,25 @@ const splineMono = Spline_Sans_Mono({
   variable: "--font-spline-mono",
 });
 
+const greatVibes = Great_Vibes({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-great-vibes",
+});
+
+const cormorantCover = Cormorant({
+  subsets: ["latin"],
+  weight: ["400", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-cormorant",
+});
+
+const ptSans = PT_Sans({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-pt-sans",
+});
+
 export async function generateMetadata(): Promise<Metadata> {
   const config = await getWeddingConfig();
   return {
@@ -57,7 +79,7 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${cormorant.variable} ${jakarta.variable} ${playfair.variable} ${raleway.variable} ${splineMono.variable} antialiased`}
+      className={`${cormorant.variable} ${jakarta.variable} ${playfair.variable} ${raleway.variable} ${splineMono.variable} ${greatVibes.variable} ${cormorantCover.variable} ${ptSans.variable} antialiased`}
     >
       <body className="min-h-screen bg-[#FAF7F2] text-[#222624] selection:bg-[#C5A059]/30 selection:text-[#243830]">
         {children}

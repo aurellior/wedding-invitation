@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { Check, Copy, CreditCard, Sparkles } from "lucide-react";
+import { Check, Copy } from "lucide-react";
 import {
   DEFAULT_WEDDING_CONFIG,
   type BankAccount,
@@ -22,9 +22,8 @@ export default function GiftSection({
       setCopiedId(id);
       setTimeout(() => {
         setCopiedId((prev) => (prev === id ? null : prev));
-      }, 2500);
+      }, 2000);
     } catch {
-      // Fallback textarea copy
       const textarea = document.createElement("textarea");
       textarea.value = textToCopy;
       document.body.appendChild(textarea);
@@ -34,111 +33,78 @@ export default function GiftSection({
       setCopiedId(id);
       setTimeout(() => {
         setCopiedId((prev) => (prev === id ? null : prev));
-      }, 2500);
+      }, 2000);
     }
   };
 
   return (
-    <section id="hadiah" className="relative py-16 px-4">
-      <div className="mx-auto">
-        {/* Heading */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="text-center"
-        >
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#C5A059]/40 bg-[#F2ECE1] px-4 py-1 text-[11px] font-medium uppercase tracking-[0.25em] text-[#243830]">
-            <Sparkles className="h-3.5 w-3.5 text-[#C5A059]" />
-            Amplop Digital &amp; Tanda Kasih
-          </span>
-          <h2 className="mt-4 font-serif-luxury text-4xl font-semibold text-[#1C2B24]">
-            Tanda Kasih Pernikahan
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#4A6358]">
-            Doa restu Anda merupakan karunia terindah bagi kami. Namun apabila
-            Anda ingin memberikan tanda kasih secara digital, Anda dapat
-            menyalurkannya melalui rekening berikut:
-          </p>
-        </motion.div>
+    <section
+      id="hadiah"
+      aria-label="Tanda Terima Kasih"
+      className="flex flex-col items-center gap-6 bg-[#FBF9F4] px-6 py-12 text-center"
+    >
+      <motion.div
+        initial={{ opacity: 0, y: 14 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
+        className="flex flex-col items-center gap-2"
+      >
+        <span className="font-cover-body text-[11px] font-bold uppercase leading-[16px] tracking-[1.5px] text-[#534E40]">
+          TANDA TERIMA KASIH
+        </span>
+        <p className="max-w-prose font-cover-body text-[14px] font-normal leading-[22px] tracking-[0.15px] text-[#534E40] text-pretty">
+          Doa restu Bapak/Ibu/Saudara/i merupakan karunia yang sangat berarti
+          bagi kami. Namun jika memberi adalah ungkapan tanda kasih, dapat
+          disampaikan melalui rekening berikut:
+        </p>
+      </motion.div>
 
-        {/* Bank Account Priority Cards */}
-        <div className="mt-10 grid grid-cols-1 gap-5">
-          {config.gifts.accounts.map(
-            (account: BankAccount, idx: number) => {
-              const isCopied = copiedId === account.id;
-              return (
-                <motion.div
-                  key={account.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: idx * 0.12 }}
-                  className="relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[#C5A059]/45 bg-gradient-to-br from-[#1C2B24] via-[#243830] to-[#1C2B24] p-6 text-[#FAF7F2] shadow-xl"
-                >
-                  {/* Subtle Gold Glow */}
-                  <div className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-[#C5A059]/15 blur-2xl" />
+      <div className="flex w-full flex-col gap-4">
+        {config.gifts.accounts.map((account: BankAccount, idx: number) => {
+          const isCopied = copiedId === account.id;
+          return (
+            <motion.article
+              key={account.id}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.55, delay: idx * 0.1 }}
+              className="flex w-full flex-col items-center gap-2 rounded-2xl border border-[#C6C8B9] bg-[#F5F3EE] p-6 text-center"
+            >
+              <span className="font-cover-body text-[11px] font-bold uppercase leading-[16px] tracking-[1.5px] text-[#534E40]">
+                {account.bankName}
+              </span>
+              <p className="font-cover-headline text-[22px] font-semibold leading-[28px] tracking-[0.25px] text-[#3B4324] tabular-nums">
+                {account.accountNumber}
+              </p>
+              <p className="font-cover-body text-[12px] font-normal leading-[18px] tracking-[0.25px] text-[#534E40]">
+                a.n. {account.accountHolder}
+                {account.branch ? ` • ${account.branch}` : ""}
+              </p>
 
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <p className="text-[11px] uppercase tracking-[0.25em] text-[#E5D1A7]/80">
-                        Transfer Rekening
-                      </p>
-                      <h3 className="mt-1 font-serif-luxury text-2xl font-semibold text-[#FAF7F2]">
-                        {account.bankName}
-                      </h3>
-                    </div>
-                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#C5A059]/40 bg-[#FAF7F2]/10 text-[#E5D1A7]">
-                      <CreditCard className="h-5 w-5" />
-                    </div>
-                  </div>
-
-                  <div className="my-7">
-                    <p className="text-[11px] uppercase tracking-[0.2em] text-[#FAF7F2]/65">
-                      Nomor Rekening
-                    </p>
-                    <p className="mt-1.5 font-mono text-2xl font-semibold tracking-[0.16em] text-[#E5D1A7]">
-                      {account.accountNumber}
-                    </p>
-                    <p className="mt-2 text-sm font-medium text-[#FAF7F2]">
-                      a.n. {account.accountHolder}
-                    </p>
-                    {account.branch && (
-                      <p className="mt-0.5 text-xs text-[#FAF7F2]/65">
-                        {account.branch}
-                      </p>
-                    )}
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() =>
-                      void handleCopy(account.id, account.accountNumber)
-                    }
-                    className={`inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border px-4 py-3 text-xs font-semibold tracking-wider transition-all ${
-                      isCopied
-                        ? "border-emerald-400 bg-emerald-500/20 text-emerald-200"
-                        : "border-[#C5A059]/50 bg-[#FAF7F2]/10 text-[#E5D1A7] hover:bg-[#C5A059] hover:text-[#1C2B24]"
-                    }`}
-                  >
-                    {isCopied ? (
-                      <>
-                        <Check className="h-4 w-4" />
-                        <span>Tersalin! ({account.accountNumber})</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-4 w-4" />
-                        <span>Salin Nomor Rekening</span>
-                      </>
-                    )}
-                  </button>
-                </motion.div>
-              );
-            }
-          )}
-        </div>
+              <button
+                type="button"
+                onClick={() =>
+                  void handleCopy(account.id, account.accountNumber)
+                }
+                className="mt-1 inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[#3A4A1C] px-6 py-1.5 font-cover-body text-[12px] font-bold leading-[18px] tracking-[0.25px] text-white transition-all duration-150 ease-out hover:opacity-90 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A4A1C]"
+              >
+                {isCopied ? (
+                  <>
+                    <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Nomor Tersalin</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Salin Rekening</span>
+                  </>
+                )}
+              </button>
+            </motion.article>
+          );
+        })}
       </div>
     </section>
   );

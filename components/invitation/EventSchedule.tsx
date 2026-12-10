@@ -1,15 +1,8 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { motion } from "framer-motion";
-import {
-  CalendarPlus,
-  Clock,
-  MapPin,
-  Navigation,
-  Sparkles,
-  Calendar,
-} from "lucide-react";
+import { CalendarPlus, MapPin } from "lucide-react";
 import {
   DEFAULT_WEDDING_CONFIG,
   buildGoogleCalendarUrl,
@@ -17,241 +10,132 @@ import {
   type WeddingEventDetail,
 } from "@/lib/config/wedding-config";
 
-interface TimeLeft {
-  days: number;
-  hours: number;
-  minutes: number;
-  seconds: number;
-}
-
-function calculateTimeLeft(targetIso: string): TimeLeft {
-  const target = new Date(targetIso).getTime();
-  const now = Date.now();
-  const diff = Math.max(0, target - now);
-
-  return {
-    days: Math.floor(diff / (1000 * 60 * 60 * 24)),
-    hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
-    minutes: Math.floor((diff / 1000 / 60) % 60),
-    seconds: Math.floor((diff / 1000) % 60),
-  };
-}
-
 export default function EventSchedule({
   config = DEFAULT_WEDDING_CONFIG,
 }: {
   config?: WeddingContentConfig;
 }) {
-  const [mounted, setMounted] = useState(false);
-  const [timeLeft, setTimeLeft] = useState<TimeLeft>({
-    days: 0,
-    hours: 0,
-    minutes: 0,
-    seconds: 0,
-  });
-
-  useEffect(() => {
-    setMounted(true);
-    setTimeLeft(calculateTimeLeft(config.couple.weddingDateIso));
-
-    const interval = setInterval(() => {
-      setTimeLeft(calculateTimeLeft(config.couple.weddingDateIso));
-    }, 1000);
-
-    return () => clearInterval(interval);
-  }, [config.couple.weddingDateIso]);
-
-  const countdownItems = [
-    { label: "Hari", value: mounted ? timeLeft.days : 0 },
-    { label: "Jam", value: mounted ? timeLeft.hours : 0 },
-    { label: "Menit", value: mounted ? timeLeft.minutes : 0 },
-    { label: "Detik", value: mounted ? timeLeft.seconds : 0 },
-  ];
-
   const primaryEvent = config.events[0] ?? DEFAULT_WEDDING_CONFIG.events[0];
 
   return (
-    <section
-      id="acara"
-      className="relative overflow-hidden bg-[#F2ECE1]/70 py-16 px-4"
-    >
-      <div className="mx-auto">
-        {/* Section Heading */}
+    <>
+      {/* 4. Acara */}
+      <section
+        id="acara"
+        aria-label="Acara"
+        className="flex flex-col items-center gap-6 bg-[#FBF9F4] px-6 py-12 text-center"
+      >
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.7 }}
-          className="text-center"
+          viewport={{ once: true, margin: "-40px" }}
+          transition={{ duration: 0.6 }}
+          className="flex flex-col items-center gap-2"
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#C5A059]/40 bg-[#FAF7F2] px-4 py-1 text-[11px] font-medium uppercase tracking-[0.25em] text-[#243830]">
-            <Sparkles className="h-3.5 w-3.5 text-[#C5A059]" />
-            Rangkaian Acara
+          <span className="font-cover-body text-[11px] font-bold uppercase leading-[16px] tracking-[1.5px] text-[#534E40]">
+            ACARA
           </span>
-          <h2 className="mt-4 font-serif-luxury text-4xl font-semibold text-[#1C2B24]">
-            Waktu &amp; Tempat Bahagia
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#4A6358]">
-            Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud
-            menyelenggarakan rangkaian acara pernikahan kami pada:
+          <p className="max-w-prose font-cover-body text-[14px] font-normal leading-[22px] tracking-[0.15px] text-[#534E40] text-pretty">
+            Dengan memohon rahmat dan ridho Allah SWT, kami mengundang
+            Bapak/Ibu/Saudara/i untuk menghadiri pernikahan kami.
           </p>
         </motion.div>
 
-        {/* Live Countdown Card */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
+        <motion.h2
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.7, delay: 0.1 }}
-          className="mx-auto mt-10 rounded-3xl border border-[#C5A059]/35 bg-[#1C2B24] p-5 text-[#FAF7F2] shadow-xl"
+          transition={{ duration: 0.6, delay: 0.05 }}
+          className="font-cover-display text-[32px] font-normal leading-[40px] text-[#3B4324]"
         >
-          <p className="text-center text-xs uppercase tracking-[0.28em] text-[#E5D1A7]">
-            Menuju Hari Bahagia • {config.couple.weddingDateDisplay}
-          </p>
+          {config.couple.weddingDateDisplay}
+        </motion.h2>
 
-          <div className="mt-5 grid grid-cols-4 gap-2.5">
-            {countdownItems.map((item) => (
-              <div
-                key={item.label}
-                className="flex flex-col items-center justify-center rounded-2xl border border-[#C5A059]/30 bg-[#243830]/90 px-2 py-4 text-center shadow-inner"
-              >
-                <span className="font-serif-luxury text-3xl font-bold tracking-wider text-[#E5D1A7]">
-                  {String(item.value).padStart(2, "0")}
-                </span>
-                <span className="mt-1 text-[10px] font-medium uppercase tracking-[0.2em] text-[#FAF7F2]/75">
-                  {item.label}
-                </span>
-              </div>
-            ))}
-          </div>
-        </motion.div>
-
-        {/* Event Cards Grid (Akad & Resepsi) */}
-        <div className="mt-10 grid grid-cols-1 gap-6">
-          {config.events.map(
-            (event: WeddingEventDetail, idx: number) => (
-              <motion.div
-                key={event.id}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.7, delay: idx * 0.15 }}
-                className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[#C5A059]/35 bg-[#FAF7F2] p-6 shadow-[0_14px_40px_rgba(36,56,48,0.07)]"
-              >
-                {/* Decorative top accent */}
-                <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#243830] via-[#C5A059] to-[#243830]" />
-
-                <div>
-                  <div className="flex items-center justify-end">
-                    <span className="font-serif-luxury text-sm italic text-[#C5A059]">
-                      0{idx + 1}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-2 font-serif-luxury text-3xl font-semibold text-[#1C2B24]">
-                    {event.title}
-                  </h3>
-
-                  <div className="mt-6 space-y-3.5 border-y border-[#C5A059]/25 py-5 text-sm text-[#222624]">
-                    <div className="flex items-start gap-3">
-                      <Calendar className="mt-0.5 h-4 w-4 shrink-0 text-[#C5A059]" />
-                      <div>
-                        <p className="font-semibold text-[#1C2B24]">
-                          {event.dateDisplay}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-start gap-3">
-                      <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#C5A059]" />
-                      <div>
-                        <p className="font-medium text-[#243830]">
-                          {event.timeDisplay}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-start gap-3">
-                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#C5A059]" />
-                      <div>
-                        <p className="font-semibold text-[#1C2B24]">
-                          {event.venueName}
-                        </p>
-                        <p className="mt-0.5 text-xs leading-relaxed text-[#4A6358]">
-                          {event.venueAddress}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Action Buttons */}
-                <div className="mt-7 flex flex-col gap-3">
-                  <a
-                    href={buildGoogleCalendarUrl(event, config.couple)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#243830] px-4 py-3 text-xs font-medium tracking-wide text-[#FAF7F2] shadow-sm transition-colors hover:bg-[#1C2B24]"
-                  >
-                    <CalendarPlus className="h-4 w-4 text-[#E5D1A7]" />
-                    <span>Add to Google Calendar</span>
-                  </a>
-
-                  <a
-                    href={event.googleMapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-[#C5A059]/50 bg-[#FAF7F2] px-4 py-3 text-xs font-semibold tracking-wide text-[#243830] transition-colors hover:bg-[#F2ECE1]"
-                  >
-                    <Navigation className="h-4 w-4 text-[#C5A059]" />
-                    <span>Petunjuk Lokasi</span>
-                  </a>
-                </div>
-              </motion.div>
-            )
-          )}
-        </div>
-
-        {/* Embedded Google Maps */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, delay: 0.2 }}
-          className="mt-8 overflow-hidden rounded-3xl border-2 border-[#C5A059]/40 bg-[#FAF7F2] p-3 shadow-lg"
-        >
-          <div className="mb-3 flex flex-col justify-between gap-2 px-2">
-            <div>
-              <h4 className="font-serif-luxury text-xl font-semibold text-[#1C2B24]">
-                Peta Lokasi — {primaryEvent.venueName}
-              </h4>
-              <p className="text-xs text-[#4A6358]">
-                {primaryEvent.venueAddress}
-              </p>
-            </div>
-            <a
-              href={primaryEvent.googleMapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 self-start rounded-full border border-[#C5A059]/40 bg-[#F2ECE1] px-3.5 py-1.5 text-xs font-medium text-[#243830] transition-colors hover:bg-[#E5D1A7]/40"
+        <div className="grid w-full grid-cols-2 gap-4">
+          {config.events.map((event: WeddingEventDetail, idx: number) => (
+            <motion.div
+              key={event.id}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.55, delay: idx * 0.1 }}
+              className="flex flex-col items-center justify-between gap-2 rounded-2xl bg-[#F5F3EE] p-4"
             >
-              <Navigation className="h-3.5 w-3.5 text-[#C5A059]" />
-              <span>Buka di Aplikasi Google Maps</span>
-            </a>
-          </div>
+              <div className="flex flex-col items-center gap-1">
+                <h3 className="font-cover-headline text-[18px] font-semibold leading-[24px] tracking-[0.25px] text-[#3B4324]">
+                  {event.title}
+                </h3>
+                <p className="font-cover-body text-[12px] font-normal leading-[18px] tracking-[0.25px] text-[#534E40] tabular-nums">
+                  {event.timeDisplay}
+                </p>
+              </div>
 
-          <div className="relative h-72 w-full overflow-hidden rounded-2xl border border-[#C5A059]/25">
-            <iframe
-              title={`Lokasi Pernikahan ${primaryEvent.venueName}`}
-              src={primaryEvent.googleMapsEmbedUrl}
-              className="h-full w-full border-0"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-            />
-          </div>
+              <a
+                href={buildGoogleCalendarUrl(event, config.couple)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 inline-flex items-center gap-1 text-[11px] font-bold tracking-[0.25px] text-[#3A4A1C] underline-offset-2 transition-opacity hover:opacity-80 hover:underline"
+              >
+                <CalendarPlus className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Simpan Tanggal</span>
+              </a>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* 5. Lokasi */}
+      <section
+        id="lokasi"
+        aria-label="Lokasi"
+        className="flex flex-col items-center gap-4 bg-[#FBF9F4] px-6 pb-12 text-center"
+      >
+        <span className="font-cover-body text-[11px] font-bold uppercase leading-[16px] tracking-[1.5px] text-[#534E40]">
+          LOKASI
+        </span>
+
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="flex flex-col items-center gap-1"
+        >
+          <h2 className="font-cover-display text-[32px] font-normal leading-[40px] text-[#3B4324]">
+            {primaryEvent.venueName}
+          </h2>
+          <p className="max-w-prose font-cover-body text-[14px] font-normal leading-[22px] tracking-[0.15px] text-[#534E40]">
+            {primaryEvent.venueAddress}
+          </p>
         </motion.div>
-      </div>
-    </section>
+
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.08 }}
+          className="h-52 w-full overflow-hidden rounded-2xl border border-[#C6C8B9] bg-[#F5F3EE]"
+        >
+          <iframe
+            title={`Peta Lokasi ${primaryEvent.venueName}`}
+            src={primaryEvent.googleMapsEmbedUrl}
+            className="h-full w-full border-0"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
+        </motion.div>
+
+        <a
+          href={primaryEvent.googleMapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-[#3A4A1C] px-6 py-2.5 font-cover-body text-[14px] font-bold leading-[20px] tracking-[0.5px] text-white transition-all duration-150 ease-out hover:opacity-90 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A4A1C]"
+        >
+          <MapPin className="h-4 w-4" aria-hidden="true" />
+          <span>Buka Peta (Google Maps)</span>
+        </a>
+      </section>
+    </>
   );
 }
