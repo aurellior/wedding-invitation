@@ -269,20 +269,12 @@ export default async function InvitationPage({
 
               {/* Milestone 3: Bandung */}
               <article className="flex flex-col items-center gap-2 rounded-2xl border border-[#C6C8B9]/40 bg-[#FBF9F4] p-6 text-center">
-                <div className="relative h-24 w-44">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="/images/kholisSMA.png"
-                    alt="Ilustrasi Kholis di Bandung"
-                    className="absolute inset-0 h-full w-full object-contain"
-                  />
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="/images/velaSMA.png"
-                    alt="Ilustrasi Vela di Bandung"
-                    className="absolute inset-0 h-full w-full object-contain"
-                  />
-                </div>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/kholis-vela1.png"
+                  alt="Ilustrasi Kholis dan Vela di Bandung"
+                  className="h-24 w-auto object-contain"
+                />
                 <h3 className="font-cover-headline text-[18px] font-semibold leading-[24px] tracking-[0.25px] text-[#3B4324]">
                   Bandung
                 </h3>
@@ -334,18 +326,18 @@ export default async function InvitationPage({
         <section
           id="penutup"
           aria-label="Penutup"
-          className="relative flex flex-col items-center gap-8 overflow-hidden bg-[#F5F3EE] px-6 py-12 text-center"
+          className="relative flex flex-col items-center gap-8 overflow-hidden bg-[#FBF9F4] px-6 py-12 text-center"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/masjid%20watercolor.png"
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-bottom opacity-60"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-auto w-full opacity-35 mix-blend-multiply"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#FBF9F4] via-[#FBF9F4]/85 to-transparent"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#FBF9F4] via-[#FBF9F4]/65 to-[#FBF9F4]/20"
           />
 
           <div className="relative z-10 flex flex-col items-center gap-2">

@@ -86,7 +86,7 @@ export default function RsvpForm({
       };
       setSavedRsvp(simulatedRsvp);
       setSuccessMsg(
-        `Terima kasih, ${truncateText(registeredGuest.name, 24)}. Konfirmasi kehadiran Anda (${ATTENDANCE_LABELS[attendanceStatus]}) telah dicatat dalam simulasi preview.`
+        `Terima kasih, ${truncateText(registeredGuest.name, 24)}. Konfirmasi kehadiran Anda telah dicatat dalam simulasi preview.`
       );
       setIsEditing(false);
       setIsSubmitting(false);
@@ -125,8 +125,7 @@ export default function RsvpForm({
 
       setSavedRsvp(result.data);
       setSuccessMsg(
-        result.message ??
-          `Terima kasih, ${truncateText(registeredGuest.name, 24)}. Konfirmasi kehadiran Anda (${ATTENDANCE_LABELS[result.data.attendance_status]}) telah kami catat.`
+        `Terima kasih, ${truncateText(registeredGuest.name, 24)}. Konfirmasi kehadiran Anda telah kami catat.`
       );
       setIsEditing(false);
     } catch {
@@ -180,12 +179,26 @@ export default function RsvpForm({
                 />
                 <p className="font-cover-body text-[14px] leading-[22px] text-[#3B4324] text-pretty">
                   {successMsg ??
-                    `Terima kasih, ${truncateText(registeredGuest.name, 24)}. Konfirmasi kehadiran Anda (${ATTENDANCE_LABELS[savedRsvp.attendance_status]}${
-                      savedRsvp.attendance_status !== "tidak_hadir"
-                        ? ` • ${savedRsvp.pax} Orang`
-                        : ""
-                    }) telah kami catat.`}
+                    `Terima kasih, ${truncateText(registeredGuest.name, 24)}. Konfirmasi kehadiran Anda telah kami catat.`}
                 </p>
+
+                {/* Separate Status & Pax Labels */}
+                <div className="flex flex-wrap items-center justify-center gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C6C8B9] bg-[#F5F3EE] px-3.5 py-1 font-cover-body text-[12px] text-[#534E40]">
+                    <span>Status:</span>
+                    <strong className="font-bold text-[#3A4A1C]">
+                      {ATTENDANCE_LABELS[savedRsvp.attendance_status]}
+                    </strong>
+                  </span>
+                  {savedRsvp.attendance_status !== "tidak_hadir" && (
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C6C8B9] bg-[#F5F3EE] px-3.5 py-1 font-cover-body text-[12px] text-[#534E40]">
+                      <span>Jumlah Tamu:</span>
+                      <strong className="font-bold text-[#3B4324] tabular-nums">
+                        {savedRsvp.pax} Orang
+                      </strong>
+                    </span>
+                  )}
+                </div>
                 <button
                   type="button"
                   onClick={() => setIsEditing(true)}
@@ -329,7 +342,7 @@ export default function RsvpForm({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#6D543E] px-8 py-2.5 font-cover-body text-[14px] font-bold leading-[20px] tracking-[0.5px] text-white transition-all duration-150 ease-out hover:opacity-90 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6D543E] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#3A4A1C] px-8 py-2.5 font-cover-body text-[14px] font-bold leading-[20px] tracking-[0.5px] text-white transition-all duration-150 ease-out hover:opacity-90 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A4A1C] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {isSubmitting ? (
                     <>

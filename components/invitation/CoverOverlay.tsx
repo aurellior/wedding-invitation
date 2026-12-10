@@ -76,7 +76,7 @@ export default function CoverOverlay({
               ease: [0.2, 0, 0, 1],
             },
           }}
-          className={`fixed inset-0 z-50 flex items-stretch justify-center overflow-hidden font-cover-body text-[#1B1C19] ${
+          className={`fixed inset-0 z-50 flex items-stretch justify-center overflow-hidden font-cover-body text-[#3B4324] ${
             isOpening ? "pointer-events-none" : ""
           }`}
         >
@@ -134,24 +134,24 @@ export default function CoverOverlay({
               }`}
             >
               <div className="flex flex-col items-center gap-4">
-                <span className="font-cover-body text-[11px] font-bold uppercase leading-[16px] tracking-[1.5px] text-[#45483D]">
+                <span className="font-cover-body text-[11px] font-bold uppercase leading-[16px] tracking-[1.5px] text-[#534E40]">
                   UNDANGAN PERNIKAHAN
                 </span>
 
-                <h1 className="font-cover-display text-[36px] font-normal leading-[44px] tracking-normal text-[#1B1C19] text-balance">
+                <h1 className="font-cover-display text-[36px] font-normal leading-[44px] tracking-normal text-[#3B4324] text-balance">
                   {coupleTitle}
                 </h1>
 
-                <p className="font-cover-headline text-[18px] font-semibold leading-[24px] tracking-[0.25px] text-[#1B1C19] tabular-nums">
+                <p className="font-cover-headline text-[18px] font-semibold leading-[24px] tracking-[0.25px] text-[#3B4324] tabular-nums">
                   {config.couple.shortDate}
                 </p>
 
                 <div className="flex flex-col items-center gap-1 pt-1">
-                  <p className="font-cover-body text-[12px] font-normal leading-[18px] tracking-[0.25px] text-[#45483D] text-pretty">
+                  <p className="font-cover-body text-[12px] font-normal leading-[18px] tracking-[0.25px] text-[#534E40] text-pretty">
                     Acara kami akan lebih khidmat dengan kehadiran
                   </p>
                   <p
-                    className="font-cover-headline text-[18px] font-semibold italic leading-[24px] tracking-[0.25px] text-[#1B1C19]"
+                    className="font-cover-headline text-[18px] font-semibold italic leading-[24px] tracking-[0.25px] text-[#3B4324]"
                     title={guestName}
                   >
                     {truncateText(guestName, 28)}

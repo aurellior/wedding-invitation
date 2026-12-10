@@ -2,7 +2,13 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { CalendarPlus, MapPin } from "lucide-react";
+import {
+  Calendar,
+  CalendarPlus,
+  Heart,
+  MapPin,
+  Sparkles,
+} from "lucide-react";
 import {
   DEFAULT_WEDDING_CONFIG,
   buildGoogleCalendarUrl,
@@ -41,47 +47,68 @@ export default function EventSchedule({
           </p>
         </motion.div>
 
-        <motion.h2
-          initial={{ opacity: 0, y: 12 }}
+        {/* Featured Olive Green Event Card */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.05 }}
-          className="font-cover-display text-[32px] font-normal leading-[40px] text-[#3B4324]"
+          className="flex w-full flex-col items-center gap-6 rounded-3xl bg-[#3A4A1C] p-6 text-white shadow-sm"
         >
-          {config.couple.weddingDateDisplay}
-        </motion.h2>
+          <div className="flex flex-col items-center gap-1.5">
+            <Calendar
+              className="h-5 w-5 text-[#D6EAAC]"
+              aria-hidden="true"
+            />
+            <h2 className="font-cover-display text-[32px] font-normal leading-[40px] text-white">
+              {config.couple.weddingDateDisplay}
+            </h2>
+          </div>
 
-        <div className="grid w-full grid-cols-2 gap-4">
-          {config.events.map((event: WeddingEventDetail, idx: number) => (
-            <motion.div
-              key={event.id}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.55, delay: idx * 0.1 }}
-              className="flex flex-col items-center justify-between gap-2 rounded-2xl bg-[#F5F3EE] p-4"
-            >
-              <div className="flex flex-col items-center gap-1">
-                <h3 className="font-cover-headline text-[18px] font-semibold leading-[24px] tracking-[0.25px] text-[#3B4324]">
-                  {event.title}
-                </h3>
-                <p className="font-cover-body text-[12px] font-normal leading-[18px] tracking-[0.25px] text-[#534E40] tabular-nums">
-                  {event.timeDisplay}
-                </p>
-              </div>
+          <div
+            className="h-px w-16 bg-white/25"
+            aria-hidden="true"
+          />
 
-              <a
-                href={buildGoogleCalendarUrl(event, config.couple)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-1 inline-flex items-center gap-1 text-[11px] font-bold tracking-[0.25px] text-[#3A4A1C] underline-offset-2 transition-opacity hover:opacity-80 hover:underline"
+          <div className="grid w-full grid-cols-2 gap-4">
+            {config.events.map((event: WeddingEventDetail, idx: number) => (
+              <div
+                key={event.id}
+                className="flex flex-col items-center justify-between gap-2 rounded-2xl border border-white/20 bg-white/10 p-4"
               >
-                <CalendarPlus className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Simpan Tanggal</span>
-              </a>
-            </motion.div>
-          ))}
-        </div>
+                <div className="flex flex-col items-center gap-1">
+                  {idx === 0 ? (
+                    <Heart
+                      className="h-4 w-4 text-[#D6EAAC]"
+                      aria-hidden="true"
+                    />
+                  ) : (
+                    <Sparkles
+                      className="h-4 w-4 text-[#D6EAAC]"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <h3 className="font-cover-headline text-[18px] font-semibold leading-[24px] tracking-[0.25px] text-white">
+                    {event.title}
+                  </h3>
+                  <p className="font-cover-body text-[12px] font-normal leading-[18px] tracking-[0.25px] text-[#D6EAAC] tabular-nums">
+                    {event.timeDisplay}
+                  </p>
+                </div>
+
+                <a
+                  href={buildGoogleCalendarUrl(event, config.couple)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-1 inline-flex items-center gap-1 text-[11px] font-bold tracking-[0.25px] text-white/85 underline-offset-2 transition-colors hover:text-[#D6EAAC] hover:underline"
+                >
+                  <CalendarPlus className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Simpan Tanggal</span>
+                </a>
+              </div>
+            ))}
+          </div>
+        </motion.div>
       </section>
 
       {/* 5. Lokasi */}

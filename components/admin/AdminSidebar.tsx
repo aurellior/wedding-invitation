@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -21,11 +21,6 @@ import {
   DEFAULT_WEDDING_CONFIG,
   type WeddingContentConfig,
 } from "@/lib/config/wedding-config";
-import {
-  AdminContentPageSkeleton,
-  AdminTablePageSkeleton,
-  DashboardOverviewSkeleton,
-} from "@/components/admin/AdminSkeleton";
 
 interface NavItem {
   label: string;
@@ -93,60 +88,85 @@ export default function AdminSidebar({
     ? `/?to=Bapak%2FIbu%20Tamu%20Kehormatan&preview=${encodeURIComponent(previewToken)}`
     : "/?to=Bapak%2FIbu%20Tamu%20Kehormatan&preview=true";
 
-  // Navigation progress & instant skeleton transition state
+  // Navigation progress state (tracks active route transition without unmounting children)
   const [pendingPath, setPendingPath] = useState<string | null>(null);
   const [progress, setProgress] = useState<number>(0);
   const [showTopBar, setShowTopBar] = useState<boolean>(false);
+  const prevPathnameRef = useRef<string>(pathname);
+  const hideBarTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Prefetch all admin routes on mount for snappy transitions
+  // Complete top progress bar ONLY when pathname actually changes
   useEffect(() => {
-    NAV_ITEMS.forEach((item) => {
-      router.prefetch(item.href);
-    });
-  }, [router]);
-
-  // Complete top progress bar when pathname updates
-  useEffect(() => {
-    if (pendingPath) {
+    if (prevPathnameRef.current !== pathname) {
+      prevPathnameRef.current = pathname;
+      setPendingPath(null);
       setProgress(100);
-      const timer = setTimeout(() => {
+      if (hideBarTimerRef.current) {
+        clearTimeout(hideBarTimerRef.current);
+      }
+      hideBarTimerRef.current = setTimeout(() => {
         setShowTopBar(false);
-        setPendingPath(null);
         setProgress(0);
+        hideBarTimerRef.current = null;
       }, 220);
-      return () => clearTimeout(timer);
     }
-  }, [pathname, pendingPath]);
+  }, [pathname]);
 
-  // Animate progress while navigation is in-flight
   useEffect(() => {
-    if (!pendingPath || pendingPath === pathname) return;
+    return () => {
+      if (hideBarTimerRef.current) {
+        clearTimeout(hideBarTimerRef.current);
+      }
+    };
+  }, []);
+
+  // Animate progress bar while a route navigation is genuinely in-flight
+  useEffect(() => {
+    const targetPathname = pendingPath ? pendingPath.split("?")[0] : null;
+    if (!targetPathname || targetPathname === pathname) return;
+
+    if (hideBarTimerRef.current) {
+      clearTimeout(hideBarTimerRef.current);
+      hideBarTimerRef.current = null;
+    }
 
     setShowTopBar(true);
     setProgress(28);
 
-    const t1 = setTimeout(() => setProgress(58), 120);
-    const t2 = setTimeout(() => setProgress(82), 320);
-    const t3 = setTimeout(() => setProgress(92), 700);
+    const t1 = setTimeout(() => setProgress(58), 150);
+    const t2 = setTimeout(() => setProgress(82), 450);
+    const t3 = setTimeout(() => setProgress(92), 1000);
+    // Safety fallback only if a navigation is unexpectedly aborted
+    const safetyReset = setTimeout(() => {
+      setPendingPath(null);
+      setShowTopBar(false);
+      setProgress(0);
+    }, 15000);
 
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
       clearTimeout(t3);
+      clearTimeout(safetyReset);
     };
   }, [pendingPath, pathname]);
 
-  // Intercept internal /admin link clicks inside main content to trigger top bar & skeleton
+  // Track internal /admin link clicks inside main content to show progress bar
   const handleContentClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
     const anchor = (e.target as HTMLElement).closest("a");
     if (!anchor) return;
     const href = anchor.getAttribute("href");
     const target = anchor.getAttribute("target");
+    const targetPathname = href ? href.split("?")[0] : null;
     if (
       href &&
+      targetPathname &&
       href.startsWith("/admin") &&
       target !== "_blank" &&
-      href !== pathname
+      targetPathname !== pathname
     ) {
       setPendingPath(href);
     }
@@ -161,7 +181,9 @@ export default function AdminSidebar({
     );
   }
 
-  const activeOrPendingPath = pendingPath ?? pathname;
+  const pendingPathname = pendingPath ? pendingPath.split("?")[0] : null;
+  const isNavigating = Boolean(pendingPathname && pendingPathname !== pathname);
+  const activeOrPendingPath = pendingPathname ?? pathname;
 
   const isActive = (href: string) => {
     if (href === "/admin") {
@@ -170,8 +192,14 @@ export default function AdminSidebar({
     return activeOrPendingPath.startsWith(href);
   };
 
-  const handleNavClick = (href: string) => {
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
     setMobileOpen(false);
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
     if (href !== pathname) {
       setPendingPath(href);
     }
@@ -190,8 +218,6 @@ export default function AdminSidebar({
       setLoggingOut(false);
     }
   };
-
-  const isNavigating = Boolean(pendingPath && pendingPath !== pathname);
 
   return (
     <div className="min-h-screen bg-[#FAF7F2] text-[#222624] flex flex-col lg:flex-row relative">
@@ -277,13 +303,13 @@ export default function AdminSidebar({
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const active = isActive(item.href);
-              const isItemLoading = pendingPath === item.href && pathname !== item.href;
+              const isItemLoading = pendingPathname === item.href && pathname !== item.href;
 
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  onClick={() => handleNavClick(item.href)}
+                  onClick={(e) => handleNavClick(e, item.href)}
                   className={`group flex items-center gap-3.5 px-3.5 py-3 rounded-xl transition-all duration-200 ${
                     active
                       ? "bg-[#C5A059] text-[#243830] shadow-md font-semibold"
@@ -385,18 +411,12 @@ export default function AdminSidebar({
           </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
-          {isNavigating ? (
-            pendingPath === "/admin" ? (
-              <DashboardOverviewSkeleton />
-            ) : pendingPath === "/admin/content" ? (
-              <AdminContentPageSkeleton />
-            ) : (
-              <AdminTablePageSkeleton />
-            )
-          ) : (
-            children
-          )}
+        <main
+          className={`flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto transition-opacity duration-150 ${
+            isNavigating ? "opacity-60 pointer-events-none" : "opacity-100"
+          }`}
+        >
+          {children}
         </main>
       </div>
     </div>
