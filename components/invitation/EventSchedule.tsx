@@ -47,26 +47,26 @@ export default function EventSchedule({
           </p>
         </motion.div>
 
-        {/* Featured Olive Green Event Card */}
+        {/* Soft Botanical Sage Event Card */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.05 }}
-          className="flex w-full flex-col items-center gap-6 rounded-3xl bg-[#3A4A1C] p-6 text-white shadow-sm"
+          className="flex w-full flex-col items-center gap-6 rounded-3xl border border-[#3A4A1C]/20 bg-[#D6EAAC]/70 p-6 text-[#131F00]"
         >
           <div className="flex flex-col items-center gap-1.5">
             <Calendar
-              className="h-5 w-5 text-[#D6EAAC]"
+              className="h-5 w-5 text-[#3A4A1C]"
               aria-hidden="true"
             />
-            <h2 className="font-cover-display text-[32px] font-normal leading-[40px] text-white">
+            <h2 className="font-cover-display text-[32px] font-normal leading-[40px] text-[#131F00]">
               {config.couple.weddingDateDisplay}
             </h2>
           </div>
 
           <div
-            className="h-px w-16 bg-white/25"
+            className="h-px w-16 bg-[#3A4A1C]/20"
             aria-hidden="true"
           />
 
@@ -74,24 +74,24 @@ export default function EventSchedule({
             {config.events.map((event: WeddingEventDetail, idx: number) => (
               <div
                 key={event.id}
-                className="flex flex-col items-center justify-between gap-2 rounded-2xl border border-white/20 bg-white/10 p-4"
+                className="flex flex-col items-center justify-between gap-2 rounded-2xl border border-[#3A4A1C]/15 bg-[#FBF9F4]/85 p-4"
               >
                 <div className="flex flex-col items-center gap-1">
                   {idx === 0 ? (
                     <Heart
-                      className="h-4 w-4 text-[#D6EAAC]"
+                      className="h-4 w-4 text-[#3A4A1C]"
                       aria-hidden="true"
                     />
                   ) : (
                     <Sparkles
-                      className="h-4 w-4 text-[#D6EAAC]"
+                      className="h-4 w-4 text-[#3A4A1C]"
                       aria-hidden="true"
                     />
                   )}
-                  <h3 className="font-cover-headline text-[18px] font-semibold leading-[24px] tracking-[0.25px] text-white">
+                  <h3 className="font-cover-headline text-[18px] font-semibold leading-[24px] tracking-[0.25px] text-[#131F00]">
                     {event.title}
                   </h3>
-                  <p className="font-cover-body text-[12px] font-normal leading-[18px] tracking-[0.25px] text-[#D6EAAC] tabular-nums">
+                  <p className="font-cover-body text-[12px] font-normal leading-[18px] tracking-[0.25px] text-[#534E40] tabular-nums">
                     {event.timeDisplay}
                   </p>
                 </div>
@@ -100,7 +100,7 @@ export default function EventSchedule({
                   href={buildGoogleCalendarUrl(event, config.couple)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-1 inline-flex items-center gap-1 text-[11px] font-bold tracking-[0.25px] text-white/85 underline-offset-2 transition-colors hover:text-[#D6EAAC] hover:underline"
+                  className="mt-1 inline-flex items-center gap-1 text-[11px] font-bold tracking-[0.25px] text-[#3A4A1C] underline-offset-2 transition-opacity hover:opacity-80 hover:underline"
                 >
                   <CalendarPlus className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Simpan Tanggal</span>
