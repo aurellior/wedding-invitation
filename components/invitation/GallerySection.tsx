@@ -1,188 +1,32 @@
 "use client";
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import {
+  DEFAULT_GALLERY_PHOTOS,
+  GALLERY_ALBUM_META,
+  GALLERY_ALBUM_ORDER,
+} from "@/lib/config/gallery-defaults";
+import type { GalleryPhotoRecord } from "@/types/wedding";
 
-interface GalleryPhoto {
-  id: string;
-  src: string;
-  alt: string;
-  orientation: "portrait" | "landscape";
-  objectPosition: string;
+export interface GallerySectionProps {
+  photos?: GalleryPhotoRecord[];
 }
 
-interface GalleryAlbum {
+interface GalleryAlbumGroup {
   id: string;
   title: string;
-  shortLabel: string;
-  photos: GalleryPhoto[];
+  photos: GalleryPhotoRecord[];
 }
-
-const GALLERY_ALBUMS: GalleryAlbum[] = [
-  {
-    id: "gallery-lamaran",
-    title: "Momen Lamaran Kami",
-    shortLabel: "Momen Lamaran",
-    photos: [
-      {
-        id: "lamaran-01",
-        src: "/images/26092026 - Momen Lamaran Kami/DSC05996.JPG",
-        alt: "Momen Lamaran Kami — Foto 01",
-        orientation: "portrait",
-        objectPosition: "50% 20%",
-      },
-      {
-        id: "lamaran-02",
-        src: "/images/26092026 - Momen Lamaran Kami/DSC06006.JPG",
-        alt: "Momen Lamaran Kami — Foto 02",
-        orientation: "landscape",
-        objectPosition: "80% 20%",
-      },
-      {
-        id: "lamaran-03",
-        src: "/images/26092026 - Momen Lamaran Kami/DSC06013.JPG",
-        alt: "Momen Lamaran Kami — Foto 03",
-        orientation: "landscape",
-        objectPosition: "80% 20%",
-      },
-      {
-        id: "lamaran-04",
-        src: "/images/26092026 - Momen Lamaran Kami/DSC06030.JPG",
-        alt: "Momen Lamaran Kami — Foto 04",
-        orientation: "landscape",
-        objectPosition: "50% 20%",
-      },
-      {
-        id: "lamaran-05",
-        src: "/images/26092026 - Momen Lamaran Kami/DSC06033.JPG",
-        alt: "Momen Lamaran Kami — Foto 05",
-        orientation: "landscape",
-        objectPosition: "50% 20%",
-      },
-      {
-        id: "lamaran-06",
-        src: "/images/26092026 - Momen Lamaran Kami/DSC06046.JPG",
-        alt: "Momen Lamaran Kami — Foto 06",
-        orientation: "portrait",
-        objectPosition: "50% 22%",
-      },
-      {
-        id: "lamaran-07",
-        src: "/images/26092026 - Momen Lamaran Kami/DSC06050.JPG",
-        alt: "Momen Lamaran Kami — Foto 07",
-        orientation: "portrait",
-        objectPosition: "50% 22%",
-      },
-      {
-        id: "lamaran-08",
-        src: "/images/26092026 - Momen Lamaran Kami/DSC06091.JPG",
-        alt: "Momen Lamaran Kami — Foto 08",
-        orientation: "landscape",
-        objectPosition: "52% 20%",
-      },
-      {
-        id: "lamaran-09",
-        src: "/images/26092026 - Momen Lamaran Kami/DSC06111.JPG",
-        alt: "Momen Lamaran Kami — Foto 09",
-        orientation: "portrait",
-        objectPosition: "50% 22%",
-      },
-    ],
-  },
-  {
-    id: "gallery-fotobiru",
-    title: "Momen Foto Biru Kami",
-    shortLabel: "Foto Biru",
-    photos: [
-      {
-        id: "fotobiru-01",
-        src: "/images/05092026 - Momen Foto Biru Kami/Copy of Copy of IMG_9797.JPG",
-        alt: "Momen Foto Biru Kami — Foto 01",
-        orientation: "portrait",
-        objectPosition: "50% 30%",
-      },
-      {
-        id: "fotobiru-02",
-        src: "/images/05092026 - Momen Foto Biru Kami/Copy of Copy of IMG_9800.JPG",
-        alt: "Momen Foto Biru Kami — Foto 02",
-        orientation: "portrait",
-        objectPosition: "50% 10%",
-      },
-      {
-        id: "fotobiru-03",
-        src: "/images/05092026 - Momen Foto Biru Kami/Copy of Copy of IMG_9803.JPG",
-        alt: "Momen Foto Biru Kami — Foto 03",
-        orientation: "portrait",
-        objectPosition: "50% 10%",
-      },
-      {
-        id: "fotobiru-04",
-        src: "/images/05092026 - Momen Foto Biru Kami/Copy of Copy of IMG_9805.JPG",
-        alt: "Momen Foto Biru Kami — Foto 04",
-        orientation: "portrait",
-        objectPosition: "50% 30%",
-      },
-      {
-        id: "fotobiru-05",
-        src: "/images/05092026 - Momen Foto Biru Kami/Copy of Copy of IMG_9810.JPG",
-        alt: "Momen Foto Biru Kami — Foto 05",
-        orientation: "portrait",
-        objectPosition: "50% 30%",
-      },
-      {
-        id: "fotobiru-06",
-        src: "/images/05092026 - Momen Foto Biru Kami/Copy of Copy of IMG_9811.JPG",
-        alt: "Momen Foto Biru Kami — Foto 06",
-        orientation: "portrait",
-        objectPosition: "50% 30%",
-      },
-      {
-        id: "fotobiru-07",
-        src: "/images/05092026 - Momen Foto Biru Kami/Copy of Copy of IMG_9813.JPG",
-        alt: "Momen Foto Biru Kami — Foto 07",
-        orientation: "portrait",
-        objectPosition: "50% 30%",
-      },
-      {
-        id: "fotobiru-08",
-        src: "/images/05092026 - Momen Foto Biru Kami/Copy of Copy of IMG_9815.JPG",
-        alt: "Momen Foto Biru Kami — Foto 08",
-        orientation: "portrait",
-        objectPosition: "50% 35%",
-      },
-      {
-        id: "fotobiru-09",
-        src: "/images/05092026 - Momen Foto Biru Kami/Copy of Copy of IMG_9818.JPG",
-        alt: "Momen Foto Biru Kami — Foto 09",
-        orientation: "portrait",
-        objectPosition: "50% 35%",
-      },
-      {
-        id: "fotobiru-10",
-        src: "/images/05092026 - Momen Foto Biru Kami/Copy of Copy of IMG_9821.JPG",
-        alt: "Momen Foto Biru Kami — Foto 10",
-        orientation: "portrait",
-        objectPosition: "50% 45%",
-      },
-      {
-        id: "fotobiru-11",
-        src: "/images/05092026 - Momen Foto Biru Kami/Copy of Copy of IMG_9823.JPG",
-        alt: "Momen Foto Biru Kami — Foto 11",
-        orientation: "portrait",
-        objectPosition: "50% 75%",
-      },
-    ],
-  },
-];
 
 function padTwo(num: number): string {
   return String(num).padStart(2, "0");
 }
 
 interface GalleryRowProps {
-  album: GalleryAlbum;
+  album: GalleryAlbumGroup;
   albumIndex: number;
   onSelectPhoto: (albumIndex: number, photoIndex: number) => void;
 }
@@ -212,12 +56,43 @@ function GalleryRow({ album, albumIndex, onSelectPhoto }: GalleryRowProps) {
       el.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", syncScrollState);
     };
-  }, [syncScrollState]);
+  }, [syncScrollState, album.photos.length]);
 
   const scrollByCard = (dir: -1 | 1) => {
     const el = trackRef.current;
     if (!el) return;
-    el.scrollBy({ left: dir * 192, behavior: "smooth" });
+
+    const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+    const currentScroll = el.scrollLeft;
+    const trackRect = el.getBoundingClientRect();
+    const scrollPadLeft =
+      Number.parseFloat(window.getComputedStyle(el).scrollPaddingLeft) || 0;
+
+    // Calculate each card's exact snap target offset so mixed portrait/landscape cards never snap back
+    const snapPositions = Array.from(el.children).map((child) => {
+      const rect = (child as HTMLElement).getBoundingClientRect();
+      return Math.max(
+        0,
+        Math.round(currentScroll + (rect.left - trackRect.left) - scrollPadLeft)
+      );
+    });
+
+    if (dir === 1) {
+      const nextTarget = snapPositions.find((pos) => pos > currentScroll + 8);
+      el.scrollTo({
+        left: nextTarget !== undefined ? Math.min(nextTarget, maxScroll) : maxScroll,
+        behavior: "smooth",
+      });
+    } else {
+      let prevTarget = 0;
+      for (let i = snapPositions.length - 1; i >= 0; i -= 1) {
+        if (snapPositions[i] < currentScroll - 8) {
+          prevTarget = snapPositions[i];
+          break;
+        }
+      }
+      el.scrollTo({ left: prevTarget, behavior: "smooth" });
+    }
   };
 
   const totalLabel = padTwo(album.photos.length);
@@ -254,36 +129,35 @@ function GalleryRow({ album, albumIndex, onSelectPhoto }: GalleryRowProps) {
       <div
         id={album.id}
         ref={trackRef}
-        className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto scroll-smooth px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {album.photos.map((photo, photoIdx) => {
           const indexLabel = padTwo(photoIdx + 1);
+          const isLandscape = photo.orientation === "landscape";
+          const altText =
+            photo.alt?.trim() || `${album.title} — Foto ${indexLabel}`;
           return (
             <figure
               key={photo.id}
-              className="relative w-44 shrink-0 snap-start overflow-hidden rounded-2xl border border-[#C6C8B9] bg-[#F5F3EE]"
+              className={`relative h-56 shrink-0 snap-start overflow-hidden rounded-2xl border border-[#C6C8B9] bg-[#F5F3EE] ${
+                isLandscape ? "aspect-[3/2]" : "aspect-[2/3]"
+              }`}
             >
               <button
                 type="button"
                 onClick={() => onSelectPhoto(albumIndex, photoIdx)}
-                aria-label={`Lihat ${photo.alt} (${indexLabel} dari ${totalLabel})`}
-                className="group relative block aspect-[3/4] w-full cursor-pointer overflow-hidden text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#3A4A1C]"
+                aria-label={`Lihat ${altText} (${indexLabel} dari ${totalLabel})`}
+                className="group relative block h-full w-full cursor-pointer overflow-hidden text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#3A4A1C]"
               >
                 <Image
-                  src={photo.src}
-                  alt={photo.alt}
+                  src={photo.image_url}
+                  alt={altText}
                   fill
-                  sizes="176px"
+                  sizes={isLandscape ? "336px" : "150px"}
                   quality={75}
-                  style={{ objectPosition: photo.objectPosition }}
-                  className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                  className="block object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                 />
               </button>
-              <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#131F00]/80 via-[#131F00]/35 to-transparent p-2 pt-6 font-cover-body text-[12px] font-normal leading-[18px] tracking-[0.25px] text-white tabular-nums">
-                <span className="block truncate">
-                  {indexLabel} · {album.shortLabel}
-                </span>
-              </figcaption>
             </figure>
           );
         })}
@@ -292,32 +166,59 @@ function GalleryRow({ album, albumIndex, onSelectPhoto }: GalleryRowProps) {
   );
 }
 
-export default function GallerySection() {
+export default function GallerySection({
+  photos = DEFAULT_GALLERY_PHOTOS,
+}: GallerySectionProps) {
   const prefersReducedMotion = useReducedMotion();
   const [activeLightbox, setActiveLightbox] = useState<{
     albumIndex: number;
     photoIndex: number;
   } | null>(null);
 
+  const albums = useMemo<GalleryAlbumGroup[]>(() => {
+    return GALLERY_ALBUM_ORDER.map((albumKey) => {
+      const meta = GALLERY_ALBUM_META[albumKey];
+      const albumPhotos = photos
+        .filter((p) => p.album_key === albumKey)
+        .sort((a, b) => {
+          if (a.sort_order !== b.sort_order) return a.sort_order - b.sort_order;
+          return (
+            new Date(a.created_at).getTime() - new Date(b.created_at).getTime()
+          );
+        });
+
+      return {
+        id: meta.elementId,
+        title: meta.title,
+        photos: albumPhotos,
+      };
+    }).filter((album) => album.photos.length > 0);
+  }, [photos]);
+
   const activeAlbum =
-    activeLightbox !== null ? GALLERY_ALBUMS[activeLightbox.albumIndex] : null;
+    activeLightbox !== null ? albums[activeLightbox.albumIndex] ?? null : null;
   const activePhoto =
     activeAlbum && activeLightbox !== null
-      ? activeAlbum.photos[activeLightbox.photoIndex]
+      ? activeAlbum.photos[activeLightbox.photoIndex] ?? null
       : null;
 
   const closeLightbox = useCallback(() => {
     setActiveLightbox(null);
   }, []);
 
-  const stepLightbox = useCallback((dir: -1 | 1) => {
-    setActiveLightbox((prev) => {
-      if (!prev) return null;
-      const total = GALLERY_ALBUMS[prev.albumIndex].photos.length;
-      const nextIndex = (prev.photoIndex + dir + total) % total;
-      return { ...prev, photoIndex: nextIndex };
-    });
-  }, []);
+  const stepLightbox = useCallback(
+    (dir: -1 | 1) => {
+      setActiveLightbox((prev) => {
+        if (!prev) return null;
+        const targetAlbum = albums[prev.albumIndex];
+        if (!targetAlbum || targetAlbum.photos.length === 0) return null;
+        const total = targetAlbum.photos.length;
+        const nextIndex = (prev.photoIndex + dir + total) % total;
+        return { ...prev, photoIndex: nextIndex };
+      });
+    },
+    [albums]
+  );
 
   useEffect(() => {
     if (!activeLightbox) return;
@@ -342,6 +243,10 @@ export default function GallerySection() {
     };
   }, [activeLightbox, closeLightbox, stepLightbox]);
 
+  if (albums.length === 0) {
+    return null;
+  }
+
   return (
     <>
       <section
@@ -364,7 +269,7 @@ export default function GallerySection() {
           </p>
         </motion.div>
 
-        {GALLERY_ALBUMS.map((album, albumIdx) => (
+        {albums.map((album, albumIdx) => (
           <GalleryRow
             key={album.id}
             album={album}
@@ -396,15 +301,9 @@ export default function GallerySection() {
               onClick={(e) => e.stopPropagation()}
               className="flex w-full max-w-md items-center justify-between gap-3 pt-1"
             >
-              <div className="min-w-0 text-left">
-                <p className="truncate font-cover-headline text-[20px] font-semibold italic leading-[26px] text-white">
-                  {activeAlbum.title}
-                </p>
-                <p className="font-cover-body text-[12px] leading-[18px] tracking-[0.5px] text-white/75 tabular-nums">
-                  {padTwo(activeLightbox.photoIndex + 1)} /{" "}
-                  {padTwo(activeAlbum.photos.length)}
-                </p>
-              </div>
+              <p className="min-w-0 truncate text-left font-cover-headline text-[20px] font-semibold italic leading-[26px] text-white">
+                {activeAlbum.title}
+              </p>
 
               <button
                 type="button"
@@ -434,8 +333,11 @@ export default function GallerySection() {
                 }`}
               >
                 <Image
-                  src={activePhoto.src}
-                  alt={activePhoto.alt}
+                  src={activePhoto.image_url}
+                  alt={
+                    activePhoto.alt?.trim() ||
+                    `${activeAlbum.title} — Foto ${padTwo(activeLightbox.photoIndex + 1)}`
+                  }
                   fill
                   sizes="(max-width: 768px) 92vw, 448px"
                   quality={85}
@@ -459,8 +361,9 @@ export default function GallerySection() {
                 <ChevronLeft className="h-5 w-5" aria-hidden="true" />
               </button>
 
-              <p className="font-cover-body text-[12px] tracking-[0.25px] text-white/85 tabular-nums">
-                {padTwo(activeLightbox.photoIndex + 1)} · {activeAlbum.shortLabel}
+              <p className="font-cover-body text-[12px] tracking-[0.5px] text-white/85 tabular-nums">
+                {padTwo(activeLightbox.photoIndex + 1)} /{" "}
+                {padTwo(activeAlbum.photos.length)}
               </p>
 
               <button

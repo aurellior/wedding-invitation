@@ -2,6 +2,7 @@ import React from "react";
 import { notFound } from "next/navigation";
 import {
   findGuestByName,
+  getGalleryPhotos,
   getRsvpByGuestId,
   getWeddingConfig,
   getWishes,
@@ -78,13 +79,14 @@ export default async function InvitationPage({
 
   const effectiveGuest = publicSafeGuest ?? previewSimGuest;
 
-  // Server-side lookups for Strict Invite-Only RSVP, initial Wishes, & Dynamic Wedding Config
-  const [initialRsvp, wishes, config] = await Promise.all([
+  // Server-side lookups for Strict Invite-Only RSVP, initial Wishes, Gallery, & Dynamic Wedding Config
+  const [initialRsvp, wishes, config, galleryPhotos] = await Promise.all([
     registeredGuest
       ? getRsvpByGuestId(registeredGuest.id)
       : Promise.resolve(null),
     getWishes(100),
     getWeddingConfig(),
+    getGalleryPhotos(),
   ]);
 
   const displayGuestName =
@@ -287,7 +289,7 @@ export default async function InvitationPage({
         </section>
 
         {/* 4. Galeri Foto */}
-        <GallerySection />
+        <GallerySection photos={galleryPhotos} />
 
         {/* 5. Acara & Lokasi */}
         <EventSchedule config={config} />

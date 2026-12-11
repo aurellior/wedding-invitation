@@ -7,6 +7,7 @@ function isProtectedApiRequest(pathname: string, method: string): boolean {
   if (pathname.startsWith("/api/rsvp") && method === "GET") return true;
   if (pathname.startsWith("/api/settings") && method !== "GET") return true;
   if (pathname.startsWith("/api/audio") && method !== "GET") return true;
+  if (pathname.startsWith("/api/gallery") && method !== "GET") return true;
   if (pathname.startsWith("/api/wishes") && method === "DELETE") return true;
   return false;
 }

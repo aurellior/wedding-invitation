@@ -7,11 +7,18 @@ import { z } from "zod";
 import type {
   AttendanceStatus,
   DashboardMetrics,
+  GalleryAlbumKey,
+  GalleryOrientation,
+  GalleryPhotoRecord,
   Guest,
   GuestCategory,
   RsvpRecord,
   WishRecord,
 } from "@/types/wedding";
+import {
+  DEFAULT_GALLERY_PHOTOS,
+  GALLERY_ALBUM_ORDER,
+} from "@/lib/config/gallery-defaults";
 import {
   DEFAULT_WEDDING_CONFIG,
   mergeWithDefaultConfig,
@@ -69,6 +76,7 @@ interface LocalDatabaseSchema {
   rsvps: RsvpRecord[];
   wishes: WishRecord[];
   config?: WeddingContentConfig;
+  galleryPhotos?: GalleryPhotoRecord[];
 }
 
 const INITIAL_SEED_DATA: LocalDatabaseSchema = {
@@ -332,6 +340,21 @@ async function ensurePostgresSchema(forceInit = false): Promise<Pool | null> {
           config JSONB NOT NULL,
           updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
         );
+
+        CREATE TABLE IF NOT EXISTS public.gallery_photos (
+          id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+          album_key TEXT NOT NULL CHECK (album_key IN ('lamaran', 'fotobiru')),
+          image_url TEXT NOT NULL,
+          storage_path TEXT,
+          alt TEXT NOT NULL DEFAULT '',
+          orientation TEXT NOT NULL DEFAULT 'portrait' CHECK (orientation IN ('portrait', 'landscape')),
+          width INT,
+          height INT,
+          sort_order INT NOT NULL DEFAULT 0,
+          created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+        );
+        CREATE INDEX IF NOT EXISTS gallery_photos_album_sort_idx
+          ON public.gallery_photos (album_key, sort_order ASC, created_at ASC);
       `);
 
       const allowDemoSeed =
@@ -458,6 +481,44 @@ function mapWishRow(row: Record<string, unknown>): WishRecord {
   };
 }
 
+function mapGalleryPhotoRow(row: Record<string, unknown>): GalleryPhotoRecord {
+  const rawAlbum = String(row.album_key ?? "lamaran");
+  const album_key: GalleryAlbumKey =
+    rawAlbum === "fotobiru" ? "fotobiru" : "lamaran";
+  const rawOrientation = String(row.orientation ?? "portrait");
+  const orientation: GalleryOrientation =
+    rawOrientation === "landscape" ? "landscape" : "portrait";
+
+  return {
+    id: String(row.id),
+    album_key,
+    image_url: String(row.image_url),
+    storage_path: row.storage_path != null ? String(row.storage_path) : null,
+    alt: String(row.alt ?? ""),
+    orientation,
+    width: row.width != null ? Number(row.width) : null,
+    height: row.height != null ? Number(row.height) : null,
+    sort_order: Number(row.sort_order ?? 0),
+    created_at:
+      row.created_at instanceof Date
+        ? row.created_at.toISOString()
+        : String(row.created_at),
+  };
+}
+
+function sortGalleryPhotos(photos: GalleryPhotoRecord[]): GalleryPhotoRecord[] {
+  return [...photos].sort((a, b) => {
+    const albumDiff =
+      GALLERY_ALBUM_ORDER.indexOf(a.album_key) -
+      GALLERY_ALBUM_ORDER.indexOf(b.album_key);
+    if (albumDiff !== 0) return albumDiff;
+    if (a.sort_order !== b.sort_order) return a.sort_order - b.sort_order;
+    return (
+      new Date(a.created_at).getTime() - new Date(b.created_at).getTime()
+    );
+  });
+}
+
 // ============================================================================
 // LOCAL JSON FALLBACK
 // ============================================================================
@@ -470,6 +531,7 @@ function cloneSeedData(): LocalDatabaseSchema {
     rsvps: INITIAL_SEED_DATA.rsvps.map((r) => ({ ...r })),
     wishes: INITIAL_SEED_DATA.wishes.map((w) => ({ ...w })),
     config: structuredClone(DEFAULT_WEDDING_CONFIG),
+    galleryPhotos: DEFAULT_GALLERY_PHOTOS.map((p) => ({ ...p })),
   };
 }
 
@@ -488,6 +550,9 @@ function readLocalDb(): LocalDatabaseSchema {
           rsvps: parsed.rsvps,
           wishes: parsed.wishes,
           config: mergeWithDefaultConfig(parsed.config),
+          galleryPhotos: Array.isArray(parsed.galleryPhotos)
+            ? parsed.galleryPhotos
+            : DEFAULT_GALLERY_PHOTOS.map((p) => ({ ...p })),
         };
         return globalForPg.__weddingLocalDb;
       }
@@ -1562,6 +1627,456 @@ export async function deleteWeddingAudio(): Promise<void> {
   } catch {
     // Ignore
   }
+}
+
+// ============================================================================
+// GALLERY PHOTOS REPOSITORY FUNCTIONS
+// ============================================================================
+
+async function ensureGalleryPhotosTable(pool: Pool): Promise<void> {
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS public.gallery_photos (
+      id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+      album_key TEXT NOT NULL CHECK (album_key IN ('lamaran', 'fotobiru')),
+      image_url TEXT NOT NULL,
+      storage_path TEXT,
+      alt TEXT NOT NULL DEFAULT '',
+      orientation TEXT NOT NULL DEFAULT 'portrait' CHECK (orientation IN ('portrait', 'landscape')),
+      width INT,
+      height INT,
+      sort_order INT NOT NULL DEFAULT 0,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    );
+    CREATE INDEX IF NOT EXISTS gallery_photos_album_sort_idx
+      ON public.gallery_photos (album_key, sort_order ASC, created_at ASC);
+  `);
+}
+
+export async function getGalleryPhotos(): Promise<GalleryPhotoRecord[]> {
+  if (isSupabaseConfigured()) {
+    const supabase = await getPrivilegedSupabaseClient();
+    if (supabase) {
+      const { data, error } = await supabase
+        .from("gallery_photos")
+        .select("*")
+        .order("album_key", { ascending: true })
+        .order("sort_order", { ascending: true })
+        .order("created_at", { ascending: true });
+
+      if (!error && Array.isArray(data)) {
+        return sortGalleryPhotos(
+          data.map((row) => mapGalleryPhotoRow(row as Record<string, unknown>))
+        );
+      }
+      if (error) {
+        console.error("Supabase getGalleryPhotos error:", error.message);
+      }
+    }
+  }
+
+  const pool = await ensurePostgresSchema();
+  if (pool) {
+    try {
+      await ensureGalleryPhotosTable(pool);
+      const { rows } = await pool.query(
+        `SELECT * FROM public.gallery_photos
+         ORDER BY album_key ASC, sort_order ASC, created_at ASC`
+      );
+      return sortGalleryPhotos(rows.map(mapGalleryPhotoRow));
+    } catch (err) {
+      console.error("Postgres getGalleryPhotos error:", err);
+    }
+  }
+
+  const db = readLocalDb();
+  const photos = Array.isArray(db.galleryPhotos)
+    ? db.galleryPhotos
+    : DEFAULT_GALLERY_PHOTOS.map((p) => ({ ...p }));
+  return sortGalleryPhotos(photos);
+}
+
+export async function createGalleryPhoto(input: {
+  album_key: GalleryAlbumKey;
+  image_url: string;
+  storage_path?: string | null;
+  alt: string;
+  orientation: GalleryOrientation;
+  width?: number | null;
+  height?: number | null;
+}): Promise<GalleryPhotoRecord> {
+  const cleanAlt = input.alt.trim();
+
+  if (isSupabaseConfigured()) {
+    const supabase = await getPrivilegedSupabaseClient();
+    if (supabase) {
+      const { data: maxRow, error: maxErr } = await supabase
+        .from("gallery_photos")
+        .select("sort_order")
+        .eq("album_key", input.album_key)
+        .order("sort_order", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+
+      const nextOrder =
+        !maxErr && maxRow && typeof maxRow.sort_order === "number"
+          ? maxRow.sort_order + 1
+          : 0;
+
+      const { data, error } = await supabase
+        .from("gallery_photos")
+        .insert({
+          album_key: input.album_key,
+          image_url: input.image_url,
+          storage_path: input.storage_path ?? null,
+          alt: cleanAlt,
+          orientation: input.orientation,
+          width: input.width ?? null,
+          height: input.height ?? null,
+          sort_order: nextOrder,
+        })
+        .select("*")
+        .single();
+
+      if (!error && data) {
+        return mapGalleryPhotoRow(data as Record<string, unknown>);
+      }
+      if (error) {
+        console.error("Supabase createGalleryPhoto error:", error.message);
+      }
+    }
+  }
+
+  const pool = await ensurePostgresSchema();
+  if (pool) {
+    try {
+      await ensureGalleryPhotosTable(pool);
+      const newId = randomUUID();
+      const { rows: maxRows } = await pool.query<{ next_order: number }>(
+        `SELECT COALESCE(MAX(sort_order), -1) + 1 AS next_order
+         FROM public.gallery_photos
+         WHERE album_key = $1`,
+        [input.album_key]
+      );
+      const nextOrder = Number(maxRows[0]?.next_order ?? 0);
+
+      const { rows } = await pool.query(
+        `INSERT INTO public.gallery_photos
+           (id, album_key, image_url, storage_path, alt, orientation, width, height, sort_order)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+         RETURNING *`,
+        [
+          newId,
+          input.album_key,
+          input.image_url,
+          input.storage_path ?? null,
+          cleanAlt,
+          input.orientation,
+          input.width ?? null,
+          input.height ?? null,
+          nextOrder,
+        ]
+      );
+      if (rows[0]) {
+        return mapGalleryPhotoRow(rows[0]);
+      }
+    } catch (err) {
+      console.error("Postgres createGalleryPhoto error:", err);
+    }
+  }
+
+  const db = readLocalDb();
+  if (!Array.isArray(db.galleryPhotos)) {
+    db.galleryPhotos = DEFAULT_GALLERY_PHOTOS.map((p) => ({ ...p }));
+  }
+  const albumPhotos = db.galleryPhotos.filter(
+    (p) => p.album_key === input.album_key
+  );
+  const nextOrder =
+    albumPhotos.length > 0
+      ? Math.max(...albumPhotos.map((p) => p.sort_order)) + 1
+      : 0;
+
+  const created: GalleryPhotoRecord = {
+    id: randomUUID(),
+    album_key: input.album_key,
+    image_url: input.image_url,
+    storage_path: input.storage_path ?? null,
+    alt: cleanAlt,
+    orientation: input.orientation,
+    width: input.width ?? null,
+    height: input.height ?? null,
+    sort_order: nextOrder,
+    created_at: new Date().toISOString(),
+  };
+
+  db.galleryPhotos.push(created);
+  writeLocalDb(db);
+  return created;
+}
+
+export async function reorderGalleryPhotos(
+  albumKey: GalleryAlbumKey,
+  orderedIds: string[]
+): Promise<GalleryPhotoRecord[]> {
+  const validIds = orderedIds
+    .map((id) => uuidSchema.safeParse(id.trim()))
+    .filter((res): res is { success: true; data: string } => res.success)
+    .map((res) => res.data);
+
+  // Deduplicate while preserving order
+  const uniqueIds = Array.from(new Set(validIds));
+
+  if (uniqueIds.length === 0) {
+    return getGalleryPhotos();
+  }
+
+  if (isSupabaseConfigured()) {
+    const supabase = await getPrivilegedSupabaseClient();
+    if (supabase) {
+      const results = await Promise.all(
+        uniqueIds.map((id, index) =>
+          supabase
+            .from("gallery_photos")
+            .update({ sort_order: index })
+            .eq("id", id)
+            .eq("album_key", albumKey)
+        )
+      );
+      const firstError = results.find((r) => r.error)?.error;
+      if (!firstError) {
+        return getGalleryPhotos();
+      }
+      console.error("Supabase reorderGalleryPhotos error:", firstError.message);
+    }
+  }
+
+  const pool = await ensurePostgresSchema();
+  if (pool) {
+    const client = await pool.connect();
+    try {
+      await ensureGalleryPhotosTable(pool);
+      await client.query("BEGIN");
+      for (let i = 0; i < uniqueIds.length; i += 1) {
+        await client.query(
+          `UPDATE public.gallery_photos
+           SET sort_order = $1
+           WHERE id = $2::uuid AND album_key = $3`,
+          [i, uniqueIds[i], albumKey]
+        );
+      }
+      await client.query("COMMIT");
+      return getGalleryPhotos();
+    } catch (err) {
+      await client.query("ROLLBACK").catch(() => {});
+      console.error("Postgres reorderGalleryPhotos error:", err);
+    } finally {
+      client.release();
+    }
+  }
+
+  const db = readLocalDb();
+  if (!Array.isArray(db.galleryPhotos)) {
+    db.galleryPhotos = DEFAULT_GALLERY_PHOTOS.map((p) => ({ ...p }));
+  }
+
+  const orderMap = new Map(uniqueIds.map((id, idx) => [id, idx]));
+  db.galleryPhotos = db.galleryPhotos.map((photo) => {
+    if (photo.album_key === albumKey && orderMap.has(photo.id)) {
+      return { ...photo, sort_order: orderMap.get(photo.id)! };
+    }
+    return photo;
+  });
+  writeLocalDb(db);
+  return sortGalleryPhotos(db.galleryPhotos);
+}
+
+export async function updateGalleryPhoto(
+  id: string,
+  patch: {
+    orientation?: GalleryOrientation;
+    album_key?: GalleryAlbumKey;
+    alt?: string;
+  }
+): Promise<GalleryPhotoRecord | null> {
+  const parsedId = uuidSchema.safeParse(id.trim());
+  if (!parsedId.success) {
+    return null;
+  }
+  const validUuid = parsedId.data;
+
+  const updates: Partial<
+    Pick<GalleryPhotoRecord, "orientation" | "album_key" | "alt" | "sort_order">
+  > = {};
+  if (patch.orientation) updates.orientation = patch.orientation;
+  if (patch.album_key) updates.album_key = patch.album_key;
+  if (typeof patch.alt === "string") updates.alt = patch.alt.trim();
+
+  if (Object.keys(updates).length === 0) {
+    return null;
+  }
+
+  if (isSupabaseConfigured()) {
+    const supabase = await getPrivilegedSupabaseClient();
+    if (supabase) {
+      if (updates.album_key) {
+        const { data: maxRow } = await supabase
+          .from("gallery_photos")
+          .select("sort_order")
+          .eq("album_key", updates.album_key)
+          .order("sort_order", { ascending: false })
+          .limit(1)
+          .maybeSingle();
+        updates.sort_order =
+          maxRow && typeof maxRow.sort_order === "number"
+            ? maxRow.sort_order + 1
+            : 0;
+      }
+
+      const { data, error } = await supabase
+        .from("gallery_photos")
+        .update(updates)
+        .eq("id", validUuid)
+        .select("*")
+        .maybeSingle();
+
+      if (!error && data) {
+        return mapGalleryPhotoRow(data as Record<string, unknown>);
+      }
+      if (error) {
+        console.error("Supabase updateGalleryPhoto error:", error.message);
+      }
+    }
+  }
+
+  const pool = await ensurePostgresSchema();
+  if (pool) {
+    try {
+      await ensureGalleryPhotosTable(pool);
+      const setClauses: string[] = [];
+      const values: unknown[] = [];
+
+      if (updates.orientation) {
+        values.push(updates.orientation);
+        setClauses.push(`orientation = $${values.length}`);
+      }
+      if (updates.album_key) {
+        const { rows: maxRows } = await pool.query<{ next_order: number }>(
+          `SELECT COALESCE(MAX(sort_order), -1) + 1 AS next_order
+           FROM public.gallery_photos
+           WHERE album_key = $1`,
+          [updates.album_key]
+        );
+        const nextOrder = Number(maxRows[0]?.next_order ?? 0);
+        values.push(updates.album_key);
+        setClauses.push(`album_key = $${values.length}`);
+        values.push(nextOrder);
+        setClauses.push(`sort_order = $${values.length}`);
+      }
+      if (updates.alt !== undefined) {
+        values.push(updates.alt);
+        setClauses.push(`alt = $${values.length}`);
+      }
+
+      values.push(validUuid);
+      const { rows } = await pool.query(
+        `UPDATE public.gallery_photos
+         SET ${setClauses.join(", ")}
+         WHERE id = $${values.length}::uuid
+         RETURNING *`,
+        values
+      );
+      if (rows[0]) {
+        return mapGalleryPhotoRow(rows[0]);
+      }
+    } catch (err) {
+      console.error("Postgres updateGalleryPhoto error:", err);
+    }
+  }
+
+  const db = readLocalDb();
+  if (!Array.isArray(db.galleryPhotos)) {
+    db.galleryPhotos = DEFAULT_GALLERY_PHOTOS.map((p) => ({ ...p }));
+  }
+  const idx = db.galleryPhotos.findIndex((p) => p.id === validUuid);
+  if (idx === -1) return null;
+
+  let nextSortOrder = db.galleryPhotos[idx].sort_order;
+  if (updates.album_key && updates.album_key !== db.galleryPhotos[idx].album_key) {
+    const targetPhotos = db.galleryPhotos.filter(
+      (p) => p.album_key === updates.album_key
+    );
+    nextSortOrder =
+      targetPhotos.length > 0
+        ? Math.max(...targetPhotos.map((p) => p.sort_order)) + 1
+        : 0;
+  }
+
+  const updated: GalleryPhotoRecord = {
+    ...db.galleryPhotos[idx],
+    ...updates,
+    sort_order: nextSortOrder,
+  };
+  db.galleryPhotos[idx] = updated;
+  writeLocalDb(db);
+  return updated;
+}
+
+export async function deleteGalleryPhoto(
+  id: string
+): Promise<GalleryPhotoRecord | null> {
+  const parsedId = uuidSchema.safeParse(id.trim());
+  if (!parsedId.success) {
+    return null;
+  }
+  const validUuid = parsedId.data;
+
+  if (isSupabaseConfigured()) {
+    const supabase = await getPrivilegedSupabaseClient();
+    if (supabase) {
+      const { data, error } = await supabase
+        .from("gallery_photos")
+        .delete()
+        .eq("id", validUuid)
+        .select("*")
+        .maybeSingle();
+
+      if (!error && data) {
+        return mapGalleryPhotoRow(data as Record<string, unknown>);
+      }
+      if (error) {
+        console.error("Supabase deleteGalleryPhoto error:", error.message);
+      }
+    }
+  }
+
+  const pool = await ensurePostgresSchema();
+  if (pool) {
+    try {
+      await ensureGalleryPhotosTable(pool);
+      const { rows } = await pool.query(
+        `DELETE FROM public.gallery_photos
+         WHERE id = $1::uuid
+         RETURNING *`,
+        [validUuid]
+      );
+      if (rows[0]) {
+        return mapGalleryPhotoRow(rows[0]);
+      }
+    } catch (err) {
+      console.error("Postgres deleteGalleryPhoto error:", err);
+    }
+  }
+
+  const db = readLocalDb();
+  if (!Array.isArray(db.galleryPhotos)) {
+    db.galleryPhotos = DEFAULT_GALLERY_PHOTOS.map((p) => ({ ...p }));
+  }
+  const idx = db.galleryPhotos.findIndex((p) => p.id === validUuid);
+  if (idx === -1) return null;
+
+  const [removed] = db.galleryPhotos.splice(idx, 1);
+  writeLocalDb(db);
+  return removed;
 }
 
 

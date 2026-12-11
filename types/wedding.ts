@@ -46,3 +46,20 @@ export interface DashboardMetrics {
   totalWishes: number;
 }
 
+export type GalleryAlbumKey = "lamaran" | "fotobiru";
+
+export type GalleryOrientation = "portrait" | "landscape";
+
+export interface GalleryPhotoRecord {
+  id: string;
+  album_key: GalleryAlbumKey;
+  image_url: string;
+  storage_path?: string | null;
+  alt: string;
+  orientation: GalleryOrientation;
+  width?: number | null;
+  height?: number | null;
+  sort_order: number;
+  created_at: string;
+}
+

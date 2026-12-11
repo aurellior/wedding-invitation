@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   MessageSquareHeart,
   FileEdit,
+  Images,
   ExternalLink,
   LogOut,
   Menu,
@@ -41,6 +42,12 @@ const NAV_ITEMS: NavItem[] = [
     subtitle: "Mempelai, Acara & Rekening",
     href: "/admin/content",
     icon: FileEdit,
+  },
+  {
+    label: "Galeri Foto",
+    subtitle: "Upload & Atur Urutan",
+    href: "/admin/gallery",
+    icon: Images,
   },
   {
     label: "Guests",
