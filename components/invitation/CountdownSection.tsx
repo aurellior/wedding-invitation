@@ -60,7 +60,7 @@ export default function CountdownSection({ targetIso }: CountdownSectionProps) {
     <section
       id="countdown"
       aria-label="Countdown"
-      className="flex w-full flex-col items-center justify-center gap-4 bg-[#F5F3EE] px-6 py-12 text-center"
+      className="flex w-full flex-col items-center justify-center gap-4 border-b border-[#C6C8B9]/40 bg-[#F5F3EE] px-6 py-12 text-center"
     >
       <motion.div
         initial={{ opacity: 0, y: 14 }}

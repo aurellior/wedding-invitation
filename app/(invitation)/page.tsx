@@ -135,11 +135,14 @@ export default async function InvitationPage({
             </p>
           </div>
 
+          {/* Bride's veil train extends canvas width on the right (~47.3%–97.4% vs groom ~6.2%–45.4%); shift +4.5% so couple's visual midpoint (~45.5%) aligns with section center */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/kholis%20vela.png"
             alt={`Ilustrasi Mempelai ${coupleSignature} dalam busana pengantin Jawa`}
-            className="h-auto w-56 object-contain"
+            width={1640}
+            height={2360}
+            className="h-auto w-56 translate-x-[4.5%] object-contain"
           />
 
           <div className="grid w-full grid-cols-1 items-center gap-4">
@@ -171,10 +174,7 @@ export default async function InvitationPage({
           </div>
         </section>
 
-        {/* 3. Countdown */}
-        <CountdownSection targetIso={config.couple.weddingDateIso} />
-
-        {/* 4. Cerita Kami (Framed by Watercolor Foliage & Masjid) */}
+        {/* 3. Cerita Kami (Framed by Watercolor Foliage & Masjid) */}
         <section
           id="cerita"
           aria-label="Cerita Kami"
@@ -285,8 +285,11 @@ export default async function InvitationPage({
           </div>
         </section>
 
-        {/* 5. Acara & Lokasi */}
+        {/* 4. Acara & Lokasi */}
         <EventSchedule config={config} />
+
+        {/* 5. Countdown */}
+        <CountdownSection targetIso={config.couple.weddingDateIso} />
 
         {/* 6. RSVP (Strict Invite-Only) */}
         <RsvpForm

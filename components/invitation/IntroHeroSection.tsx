@@ -193,13 +193,17 @@ export default function IntroHeroSection({
           maskImage:
             "linear-gradient(to top, rgba(0,0,0,1) 66%, rgba(0,0,0,0) 100%)",
         }}
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-[54%] origin-bottom will-change-transform"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-[54%] min-h-[360px] origin-bottom overflow-hidden will-change-transform"
       >
+        {/* Mosque pinnacle in masjid watercolor.png sits at ~44.6% X (left of 50%); anchor 44.6% X to viewport center */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/images/masjid%20watercolor.png"
           alt=""
-          className="h-full w-full object-cover object-bottom mix-blend-multiply"
+          width={2360}
+          height={1640}
+          fetchPriority="high"
+          className="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-[44.6%] select-none mix-blend-multiply"
         />
       </motion.div>
 
