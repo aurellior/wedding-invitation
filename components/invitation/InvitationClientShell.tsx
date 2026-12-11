@@ -1,9 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Eye, ArrowLeft } from "lucide-react";
-import CoverOverlay from "@/components/invitation/CoverOverlay";
+import CoverOverlay, {
+  forceScrollTop,
+} from "@/components/invitation/CoverOverlay";
 import IntroHeroSection from "@/components/invitation/IntroHeroSection";
 import AudioController from "@/components/invitation/AudioController";
 import {
@@ -30,6 +32,76 @@ export default function InvitationClientShell({
   children,
 }: InvitationClientShellProps) {
   const [isCoverOpen, setIsCoverOpen] = useState<boolean>(false);
+  const isCoverOpenRef = useRef<boolean>(isCoverOpen);
+
+  useEffect(() => {
+    isCoverOpenRef.current = isCoverOpen;
+  }, [isCoverOpen]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const previousScrollRestoration =
+      "scrollRestoration" in window.history
+        ? window.history.scrollRestoration
+        : null;
+
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+
+    let rafId: number | null = null;
+
+    if (!isCoverOpenRef.current) {
+      forceScrollTop();
+      rafId = window.requestAnimationFrame(() => {
+        if (!isCoverOpenRef.current) {
+          forceScrollTop();
+        }
+      });
+    }
+
+    const handlePageShow = () => {
+      if (!isCoverOpenRef.current) {
+        forceScrollTop();
+        if (rafId !== null) {
+          window.cancelAnimationFrame(rafId);
+        }
+        rafId = window.requestAnimationFrame(() => {
+          if (!isCoverOpenRef.current) {
+            forceScrollTop();
+          }
+        });
+      }
+    };
+
+    const handleBeforeUnload = () => {
+      forceScrollTop();
+    };
+
+    window.addEventListener("pageshow", handlePageShow);
+    window.addEventListener("beforeunload", handleBeforeUnload);
+
+    return () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
+      window.removeEventListener("pageshow", handlePageShow);
+      window.removeEventListener("beforeunload", handleBeforeUnload);
+      if (
+        previousScrollRestoration !== null &&
+        "scrollRestoration" in window.history
+      ) {
+        window.history.scrollRestoration = previousScrollRestoration;
+      }
+    };
+  }, []);
+
+  const handleOpenInvitation = () => {
+    forceScrollTop();
+    isCoverOpenRef.current = true;
+    setIsCoverOpen(true);
+  };
 
   return (
     <div className="min-h-screen w-full bg-[#ECE8DF] font-cover-body text-[#3B4324]">
@@ -60,7 +132,7 @@ export default function InvitationClientShell({
           guestCategory={guestCategory}
           isRegistered={isRegistered}
           isOpened={isCoverOpen}
-          onOpenInvitation={() => setIsCoverOpen(true)}
+          onOpenInvitation={handleOpenInvitation}
           config={config}
         />
 

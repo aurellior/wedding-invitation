@@ -27,6 +27,23 @@ const COVER_BOKEH = [
   { id: 5, left: "52%", top: "18%", size: 4, duration: 7.6, delay: 1.8 },
 ];
 
+export function forceScrollTop(): void {
+  if (typeof window === "undefined" || typeof document === "undefined") return;
+
+  const html = document.documentElement;
+  const prevScrollBehavior = html.style.scrollBehavior;
+
+  html.style.scrollBehavior = "auto";
+  try {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+  } catch {
+    window.scrollTo(0, 0);
+  }
+  html.scrollTop = 0;
+  document.body.scrollTop = 0;
+  html.style.scrollBehavior = prevScrollBehavior;
+}
+
 export default function CoverOverlay({
   guestName,
   isOpened,
@@ -37,19 +54,48 @@ export default function CoverOverlay({
   const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
-    if (!isOpened) {
-      window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
+    if (typeof window === "undefined" || typeof document === "undefined") {
+      return;
     }
-    return () => {
+
+    let rafId: number | null = null;
+
+    if (!isOpened) {
+      forceScrollTop();
+      document.documentElement.style.overflow = "hidden";
+      document.body.style.overflow = "hidden";
+      rafId = window.requestAnimationFrame(() => {
+        forceScrollTop();
+      });
+    } else {
+      document.documentElement.style.overflow = "";
       document.body.style.overflow = "";
+      forceScrollTop();
+      rafId = window.requestAnimationFrame(() => {
+        forceScrollTop();
+      });
+    }
+
+    return () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
     };
   }, [isOpened]);
 
+  useEffect(() => {
+    return () => {
+      if (typeof document !== "undefined") {
+        document.documentElement.style.overflow = "";
+        document.body.style.overflow = "";
+      }
+    };
+  }, []);
+
   const handleOpenClick = () => {
     if (isClicked || isOpened) return;
+
+    forceScrollTop();
 
     // Dispatch custom window event so AudioController can unlock & start audio within user gesture
     if (typeof window !== "undefined") {
@@ -200,17 +246,17 @@ export default function CoverOverlay({
                   transition={{ duration: 0.65, delay: 0.34 }}
                   className="mt-3 flex flex-col items-center gap-1"
                 >
-                  <p className="font-cover-body text-[12px] font-normal leading-[18px] tracking-[0.4px] text-[#534E40] text-pretty">
-                    Kepada Yth.
+                  <p className="max-w-[270px] font-cover-body text-[12px] font-normal leading-[18px] tracking-[0.25px] text-[#534E40] text-pretty">
+                    Acara kami akan lebih khidmat dengan kehadiran Anda
                   </p>
                   <p
-                    className="font-cover-headline text-[20px] font-semibold italic leading-[26px] tracking-[0.25px] text-[#3B4324]"
+                    className="mt-1 font-cover-headline text-[20px] font-semibold italic leading-[26px] tracking-[0.25px] text-[#3B4324]"
                     title={guestName}
                   >
                     {truncateText(guestName, 28)}
                   </p>
-                  <p className="mt-0.5 max-w-[260px] font-cover-body text-[11px] font-normal leading-[16px] tracking-[0.2px] text-[#534E40]/85 text-pretty">
-                    Acara kami akan lebih khidmat dengan kehadiran Anda
+                  <p className="mt-0.5 max-w-[260px] font-cover-body text-[10px] italic leading-[15px] tracking-[0.15px] text-[#534E40]/75 text-pretty">
+                    Mohon maaf jika terdapat kesalahan dalam penulisan nama dan gelar
                   </p>
                 </motion.div>
 

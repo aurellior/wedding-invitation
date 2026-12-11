@@ -234,12 +234,12 @@ export default async function InvitationPage({
 
               {/* Milestone 2: Kampus */}
               <article className="flex flex-col items-center gap-2 rounded-2xl border border-[#C6C8B9]/40 bg-[#FBF9F4] p-6 text-center">
-                <div className="flex h-24 w-44 items-center justify-center overflow-hidden">
+                <div className="flex h-28 w-48 items-center justify-center overflow-hidden">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="/images/undip.png"
                     alt="Ilustrasi Patung Diponegoro Undip"
-                    className="h-full w-full scale-125 object-contain"
+                    className="h-full w-full translate-y-[25%] scale-[2.25] object-contain"
                   />
                 </div>
                 <h3 className="font-cover-headline text-[18px] font-semibold leading-[24px] tracking-[0.25px] text-[#3B4324]">
