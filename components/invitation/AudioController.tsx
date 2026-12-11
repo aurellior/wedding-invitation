@@ -68,7 +68,7 @@ export default function AudioController({
   useEffect(() => {
     setUsingSynthFallback(false);
     if (audioRef.current) {
-      audioRef.current.volume = 0.1;
+      audioRef.current.volume = 0.2;
       audioRef.current.load();
     }
   }, [audioConfig.src]);
@@ -100,7 +100,7 @@ export default function AudioController({
 
     // Gentle envelope
     gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+    gain.gain.exponentialRampToValueAtTime(0.02, now + 0.08);
     gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.85);
 
     osc.connect(gain);
@@ -181,7 +181,7 @@ export default function AudioController({
     }
 
     try {
-      audioEl.volume = 0.1;
+      audioEl.volume = 0.2;
       await audioEl.play();
       setIsPlaying(true);
     } catch {

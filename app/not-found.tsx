@@ -113,11 +113,6 @@ export default async function NotFound() {
           </div>
         </div>
       </div>
-
-      {/* Bottom Hashtag */}
-      <div className="relative z-10 text-center text-[11px] tracking-[0.25em] text-[#E5D1A7]/60">
-        {config.couple.hashtag}
-      </div>
     </main>
   );
 }

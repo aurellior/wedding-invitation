@@ -132,7 +132,7 @@ const TABS: {
     {
       id: "couple",
       label: "1. Mempelai & Tanggal",
-      subtitle: "Nama mempelai, orang tua, tanggal & hashtag",
+      subtitle: "Nama mempelai, orang tua & tanggal",
       icon: Users,
     },
     {
@@ -393,19 +393,6 @@ export default function WeddingContentClient({
           ...prev.couple.bride,
           [field]: value,
         },
-      },
-    }));
-  };
-
-  const updateCoupleMeta = (
-    field: "hashtag" | "weddingDateIso" | "weddingDateDisplay" | "shortDate",
-    value: string
-  ) => {
-    setConfig((prev) => ({
-      ...prev,
-      couple: {
-        ...prev.couple,
-        [field]: value,
       },
     }));
   };
@@ -859,18 +846,18 @@ export default function WeddingContentClient({
             </div>
           </div>
 
-          {/* Wedding Date & Hashtag */}
+          {/* Wedding Date */}
           <div className="rounded-2xl border border-[#C5A059]/40 bg-white p-6 shadow-xs">
             <div className="border-b border-[#F2ECE1] pb-3.5">
               <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8A6825]">
-                03 / Tanggal Utama &amp; Tagar Pernikahan
+                03 / Tanggal Utama Pernikahan
               </p>
               <h2 className="mt-1 font-serif-luxury text-2xl font-semibold text-[#1C2B24]">
                 Waktu Hitung Mundur &amp; Tampilan Tanggal
               </h2>
             </div>
 
-            <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="flex flex-col justify-end">
                 <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#243830]">
                   Tanggal Pernikahan *
@@ -898,20 +885,6 @@ export default function WeddingContentClient({
                   )}
                   onChange={(e) => updateMainWeddingTime(e.target.value)}
                   className="h-11 w-full rounded-xl border border-[#C5A059]/45 bg-[#FAF7F2] px-3.5 text-sm text-[#1C2B24] tabular-nums"
-                />
-              </div>
-
-              <div className="flex flex-col justify-end">
-                <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#243830]">
-                  Tagar / Hashtag *
-                </label>
-                <input
-                  type="text"
-                  required
-                  placeholder="#ArkaFoundHisNadia"
-                  value={config.couple.hashtag}
-                  onChange={(e) => updateCoupleMeta("hashtag", e.target.value)}
-                  className="h-11 w-full rounded-xl border border-[#C5A059]/45 bg-[#FAF7F2] px-3.5 text-sm text-[#1C2B24]"
                 />
               </div>
             </div>

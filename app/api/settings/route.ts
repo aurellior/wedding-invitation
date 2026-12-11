@@ -80,7 +80,6 @@ const weddingConfigSchema = z.object({
   couple: z.object({
     groom: personSchema,
     bride: personSchema,
-    hashtag: z.string().trim().min(1),
     weddingDateIso: z.string().trim().min(1),
     weddingDateDisplay: z.string().trim().min(1),
     shortDate: z.string().trim().min(1),

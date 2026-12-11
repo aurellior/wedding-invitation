@@ -31,7 +31,6 @@ export interface WeddingContentConfig {
   couple: {
     groom: PersonProfile;
     bride: PersonProfile;
-    hashtag: string;
     weddingDateIso: string;
     weddingDateDisplay: string;
     shortDate: string;
@@ -95,7 +94,6 @@ export const DEFAULT_WEDDING_CONFIG: WeddingContentConfig = {
       motherName: "Ibu Dewi Anggraini, S.E.",
       childOrder: "Putri Kedua",
     },
-    hashtag: "#ArkaFoundHisNadia",
     weddingDateIso: "2026-12-12T08:00:00+07:00",
     weddingDateDisplay: "Sabtu, 12 Desember 2026",
     shortDate: "12 . 12 . 2026",
@@ -184,8 +182,6 @@ export function mergeWithDefaultConfig(
         ...DEFAULT_WEDDING_CONFIG.couple.bride,
         ...(partial.couple?.bride ?? {}),
       },
-      hashtag:
-        partial.couple?.hashtag ?? DEFAULT_WEDDING_CONFIG.couple.hashtag,
       weddingDateIso:
         partial.couple?.weddingDateIso ??
         DEFAULT_WEDDING_CONFIG.couple.weddingDateIso,
