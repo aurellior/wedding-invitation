@@ -104,33 +104,17 @@ export default async function InvitationPage({
         <section
           id="salam"
           aria-label="Salam Pembuka"
-          className="relative flex flex-col items-center gap-4 overflow-hidden bg-[#FBF9F4] px-6 py-12 text-center"
+          className="flex flex-col items-center gap-4 bg-[#FBF9F4] px-6 py-12 text-center"
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/Artboard%201.png"
-            alt=""
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-top"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[#FBF9F4]/45"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#FBF9F4] to-transparent"
-          />
-
-          <p className="relative z-10 pt-12 font-cover-headline text-[18px] font-semibold italic leading-[24px] tracking-[0.25px] text-[#3B4324]">
+          <p className="font-cover-headline text-[18px] font-semibold italic leading-[24px] tracking-[0.25px] text-[#3B4324]">
             Assalamu&apos;alaikum warahmatullahi wabarakatuh
           </p>
 
-          <blockquote className="relative z-10 max-w-prose font-cover-headline text-[17px] font-normal leading-[26px] tracking-[0.1px] text-[#3B4324] text-pretty">
+          <blockquote className="max-w-prose font-cover-headline text-[17px] font-normal leading-[26px] tracking-[0.1px] text-[#3B4324] text-pretty">
             &ldquo;{config.quote.translation}&rdquo;
           </blockquote>
 
-          <span className="relative z-10 font-cover-body text-[12px] font-normal leading-[18px] tracking-[0.25px] text-[#534E40]">
+          <span className="font-cover-body text-[12px] font-normal leading-[18px] tracking-[0.25px] text-[#534E40]">
             ({config.quote.source})
           </span>
         </section>

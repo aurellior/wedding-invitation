@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import React, { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { MailOpen } from "lucide-react";
 import {
   DEFAULT_WEDDING_CONFIG,
@@ -19,17 +19,26 @@ export interface CoverOverlayProps {
   config?: WeddingContentConfig;
 }
 
+const COVER_BOKEH = [
+  { id: 1, left: "16%", top: "24%", size: 5, duration: 6.5, delay: 0.2 },
+  { id: 2, left: "80%", top: "28%", size: 4, duration: 7.2, delay: 0.9 },
+  { id: 3, left: "26%", top: "68%", size: 6, duration: 8.0, delay: 1.4 },
+  { id: 4, left: "74%", top: "64%", size: 5, duration: 6.8, delay: 0.5 },
+  { id: 5, left: "52%", top: "18%", size: 4, duration: 7.6, delay: 1.8 },
+];
+
 export default function CoverOverlay({
   guestName,
   isOpened,
   onOpenInvitation,
   config = DEFAULT_WEDDING_CONFIG,
 }: CoverOverlayProps) {
-  const [isOpening, setIsOpening] = useState(false);
-  const openTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [isClicked, setIsClicked] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
     if (!isOpened) {
+      window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "";
@@ -39,26 +48,17 @@ export default function CoverOverlay({
     };
   }, [isOpened]);
 
-  useEffect(() => {
-    return () => {
-      if (openTimerRef.current) {
-        clearTimeout(openTimerRef.current);
-      }
-    };
-  }, []);
-
   const handleOpenClick = () => {
-    if (isOpening) return;
+    if (isClicked || isOpened) return;
 
     // Dispatch custom window event so AudioController can unlock & start audio within user gesture
     if (typeof window !== "undefined") {
       window.dispatchEvent(new CustomEvent("wedding:unlock-audio"));
     }
 
-    setIsOpening(true);
-    openTimerRef.current = setTimeout(() => {
-      onOpenInvitation();
-    }, 700);
+    setIsClicked(true);
+    // Open immediately so the 2.5D hero camera pullback starts simultaneously behind the dissolving veil
+    onOpenInvitation();
   };
 
   const coupleTitle = `${config.couple.bride.nickname} & ${config.couple.groom.nickname}`;
@@ -72,103 +72,169 @@ export default function CoverOverlay({
           exit={{
             opacity: 0,
             transition: {
-              duration: 0.15,
-              ease: [0.2, 0, 0, 1],
+              duration: prefersReducedMotion ? 0.25 : 0.65,
+              ease: [0.22, 1, 0.36, 1],
             },
           }}
-          className={`fixed inset-0 z-50 flex items-stretch justify-center overflow-hidden font-cover-body text-[#3B4324] ${
-            isOpening ? "pointer-events-none" : ""
+          className={`fixed inset-0 z-50 flex items-stretch justify-center overflow-hidden bg-[#ECE8DF] font-cover-body text-[#3B4324] ${
+            isClicked ? "pointer-events-none" : ""
           }`}
         >
-          {/* Gatefold Cover Container (Transparent behind doors so invitation reveals immediately) */}
-          <main className="relative mx-auto flex h-full w-full max-w-md items-stretch justify-center overflow-hidden">
-            {/* Left Split Invitation Door */}
-            <motion.div
-              aria-hidden="true"
-              initial={{ x: "0%" }}
-              animate={{ x: isOpening ? "-100%" : "0%" }}
-              transition={{
-                duration: 0.65,
+          {/* Mobile-Frame Matched-World Cover Container */}
+          <motion.main
+            initial={{ scale: 1 }}
+            exit={{
+              scale: prefersReducedMotion ? 1 : 1.045,
+              transition: {
+                duration: prefersReducedMotion ? 0.25 : 0.65,
                 ease: [0.22, 1, 0.36, 1],
-              }}
-              className="relative z-10 h-full w-1/2 overflow-hidden border-r border-[#C6C8B9]/40 bg-[#F0EEE9]"
-            >
+              },
+            }}
+            className="relative mx-auto flex h-full w-full max-w-md items-stretch justify-center overflow-hidden bg-[#F5F3EE] shadow-[0_0_50px_rgba(58,74,28,0.12)]"
+          >
+            {/* Matched-world Watercolor Backdrop (matches starting scale of IntroHeroSection behind it) */}
+            <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/images/Artboard%201.png"
                 alt=""
-                className="pointer-events-none absolute inset-y-0 left-0 h-full w-[200%] max-w-none object-fill"
+                className="pointer-events-none h-full w-full scale-[1.06] object-cover object-center"
               />
-            </motion.div>
 
-            {/* Right Split Invitation Door */}
-            <motion.div
-              aria-hidden="true"
-              initial={{ x: "0%" }}
-              animate={{ x: isOpening ? "100%" : "0%" }}
-              transition={{
-                duration: 0.65,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="relative z-10 h-full w-1/2 overflow-hidden border-l border-[#C6C8B9]/40 bg-[#F0EEE9]"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/Artboard%201.png"
-                alt=""
-                className="pointer-events-none absolute inset-y-0 right-0 h-full w-[200%] max-w-none object-fill"
+              {/* Dreamy luminous center haze so cover typography floats effortlessly */}
+              <div
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    "radial-gradient(ellipse 84% 62% at 50% 48%, rgba(251, 249, 244, 0.86) 0%, rgba(251, 249, 244, 0.56) 52%, rgba(251, 249, 244, 0.16) 100%)",
+                }}
               />
-            </motion.div>
 
-            {/* Centered Cover Content Overlay */}
+              {/* Subtle floating sunlight bokeh on cover */}
+              {!prefersReducedMotion &&
+                COVER_BOKEH.map((dot) => (
+                  <motion.span
+                    key={dot.id}
+                    aria-hidden="true"
+                    style={{
+                      left: dot.left,
+                      top: dot.top,
+                      width: dot.size,
+                      height: dot.size,
+                    }}
+                    animate={{
+                      y: [0, -18, 0],
+                      opacity: [0.18, 0.65, 0.18],
+                      scale: [0.9, 1.25, 0.9],
+                    }}
+                    transition={{
+                      duration: dot.duration,
+                      delay: dot.delay,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }}
+                    className="pointer-events-none absolute rounded-full bg-[#FFFDF7] shadow-[0_0_10px_rgba(255,253,245,0.9)]"
+                  />
+                ))}
+            </div>
+
+            {/* Centered Cover Typography & Pill CTA */}
             <motion.section
               aria-label="Sampul Undangan"
-              initial={{ opacity: 1 }}
-              animate={{ opacity: isOpening ? 0 : 1 }}
-              transition={{
-                duration: 0.3,
-                ease: [0.2, 0, 0, 1],
+              initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{
+                opacity: 0,
+                y: prefersReducedMotion ? 0 : -14,
+                scale: prefersReducedMotion ? 1 : 0.97,
+                transition: {
+                  duration: 0.32,
+                  ease: [0.22, 1, 0.36, 1],
+                },
               }}
-              className={`absolute inset-0 z-20 flex flex-col items-center justify-center px-6 py-12 text-center ${
-                isOpening ? "pointer-events-none" : ""
-              }`}
+              transition={{
+                duration: 0.75,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className="relative z-20 flex w-full flex-col items-center justify-center px-8 py-12 text-center"
             >
-              <div className="flex flex-col items-center gap-4">
-                <span className="font-cover-body text-[11px] font-bold uppercase leading-[16px] tracking-[1.5px] text-[#534E40]">
+              <div className="flex flex-col items-center gap-3.5">
+                <motion.span
+                  initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: 0.08 }}
+                  className="font-cover-body text-[11px] font-bold uppercase leading-[16px] tracking-[2.4px] text-[#534E40]"
+                >
                   UNDANGAN PERNIKAHAN
-                </span>
+                </motion.span>
 
-                <h1 className="font-cover-display text-[36px] font-normal leading-[44px] tracking-normal text-[#3B4324] text-balance">
+                <motion.h1
+                  initial={{
+                    opacity: 0,
+                    y: prefersReducedMotion ? 0 : 10,
+                    scale: prefersReducedMotion ? 1 : 0.97,
+                  }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ duration: 0.75, delay: 0.18 }}
+                  className="font-cover-display text-[46px] font-normal leading-[1.18] tracking-normal text-[#3B4324] text-balance"
+                >
                   {coupleTitle}
-                </h1>
+                </motion.h1>
 
-                <p className="font-cover-headline text-[18px] font-semibold leading-[24px] tracking-[0.25px] text-[#3B4324] tabular-nums">
-                  {config.couple.shortDate}
-                </p>
+                <motion.div
+                  initial={{ opacity: 0, scaleX: 0.4 }}
+                  animate={{ opacity: 1, scaleX: 1 }}
+                  transition={{ duration: 0.65, delay: 0.28 }}
+                  className="flex items-center gap-2.5"
+                >
+                  <span className="h-px w-8 bg-[#8B9375]/60" />
+                  <p className="font-cover-headline text-[17px] font-semibold leading-[24px] tracking-[1.4px] text-[#3B4324] tabular-nums">
+                    {config.couple.shortDate}
+                  </p>
+                  <span className="h-px w-8 bg-[#8B9375]/60" />
+                </motion.div>
 
-                <div className="flex flex-col items-center gap-1 pt-1">
-                  <p className="font-cover-body text-[12px] font-normal leading-[18px] tracking-[0.25px] text-[#534E40] text-pretty">
-                    Acara kami akan lebih khidmat dengan kehadiran
+                <motion.div
+                  initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.65, delay: 0.34 }}
+                  className="mt-3 flex flex-col items-center gap-1"
+                >
+                  <p className="font-cover-body text-[12px] font-normal leading-[18px] tracking-[0.4px] text-[#534E40] text-pretty">
+                    Kepada Yth.
                   </p>
                   <p
-                    className="font-cover-headline text-[18px] font-semibold italic leading-[24px] tracking-[0.25px] text-[#3B4324]"
+                    className="font-cover-headline text-[20px] font-semibold italic leading-[26px] tracking-[0.25px] text-[#3B4324]"
                     title={guestName}
                   >
                     {truncateText(guestName, 28)}
                   </p>
-                </div>
+                  <p className="mt-0.5 max-w-[260px] font-cover-body text-[11px] font-normal leading-[16px] tracking-[0.2px] text-[#534E40]/85 text-pretty">
+                    Acara kami akan lebih khidmat dengan kehadiran Anda
+                  </p>
+                </motion.div>
 
-                <button
-                  type="button"
-                  onClick={handleOpenClick}
-                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-[#3A4A1C] px-8 py-2.5 font-cover-body text-[14px] font-bold leading-[20px] tracking-[0.5px] text-white transition-all duration-150 ease-out hover:opacity-90 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A4A1C]"
+                <motion.div
+                  initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.65, delay: 0.44 }}
+                  className="pt-3"
                 >
-                  <MailOpen className="h-4 w-4" aria-hidden="true" />
-                  <span>Buka Undangan</span>
-                </button>
+                  <button
+                    type="button"
+                    onClick={handleOpenClick}
+                    className="group inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#5D7035] via-[#475825] to-[#3A4A1C] px-8 py-3 font-cover-body text-[13px] font-bold uppercase leading-[20px] tracking-[1.2px] text-white shadow-[0_10px_24px_rgba(58,74,28,0.24)] ring-1 ring-white/25 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_14px_28px_rgba(58,74,28,0.32)] active:translate-y-0 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A4A1C]"
+                  >
+                    <MailOpen
+                      className="h-4 w-4 transition-transform duration-300 group-hover:-rotate-6"
+                      aria-hidden="true"
+                    />
+                    <span>Buka Undangan</span>
+                  </button>
+                </motion.div>
               </div>
             </motion.section>
-          </main>
+          </motion.main>
         </motion.div>
       )}
     </AnimatePresence>

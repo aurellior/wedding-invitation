@@ -47,26 +47,26 @@ export default function EventSchedule({
           </p>
         </motion.div>
 
-        {/* Soft Botanical Sage Event Card */}
+        {/* Soft Botanical Olive-Sage Event Card (Synced with Stitch) */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.05 }}
-          className="flex w-full flex-col items-center gap-6 rounded-3xl border border-[#3A4A1C]/20 bg-[#D6EAAC]/70 p-6 text-[#131F00]"
+          className="flex w-full flex-col items-center gap-6 rounded-3xl border border-[#8D9B5E]/30 bg-[#A9B67D]/45 p-6 text-[#3B4324]"
         >
           <div className="flex flex-col items-center gap-1.5">
             <Calendar
               className="h-5 w-5 text-[#3A4A1C]"
               aria-hidden="true"
             />
-            <h2 className="font-cover-display text-[32px] font-normal leading-[40px] text-[#131F00]">
+            <h2 className="font-cover-display text-[32px] font-normal leading-[40px] text-[#3B4324]">
               {config.couple.weddingDateDisplay}
             </h2>
           </div>
 
           <div
-            className="h-px w-16 bg-[#3A4A1C]/20"
+            className="h-px w-16 bg-[#8D9B5E]/30"
             aria-hidden="true"
           />
 
@@ -74,7 +74,7 @@ export default function EventSchedule({
             {config.events.map((event: WeddingEventDetail, idx: number) => (
               <div
                 key={event.id}
-                className="flex flex-col items-center justify-between gap-2 rounded-2xl border border-[#3A4A1C]/15 bg-[#FBF9F4]/85 p-4"
+                className="flex flex-col items-center justify-between gap-2 rounded-2xl border border-[#8D9B5E]/25 bg-[#FBF9F4]/85 p-4"
               >
                 <div className="flex flex-col items-center gap-1">
                   {idx === 0 ? (
@@ -88,7 +88,7 @@ export default function EventSchedule({
                       aria-hidden="true"
                     />
                   )}
-                  <h3 className="font-cover-headline text-[18px] font-semibold leading-[24px] tracking-[0.25px] text-[#131F00]">
+                  <h3 className="font-cover-headline text-[18px] font-semibold leading-[24px] tracking-[0.25px] text-[#3B4324]">
                     {event.title}
                   </h3>
                   <p className="font-cover-body text-[12px] font-normal leading-[18px] tracking-[0.25px] text-[#534E40] tabular-nums">

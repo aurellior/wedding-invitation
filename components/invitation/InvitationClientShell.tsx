@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { Eye, ArrowLeft } from "lucide-react";
 import CoverOverlay from "@/components/invitation/CoverOverlay";
+import IntroHeroSection from "@/components/invitation/IntroHeroSection";
 import AudioController from "@/components/invitation/AudioController";
 import {
   DEFAULT_WEDDING_CONFIG,
@@ -53,7 +54,7 @@ export default function InvitationClientShell({
           </div>
         )}
 
-        {/* Full-Screen Gatefold Cover Overlay (Mobile-Only Frame) */}
+        {/* Full-Screen Matched-World Cover Overlay (Mobile-Only Frame) */}
         <CoverOverlay
           guestName={guestName}
           guestCategory={guestCategory}
@@ -62,6 +63,9 @@ export default function InvitationClientShell({
           onOpenInvitation={() => setIsCoverOpen(true)}
           config={config}
         />
+
+        {/* Cinematic 2.5D Pullback Intro Hero (Triggers when cover dissolves) */}
+        <IntroHeroSection isOpened={isCoverOpen} config={config} />
 
         {/* Main Invitation Content */}
         <div>{children}</div>
