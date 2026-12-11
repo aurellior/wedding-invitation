@@ -10,6 +10,7 @@ import { hasPreviewAccess } from "@/lib/supabase/server";
 import type { Guest } from "@/types/wedding";
 import InvitationClientShell from "@/components/invitation/InvitationClientShell";
 import CountdownSection from "@/components/invitation/CountdownSection";
+import GallerySection from "@/components/invitation/GallerySection";
 import EventSchedule from "@/components/invitation/EventSchedule";
 import RsvpForm from "@/components/invitation/RsvpForm";
 import WishWall from "@/components/invitation/WishWall";
@@ -285,13 +286,16 @@ export default async function InvitationPage({
           </div>
         </section>
 
-        {/* 4. Acara & Lokasi */}
+        {/* 4. Galeri Foto */}
+        <GallerySection />
+
+        {/* 5. Acara & Lokasi */}
         <EventSchedule config={config} />
 
-        {/* 5. Countdown */}
+        {/* 6. Countdown */}
         <CountdownSection targetIso={config.couple.weddingDateIso} />
 
-        {/* 6. RSVP (Strict Invite-Only) */}
+        {/* 7. RSVP (Strict Invite-Only) */}
         <RsvpForm
           guestName={displayGuestName}
           registeredGuest={effectiveGuest}
@@ -299,17 +303,17 @@ export default async function InvitationPage({
           isPreviewMode={isPreviewMode}
         />
 
-        {/* 7. Ucapan & Doa Restu (Live Realtime Wish Wall) */}
+        {/* 8. Ucapan & Doa Restu (Live Realtime Wish Wall) */}
         <WishWall
           initialWishes={wishes}
           defaultSenderName={displayGuestName}
           registeredGuest={publicSafeGuest}
         />
 
-        {/* 8. Tanda Terima Kasih */}
+        {/* 9. Tanda Terima Kasih */}
         <GiftSection config={config} />
 
-        {/* 9. Penutup & Kami Yang Berbahagia */}
+        {/* 10. Penutup & Kami Yang Berbahagia */}
         <section
           id="penutup"
           aria-label="Penutup"
@@ -362,7 +366,7 @@ export default async function InvitationPage({
           </p>
         </section>
 
-        {/* 10. Footer */}
+        {/* 11. Footer */}
         <footer className="flex flex-col items-center gap-4 bg-[#3A4A1C] px-6 pb-24 pt-12 text-center text-white">
           <p className="max-w-prose font-cover-body text-[12px] font-normal leading-[18px] tracking-[0.25px] text-white/90 text-pretty">
             Kesan yang mendalam akan terukir di hati kami, diiringi ucapan
