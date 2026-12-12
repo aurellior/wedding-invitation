@@ -9,6 +9,7 @@ import {
   GALLERY_ALBUM_META,
   GALLERY_ALBUM_ORDER,
 } from "@/lib/config/gallery-defaults";
+import { ScrollReveal } from "@/components/invitation/ScrollReveal";
 import type { GalleryPhotoRecord } from "@/types/wedding";
 
 export interface GallerySectionProps {
@@ -254,11 +255,8 @@ export default function GallerySection({
         aria-label="Galeri Foto"
         className="flex flex-col gap-8 overflow-hidden bg-[#FBF9F4] px-6 py-12"
       >
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.55 }}
+        <ScrollReveal
+          variant="fade-up"
           className="flex flex-col items-center gap-2 text-center"
         >
           <span className="font-cover-body text-[11px] font-bold uppercase leading-[16px] tracking-[1.5px] text-[#534E40]">
@@ -267,17 +265,23 @@ export default function GallerySection({
           <p className="max-w-prose font-cover-body text-[14px] font-normal leading-[22px] tracking-[0.15px] text-[#534E40] text-pretty">
             Potret kehangatan dari setiap langkah kami menuju hari bahagia.
           </p>
-        </motion.div>
+        </ScrollReveal>
 
         {albums.map((album, albumIdx) => (
-          <GalleryRow
+          <ScrollReveal
             key={album.id}
-            album={album}
-            albumIndex={albumIdx}
-            onSelectPhoto={(aIdx, pIdx) =>
-              setActiveLightbox({ albumIndex: aIdx, photoIndex: pIdx })
-            }
-          />
+            variant="fade-up"
+            delay={albumIdx * 0.08}
+            className="w-full"
+          >
+            <GalleryRow
+              album={album}
+              albumIndex={albumIdx}
+              onSelectPhoto={(aIdx, pIdx) =>
+                setActiveLightbox({ albumIndex: aIdx, photoIndex: pIdx })
+              }
+            />
+          </ScrollReveal>
         ))}
       </section>
 

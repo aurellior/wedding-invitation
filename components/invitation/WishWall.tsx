@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Send, CheckCircle2, Clock, AlertCircle } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { formatDateId, truncateText } from "@/lib/utils/format";
+import { ScrollReveal } from "@/components/invitation/ScrollReveal";
 import type { Guest, WishRecord } from "@/types/wedding";
 
 export interface WishWallProps {
@@ -167,11 +168,8 @@ export default function WishWall({
       aria-label="Ucapan dan Doa Restu"
       className="flex flex-col items-center gap-6 border-t border-[#C6C8B9]/40 bg-[#F5F3EE] px-6 py-12 text-center"
     >
-      <motion.div
-        initial={{ opacity: 0, y: 14 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
+      <ScrollReveal
+        variant="fade-up"
         className="flex flex-col items-center gap-2"
       >
         <span className="font-cover-body text-[11px] font-bold uppercase leading-[16px] tracking-[1.5px] text-[#534E40]">
@@ -181,11 +179,12 @@ export default function WishWall({
           Kirimkan untaian doa dan harapan tulus Anda untuk mengiringi langkah
           awal kehidupan rumah tangga kami.
         </p>
-      </motion.div>
+      </ScrollReveal>
 
       <div className="flex w-full flex-col gap-4">
         {/* Wish Submission Form */}
-        <form
+        <ScrollReveal variant="fade-up" delay={0.06} className="w-full">
+          <form
           onSubmit={handleSubmit}
           className="flex w-full flex-col gap-4 rounded-2xl border border-[#C6C8B9] bg-[#FBF9F4] p-6 text-left"
         >
@@ -281,10 +280,12 @@ export default function WishWall({
             <Send className="h-4 w-4" aria-hidden="true" />
             <span>{isSubmitting ? "Mengirim..." : "Kirim Doa Restu"}</span>
           </button>
-        </form>
+          </form>
+        </ScrollReveal>
 
         {/* Scrollable Wishes Feed */}
-        <div className="flex w-full flex-col rounded-2xl border border-[#C6C8B9] bg-[#FBF9F4] p-5 text-left">
+        <ScrollReveal variant="fade-up" delay={0.12} className="w-full">
+          <div className="flex w-full flex-col rounded-2xl border border-[#C6C8B9] bg-[#FBF9F4] p-5 text-left">
           <div className="flex items-center justify-between border-b border-[#C6C8B9]/60 pb-3">
             <h3 className="font-cover-headline text-[18px] font-semibold text-[#3B4324]">
               Untaian Doa
@@ -349,8 +350,9 @@ export default function WishWall({
                 untuk mempelai!
               </div>
             )}
+            </div>
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

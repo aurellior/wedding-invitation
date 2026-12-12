@@ -16,6 +16,12 @@ import EventSchedule from "@/components/invitation/EventSchedule";
 import RsvpForm from "@/components/invitation/RsvpForm";
 import WishWall from "@/components/invitation/WishWall";
 import GiftSection from "@/components/invitation/GiftSection";
+import {
+  ScrollParallax,
+  ScrollReveal,
+  ScrollStagger,
+  ScrollStaggerItem,
+} from "@/components/invitation/ScrollReveal";
 
 export const dynamic = "force-dynamic";
 
@@ -109,31 +115,48 @@ export default async function InvitationPage({
           aria-label="Salam Pembuka"
           className="flex flex-col items-center bg-[#FBF9F4] px-6 py-12 text-center"
         >
-          <div className="flex w-full flex-col items-center gap-4 rounded-3xl border border-[#C6C8B9] bg-[#F5F3EE] px-6 py-8 text-center">
-            <p className="font-cover-headline text-[18px] font-semibold italic leading-[24px] tracking-[0.25px] text-[#3B4324]">
-              Assalamu&apos;alaikum warahmatullahi wabarakatuh
-            </p>
+          <ScrollReveal variant="fade-up" duration={0.7} className="w-full">
+            <ScrollStagger
+              staggerDelay={0.09}
+              className="flex w-full flex-col items-center gap-4 rounded-3xl border border-[#C6C8B9] bg-[#F5F3EE] px-6 py-8 text-center"
+            >
+              <ScrollStaggerItem>
+                <p className="font-cover-headline text-[18px] font-semibold italic leading-[24px] tracking-[0.25px] text-[#3B4324]">
+                  Assalamu&apos;alaikum warahmatullahi wabarakatuh
+                </p>
+              </ScrollStaggerItem>
 
-            <div className="h-px w-12 bg-[#C6C8B9]" aria-hidden="true" />
+              <ScrollStaggerItem
+                variant="divider-x"
+                aria-hidden={true}
+                className="h-px w-12 bg-[#C6C8B9]"
+              />
 
-            {config.quote.arabic?.trim() && (
-              <p
-                dir="rtl"
-                lang="ar"
-                className="font-arabic max-w-prose text-[22px] font-normal leading-[2.1] text-[#3B4324]"
-              >
-                {config.quote.arabic}
-              </p>
-            )}
+              {config.quote.arabic?.trim() && (
+                <ScrollStaggerItem>
+                  <p
+                    dir="rtl"
+                    lang="ar"
+                    className="font-arabic max-w-prose text-[22px] font-normal leading-[2.1] text-[#3B4324]"
+                  >
+                    {config.quote.arabic}
+                  </p>
+                </ScrollStaggerItem>
+              )}
 
-            <blockquote className="max-w-prose font-cover-headline text-[17px] font-normal leading-[26px] tracking-[0.1px] text-[#534E40] text-pretty">
-              &ldquo;{config.quote.translation}&rdquo;
-            </blockquote>
+              <ScrollStaggerItem>
+                <blockquote className="max-w-prose font-cover-headline text-[17px] font-normal leading-[26px] tracking-[0.1px] text-[#534E40] text-pretty">
+                  &ldquo;{config.quote.translation}&rdquo;
+                </blockquote>
+              </ScrollStaggerItem>
 
-            <span className="font-cover-body text-[12px] font-normal leading-[18px] tracking-[0.25px] text-[#534E40]">
-              ({config.quote.source})
-            </span>
-          </div>
+              <ScrollStaggerItem>
+                <span className="font-cover-body text-[12px] font-normal leading-[18px] tracking-[0.25px] text-[#534E40]">
+                  ({config.quote.source})
+                </span>
+              </ScrollStaggerItem>
+            </ScrollStagger>
+          </ScrollReveal>
         </section>
 
         {/* 2. Mempelai */}
@@ -142,7 +165,10 @@ export default async function InvitationPage({
           aria-label="Mempelai"
           className="flex flex-col items-center gap-6 bg-[#FBF9F4] px-6 py-12 text-center"
         >
-          <div className="flex flex-col items-center gap-2">
+          <ScrollReveal
+            variant="fade-up"
+            className="flex flex-col items-center gap-2"
+          >
             <span className="font-cover-body text-[11px] font-bold uppercase leading-[16px] tracking-[1.5px] text-[#534E40]">
               MEMPELAI
             </span>
@@ -150,21 +176,26 @@ export default async function InvitationPage({
               Dua hati tertaut dalam ikatan suci pernikahan, dengan rasa syukur
               yang tak terhingga atas berkah dan karunia Allah SWT.
             </p>
-          </div>
+          </ScrollReveal>
 
-          {/* Bride's veil train extends canvas width on the right (~47.3%–97.4% vs groom ~6.2%–45.4%); shift +4.5% so couple's visual midpoint (~45.5%) aligns with section center */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/kholis%20vela.webp"
-            alt={`Ilustrasi Mempelai ${coupleSignature} dalam busana pengantin Jawa`}
-            width={1112}
-            height={1600}
-            className="h-auto w-56 translate-x-[4.5%] object-contain"
-          />
+          {/* Bride's veil train extends canvas width on the right (~47.3%–97.4% vs groom ~6.2%–45.4%); keep translate-x-[4.5%] intact inside ScrollReveal wrapper */}
+          <ScrollReveal variant="fade-scale" delay={0.08} duration={0.75}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/kholis%20vela.webp"
+              alt={`Ilustrasi Mempelai ${coupleSignature} dalam busana pengantin Jawa`}
+              width={1112}
+              height={1600}
+              className="h-auto w-56 translate-x-[4.5%] object-contain"
+            />
+          </ScrollReveal>
 
-          <div className="grid w-full grid-cols-1 items-center gap-4">
+          <ScrollStagger
+            staggerDelay={0.1}
+            className="grid w-full grid-cols-1 items-center gap-4"
+          >
             {/* Bride */}
-            <div className="flex flex-col items-center gap-1">
+            <ScrollStaggerItem className="flex flex-col items-center gap-1">
               <h2 className="font-cover-headline text-[22px] font-semibold italic leading-[28px] tracking-[0.25px] text-[#3B4324] text-balance">
                 {config.couple.bride.fullName}
               </h2>
@@ -172,14 +203,16 @@ export default async function InvitationPage({
                 {config.couple.bride.childOrder} {config.couple.bride.fatherName}{" "}
                 &amp; {config.couple.bride.motherName}
               </p>
-            </div>
+            </ScrollStaggerItem>
 
-            <span className="font-cover-display text-[32px] font-normal leading-[36px] text-[#534E40]">
-              &amp;
-            </span>
+            <ScrollStaggerItem variant="fade-scale">
+              <span className="font-cover-display text-[32px] font-normal leading-[36px] text-[#534E40]">
+                &amp;
+              </span>
+            </ScrollStaggerItem>
 
             {/* Groom */}
-            <div className="flex flex-col items-center gap-1">
+            <ScrollStaggerItem className="flex flex-col items-center gap-1">
               <h2 className="font-cover-headline text-[22px] font-semibold italic leading-[28px] tracking-[0.25px] text-[#3B4324] text-balance">
                 {config.couple.groom.fullName}
               </h2>
@@ -187,8 +220,8 @@ export default async function InvitationPage({
                 {config.couple.groom.childOrder} {config.couple.groom.fatherName}{" "}
                 &amp; {config.couple.groom.motherName}
               </p>
-            </div>
-          </div>
+            </ScrollStaggerItem>
+          </ScrollStagger>
         </section>
 
         {/* 3. Cerita Kami (Framed by Watercolor Foliage & Masjid) */}
@@ -197,23 +230,32 @@ export default async function InvitationPage({
           aria-label="Cerita Kami"
           className="relative w-full overflow-hidden bg-[#F5F3EE]"
         >
-          {/* Top Watercolor Foliage */}
+          {/* Top Watercolor Foliage with Gentle Scroll Parallax */}
           <div className="relative h-44 w-full overflow-hidden">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/Artboard%201.webp"
-              alt=""
-              aria-hidden="true"
-              className="h-full w-full object-cover object-top"
-            />
+            <ScrollParallax
+              distance={12}
+              className="relative h-full w-full"
+              innerClassName="h-full w-full scale-[1.16]"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/Artboard%201.webp"
+                alt=""
+                aria-hidden="true"
+                className="h-full w-full object-cover object-top"
+              />
+            </ScrollParallax>
             <div
               aria-hidden="true"
-              className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#F5F3EE] to-transparent"
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-16 bg-gradient-to-t from-[#F5F3EE] to-transparent"
             />
           </div>
 
           <div className="relative z-10 -mt-12 flex flex-col items-center gap-6 px-6 pb-6 text-center">
-            <div className="flex flex-col items-center gap-2">
+            <ScrollReveal
+              variant="fade-up"
+              className="flex flex-col items-center gap-2"
+            >
               <span className="font-cover-body text-[11px] font-bold uppercase leading-[16px] tracking-[1.5px] text-[#534E40]">
                 CERITA KAMI
               </span>
@@ -221,83 +263,95 @@ export default async function InvitationPage({
                 Dua orang yang udah kenal satu sama lain sejak SMA. Sebatas
                 kenal nama. Saling tatap pun mata enggan singgah lama.
               </p>
-            </div>
+            </ScrollReveal>
 
             {/* 3 Story Milestones */}
             <div className="grid w-full grid-cols-1 gap-6">
               {/* Milestone 1: SMA */}
-              <article className="flex flex-col items-center gap-2 rounded-2xl border border-[#C6C8B9]/40 bg-[#FBF9F4] p-6 text-center">
-                <div className="relative h-24 w-44">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="/images/kholisSMA.webp"
-                    alt="Ilustrasi Kholis masa SMA"
-                    className="absolute inset-0 h-full w-full object-contain"
-                  />
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="/images/velaSMA.webp"
-                    alt="Ilustrasi Vela masa SMA"
-                    className="absolute inset-0 h-full w-full object-contain"
-                  />
-                </div>
-                <h3 className="font-cover-headline text-[18px] font-semibold leading-[24px] tracking-[0.25px] text-[#3B4324]">
-                  SMA
-                </h3>
-                <p className="font-cover-body text-[12px] font-normal leading-[18px] tracking-[0.25px] text-[#534E40] text-pretty">
-                  Sudah saling kenal, namun hanya sebatas nama.
-                </p>
-              </article>
+              <ScrollReveal variant="fade-up" delay={0.04} className="w-full">
+                <article className="flex flex-col items-center gap-2 rounded-2xl border border-[#C6C8B9]/40 bg-[#FBF9F4] p-6 text-center">
+                  <div className="relative h-24 w-44">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="/images/kholisSMA.webp"
+                      alt="Ilustrasi Kholis masa SMA"
+                      className="absolute inset-0 h-full w-full object-contain"
+                    />
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="/images/velaSMA.webp"
+                      alt="Ilustrasi Vela masa SMA"
+                      className="absolute inset-0 h-full w-full object-contain"
+                    />
+                  </div>
+                  <h3 className="font-cover-headline text-[18px] font-semibold leading-[24px] tracking-[0.25px] text-[#3B4324]">
+                    SMA
+                  </h3>
+                  <p className="font-cover-body text-[12px] font-normal leading-[18px] tracking-[0.25px] text-[#534E40] text-pretty">
+                    Sudah saling kenal, namun hanya sebatas nama.
+                  </p>
+                </article>
+              </ScrollReveal>
 
               {/* Milestone 2: Kampus */}
-              <article className="flex flex-col items-center gap-2 rounded-2xl border border-[#C6C8B9]/40 bg-[#FBF9F4] p-6 text-center">
-                <div className="flex h-28 w-48 items-center justify-center overflow-hidden">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="/images/undip.webp"
-                    alt="Ilustrasi Patung Diponegoro Undip"
-                    className="h-full w-full translate-y-[25%] scale-[2.25] object-contain"
-                  />
-                </div>
-                <h3 className="font-cover-headline text-[18px] font-semibold leading-[24px] tracking-[0.25px] text-[#3B4324]">
-                  Kampus
-                </h3>
-                <p className="font-cover-body text-[12px] font-normal leading-[18px] tracking-[0.25px] text-[#534E40] text-pretty">
-                  Di Undip, dunia kami masih berjalan sendiri-sendiri dengan
-                  ketertarikan yang bertolak belakang.
-                </p>
-              </article>
+              <ScrollReveal variant="fade-up" delay={0.08} className="w-full">
+                <article className="flex flex-col items-center gap-2 rounded-2xl border border-[#C6C8B9]/40 bg-[#FBF9F4] p-6 text-center">
+                  <div className="flex h-28 w-48 items-center justify-center overflow-hidden">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="/images/undip.webp"
+                      alt="Ilustrasi Patung Diponegoro Undip"
+                      className="h-full w-full translate-y-[25%] scale-[2.25] object-contain"
+                    />
+                  </div>
+                  <h3 className="font-cover-headline text-[18px] font-semibold leading-[24px] tracking-[0.25px] text-[#3B4324]">
+                    Kampus
+                  </h3>
+                  <p className="font-cover-body text-[12px] font-normal leading-[18px] tracking-[0.25px] text-[#534E40] text-pretty">
+                    Di Undip, dunia kami masih berjalan sendiri-sendiri dengan
+                    ketertarikan yang bertolak belakang.
+                  </p>
+                </article>
+              </ScrollReveal>
 
               {/* Milestone 3: Bandung */}
-              <article className="flex flex-col items-center gap-2 rounded-2xl border border-[#C6C8B9]/40 bg-[#FBF9F4] p-6 text-center">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/images/kholis-vela1.webp"
-                  alt="Ilustrasi Kholis dan Vela di Bandung"
-                  className="h-24 w-auto object-contain"
-                />
-                <h3 className="font-cover-headline text-[18px] font-semibold leading-[24px] tracking-[0.25px] text-[#3B4324]">
-                  Bandung
-                </h3>
-                <p className="font-cover-body text-[12px] font-normal leading-[18px] tracking-[0.25px] text-[#534E40] text-pretty">
-                  Akhirnya kami saling mengenal di kota orang, dan kini menuju
-                  pernikahan.
-                </p>
-              </article>
+              <ScrollReveal variant="fade-up" delay={0.12} className="w-full">
+                <article className="flex flex-col items-center gap-2 rounded-2xl border border-[#C6C8B9]/40 bg-[#FBF9F4] p-6 text-center">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/kholis-vela1.webp"
+                    alt="Ilustrasi Kholis dan Vela di Bandung"
+                    className="h-24 w-auto object-contain"
+                  />
+                  <h3 className="font-cover-headline text-[18px] font-semibold leading-[24px] tracking-[0.25px] text-[#3B4324]">
+                    Bandung
+                  </h3>
+                  <p className="font-cover-body text-[12px] font-normal leading-[18px] tracking-[0.25px] text-[#534E40] text-pretty">
+                    Akhirnya kami saling mengenal di kota orang, dan kini menuju
+                    pernikahan.
+                  </p>
+                </article>
+              </ScrollReveal>
             </div>
           </div>
 
-          {/* Bottom Watercolor Masjid Divider */}
+          {/* Bottom Watercolor Masjid Divider with Gentle Scroll Parallax */}
           <div className="relative h-44 w-full overflow-hidden">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/masjid%20watercolor.webp"
-              alt="Ilustrasi cat air Pendopo Masjid Mangunharjo"
-              className="h-full w-full object-cover object-bottom"
-            />
+            <ScrollParallax
+              distance={12}
+              className="relative h-full w-full"
+              innerClassName="h-full w-full scale-[1.16]"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/masjid%20watercolor.webp"
+                alt="Ilustrasi cat air Pendopo Masjid Mangunharjo"
+                className="h-full w-full object-cover object-bottom"
+              />
+            </ScrollParallax>
             <div
               aria-hidden="true"
-              className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#F5F3EE] to-transparent"
+              className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-16 bg-gradient-to-b from-[#F5F3EE] to-transparent"
             />
           </div>
         </section>
@@ -335,19 +389,28 @@ export default async function InvitationPage({
           aria-label="Penutup"
           className="relative flex flex-col items-center gap-8 overflow-hidden bg-[#FBF9F4] px-6 py-12 text-center"
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/masjid%20watercolor.webp"
-            alt=""
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-auto w-full opacity-35 mix-blend-multiply"
-          />
+          <ScrollParallax
+            distance={10}
+            className="pointer-events-none absolute inset-x-0 bottom-0"
+            innerClassName="w-full translate-y-2.5"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/masjid%20watercolor.webp"
+              alt=""
+              aria-hidden="true"
+              className="h-auto w-full opacity-35 mix-blend-multiply"
+            />
+          </ScrollParallax>
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#FBF9F4] via-[#FBF9F4]/65 to-[#FBF9F4]/20"
           />
 
-          <div className="relative z-10 flex flex-col items-center gap-2">
+          <ScrollReveal
+            variant="fade-up"
+            className="relative z-10 flex flex-col items-center gap-2"
+          >
             <span className="font-cover-body text-[11px] font-bold uppercase leading-[16px] tracking-[1.5px] text-[#534E40]">
               PENUTUP
             </span>
@@ -359,9 +422,13 @@ export default async function InvitationPage({
             <p className="pt-1 font-cover-headline text-[18px] font-semibold italic leading-[24px] tracking-[0.25px] text-[#3B4324]">
               Wassalamu&apos;alaikum warahmatullahi wabarakatuh
             </p>
-          </div>
+          </ScrollReveal>
 
-          <div className="relative z-10 flex flex-col items-center gap-2">
+          <ScrollReveal
+            variant="fade-up"
+            delay={0.08}
+            className="relative z-10 flex flex-col items-center gap-2"
+          >
             <span className="font-cover-body text-[11px] font-bold uppercase leading-[16px] tracking-[1.5px] text-[#534E40]">
               KAMI YANG BERBAHAGIA
             </span>
@@ -375,25 +442,36 @@ export default async function InvitationPage({
                 {config.couple.groom.motherName}
               </p>
             </div>
-          </div>
+          </ScrollReveal>
 
-          <p className="relative z-10 pb-8 font-cover-display text-[32px] font-normal leading-[40px] text-[#3B4324]">
-            {coupleSignature}
-          </p>
+          <ScrollReveal
+            variant="fade-scale"
+            delay={0.14}
+            className="relative z-10 pb-8"
+          >
+            <p className="font-cover-display text-[32px] font-normal leading-[40px] text-[#3B4324]">
+              {coupleSignature}
+            </p>
+          </ScrollReveal>
         </section>
 
         {/* 11. Footer */}
         <footer className="flex flex-col items-center gap-4 bg-[#3A4A1C] px-6 pb-24 pt-12 text-center text-white">
-          <p className="max-w-prose font-cover-body text-[12px] font-normal leading-[18px] tracking-[0.25px] text-white/90 text-pretty">
-            Kesan yang mendalam akan terukir di hati kami, diiringi ucapan
-            terima kasih atas doa dan kehadiran Bapak/Ibu/Saudara/i.
-          </p>
-          <p className="font-cover-display text-[32px] font-normal leading-[40px] text-white">
-            {coupleSignature}
-          </p>
-          <span className="font-cover-body text-[12px] font-normal leading-[18px] tracking-[0.25px] text-white/90 tabular-nums">
-            {config.couple.shortDate}
-          </span>
+          <ScrollReveal
+            variant="fade-up"
+            className="flex flex-col items-center gap-4"
+          >
+            <p className="max-w-prose font-cover-body text-[12px] font-normal leading-[18px] tracking-[0.25px] text-white/90 text-pretty">
+              Kesan yang mendalam akan terukir di hati kami, diiringi ucapan
+              terima kasih atas doa dan kehadiran Bapak/Ibu/Saudara/i.
+            </p>
+            <p className="font-cover-display text-[32px] font-normal leading-[40px] text-white">
+              {coupleSignature}
+            </p>
+            <span className="font-cover-body text-[12px] font-normal leading-[18px] tracking-[0.25px] text-white/90 tabular-nums">
+              {config.couple.shortDate}
+            </span>
+          </ScrollReveal>
         </footer>
       </main>
     </InvitationClientShell>

@@ -8,6 +8,7 @@ import CoverOverlay, {
 } from "@/components/invitation/CoverOverlay";
 import IntroHeroSection from "@/components/invitation/IntroHeroSection";
 import AudioController from "@/components/invitation/AudioController";
+import { ScrollProgressBar } from "@/components/invitation/ScrollReveal";
 import {
   DEFAULT_WEDDING_CONFIG,
   type WeddingContentConfig,
@@ -135,6 +136,9 @@ export default function InvitationClientShell({
           onOpenInvitation={handleOpenInvitation}
           config={config}
         />
+
+        {/* Delicate Top Scroll Progress Indicator (Active after cover opens) */}
+        <ScrollProgressBar visible={isCoverOpen} />
 
         {/* Cinematic 2.5D Pullback Intro Hero (Triggers when cover dissolves) */}
         <IntroHeroSection isOpened={isCoverOpen} config={config} />

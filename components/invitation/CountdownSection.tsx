@@ -1,7 +1,11 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import {
+  ScrollReveal,
+  ScrollStagger,
+  ScrollStaggerItem,
+} from "@/components/invitation/ScrollReveal";
 
 interface TimeLeft {
   days: number;
@@ -62,21 +66,24 @@ export default function CountdownSection({ targetIso }: CountdownSectionProps) {
       aria-label="Countdown"
       className="flex w-full flex-col items-center justify-center gap-4 border-b border-[#C6C8B9]/40 bg-[#F5F3EE] px-6 py-12 text-center"
     >
-      <motion.div
-        initial={{ opacity: 0, y: 14 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-40px" }}
-        transition={{ duration: 0.6 }}
-        className="flex flex-col items-center gap-4"
-      >
-        <span className="font-cover-body text-[11px] font-bold uppercase leading-[16px] tracking-[1.5px] text-[#534E40]">
-          COUNTDOWN
-        </span>
+      <div className="flex flex-col items-center gap-4">
+        <ScrollReveal variant="fade-up">
+          <span className="font-cover-body text-[11px] font-bold uppercase leading-[16px] tracking-[1.5px] text-[#534E40]">
+            COUNTDOWN
+          </span>
+        </ScrollReveal>
 
-        <div className="flex items-start justify-center gap-2 tabular-nums">
+        <ScrollStagger
+          staggerDelay={0.08}
+          delay={0.06}
+          className="flex items-start justify-center gap-2 tabular-nums"
+        >
           {units.map((unit, idx) => (
             <React.Fragment key={unit.label}>
-              <div className="flex min-w-12 flex-col items-center gap-1">
+              <ScrollStaggerItem
+                variant="fade-scale"
+                className="flex min-w-12 flex-col items-center gap-1"
+              >
                 <span
                   className={`font-cover-headline text-[28px] font-semibold leading-[34px] tracking-[0.5px] ${
                     unit.isAccent ? "text-[#BA1A1A]" : "text-[#3B4324]"
@@ -87,16 +94,19 @@ export default function CountdownSection({ targetIso }: CountdownSectionProps) {
                 <span className="font-cover-body text-[11px] font-bold uppercase leading-[16px] tracking-[1.5px] text-[#534E40]">
                   {unit.label}
                 </span>
-              </div>
+              </ScrollStaggerItem>
               {idx < units.length - 1 && (
-                <span className="font-cover-headline text-[28px] font-semibold leading-[34px] text-[#3B4324]">
+                <ScrollStaggerItem
+                  variant="fade"
+                  className="font-cover-headline text-[28px] font-semibold leading-[34px] text-[#3B4324]"
+                >
                   :
-                </span>
+                </ScrollStaggerItem>
               )}
             </React.Fragment>
           ))}
-        </div>
-      </motion.div>
+        </ScrollStagger>
+      </div>
     </section>
   );
 }

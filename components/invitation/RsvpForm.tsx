@@ -11,6 +11,7 @@ import {
   RefreshCw,
 } from "lucide-react";
 import { truncateText } from "@/lib/utils/format";
+import { ScrollReveal } from "@/components/invitation/ScrollReveal";
 import type { AttendanceStatus, Guest, RsvpRecord } from "@/types/wedding";
 
 export interface RsvpFormProps {
@@ -141,11 +142,8 @@ export default function RsvpForm({
       aria-label="RSVP"
       className="flex flex-col items-center gap-4 bg-[#F5F3EE] px-6 py-12 text-center"
     >
-      <motion.div
-        initial={{ opacity: 0, y: 14 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
+      <ScrollReveal
+        variant="fade-up"
         className="flex flex-col items-center gap-2"
       >
         <h2 className="font-cover-headline text-[28px] font-semibold leading-[34px] tracking-[0.5px] text-[#3B4324]">
@@ -154,15 +152,9 @@ export default function RsvpForm({
         <p className="max-w-prose font-cover-body text-[14px] font-normal leading-[22px] tracking-[0.15px] text-[#534E40] text-pretty">
           Mohon konfirmasi kehadiran Anda melalui formulir berikut.
         </p>
-      </motion.div>
+      </ScrollReveal>
 
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6, delay: 0.08 }}
-        className="w-full"
-      >
+      <ScrollReveal variant="fade-scale" delay={0.08} className="w-full">
         {registeredGuest ? (
           <AnimatePresence mode="wait">
             {savedRsvp && !isEditing ? (
@@ -372,7 +364,7 @@ export default function RsvpForm({
             </p>
           </div>
         )}
-      </motion.div>
+      </ScrollReveal>
     </section>
   );
 }
