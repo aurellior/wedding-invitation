@@ -250,7 +250,7 @@ export default function RsvpForm({
                     value={truncateText(registeredGuest.name, 28)}
                     title={registeredGuest.name}
                     readOnly
-                    className="w-full cursor-not-allowed truncate rounded-lg border border-[#C6C8B9] bg-[#F5F3EE] px-4 py-2 font-cover-body text-[14px] font-bold text-[#3B4324] focus:outline-none"
+                    className="w-full cursor-not-allowed truncate rounded-lg border border-[#C6C8B9] bg-[#F5F3EE] px-4 py-2 font-cover-body text-[16px] font-bold leading-[22px] text-[#3B4324] focus:outline-none sm:text-[14px]"
                   />
                 </div>
 
@@ -268,7 +268,7 @@ export default function RsvpForm({
                     onChange={(e) =>
                       handleStatusChange(e.target.value as AttendanceStatus)
                     }
-                    className="w-full rounded-lg border border-[#C6C8B9] bg-[#FBF9F4] px-4 py-2 font-cover-body text-[14px] text-[#3B4324] focus:border-[#3A4A1C] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3A4A1C]/40"
+                    className="w-full rounded-lg border border-[#C6C8B9] bg-[#FBF9F4] px-4 py-2 font-cover-body text-[16px] leading-[22px] text-[#3B4324] focus:border-[#3A4A1C] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3A4A1C]/40 sm:text-[14px]"
                   >
                     <option value="hadir">Hadir</option>
                     <option value="tidak_hadir">Berhalangan</option>
@@ -294,7 +294,7 @@ export default function RsvpForm({
                       id="rsvp-pax"
                       value={pax}
                       onChange={(e) => setPax(Number(e.target.value))}
-                      className="w-full rounded-lg border border-[#C6C8B9] bg-[#FBF9F4] px-4 py-2 font-cover-body text-[14px] text-[#3B4324] focus:border-[#3A4A1C] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3A4A1C]/40"
+                      className="w-full rounded-lg border border-[#C6C8B9] bg-[#FBF9F4] px-4 py-2 font-cover-body text-[16px] leading-[22px] text-[#3B4324] focus:border-[#3A4A1C] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3A4A1C]/40 sm:text-[14px]"
                     >
                       {paxOptions.map((num) => (
                         <option key={num} value={num}>
@@ -320,7 +320,7 @@ export default function RsvpForm({
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="Tulis ucapan atau catatan untuk kedua mempelai"
-                    className="w-full rounded-lg border border-[#C6C8B9] bg-[#FBF9F4] px-4 py-2 font-cover-body text-[14px] text-[#3B4324] placeholder:text-[#76786C] focus:border-[#3A4A1C] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3A4A1C]/40"
+                    className="w-full rounded-lg border border-[#C6C8B9] bg-[#FBF9F4] px-4 py-2 font-cover-body text-[16px] leading-[22px] text-[#3B4324] placeholder:text-[#76786C] focus:border-[#3A4A1C] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3A4A1C]/40 sm:text-[14px]"
                   />
                 </div>
 

@@ -215,7 +215,7 @@ export default function WishWall({
               readOnly={Boolean(registeredGuest)}
               onChange={(e) => setSenderName(e.target.value)}
               placeholder="Nama lengkap Anda / Keluarga"
-              className={`w-full rounded-lg border border-[#C6C8B9] px-4 py-2 font-cover-body text-[14px] text-[#3B4324] placeholder:text-[#76786C] focus:border-[#3A4A1C] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3A4A1C]/40 ${
+              className={`w-full rounded-lg border border-[#C6C8B9] px-4 py-2 font-cover-body text-[16px] leading-[22px] text-[#3B4324] placeholder:text-[#76786C] focus:border-[#3A4A1C] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3A4A1C]/40 sm:text-[14px] ${
                 registeredGuest
                   ? "cursor-not-allowed bg-[#F5F3EE] font-bold"
                   : "bg-[#FBF9F4]"
@@ -242,7 +242,7 @@ export default function WishWall({
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Tuliskan doa dan harapan terbaik untuk kedua mempelai..."
-              className="w-full rounded-lg border border-[#C6C8B9] bg-[#FBF9F4] px-4 py-2 font-cover-body text-[14px] text-[#3B4324] placeholder:text-[#76786C] focus:border-[#3A4A1C] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3A4A1C]/40"
+              className="w-full rounded-lg border border-[#C6C8B9] bg-[#FBF9F4] px-4 py-2 font-cover-body text-[16px] leading-[22px] text-[#3B4324] placeholder:text-[#76786C] focus:border-[#3A4A1C] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3A4A1C]/40 sm:text-[14px]"
             />
           </div>
 

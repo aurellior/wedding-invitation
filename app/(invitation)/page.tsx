@@ -336,25 +336,39 @@ export default async function InvitationPage({
           </div>
 
           {/* Bottom Watercolor Masjid Divider with Gentle Scroll Parallax */}
-          <div className="relative h-44 w-full overflow-hidden">
-            <ScrollParallax
-              distance={12}
-              className="relative h-full w-full"
-              innerClassName="relative -top-4 h-[calc(100%+32px)] w-full"
+          <div className="relative -mt-4 h-52 w-full overflow-hidden">
+            <div
+              className="relative h-full w-full overflow-hidden mix-blend-multiply"
+              style={{
+                WebkitMaskImage:
+                  "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 8%, rgba(0,0,0,0.06) 14%, rgba(0,0,0,0.23) 21%, rgba(0,0,0,0.5) 27%, rgba(0,0,0,0.77) 33%, rgba(0,0,0,0.94) 40%, rgba(0,0,0,1) 46%)",
+                maskImage:
+                  "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 8%, rgba(0,0,0,0.06) 14%, rgba(0,0,0,0.23) 21%, rgba(0,0,0,0.5) 27%, rgba(0,0,0,0.77) 33%, rgba(0,0,0,0.94) 40%, rgba(0,0,0,1) 46%)",
+              }}
             >
-              {/* Mosque pinnacle in masjid watercolor.webp sits at ~44.6% X (left of 50%); anchor 44.6% X to container center with 116% width to prevent horizontal edge gaps */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/masjid%20watercolor.webp"
-                alt="Ilustrasi cat air Pendopo Masjid Mangunharjo"
-                width={1600}
-                height={1112}
-                className="absolute bottom-0 left-1/2 h-auto w-[116%] max-w-none -translate-x-[44.6%] select-none"
-              />
-            </ScrollParallax>
+              <ScrollParallax
+                distance={12}
+                className="relative h-full w-full"
+                innerClassName="relative -top-4 h-[calc(100%+32px)] w-full"
+              >
+                {/* Mosque pinnacle in masjid watercolor.webp sits at ~44.6% X (left of 50%); anchor 44.6% X to container center with 116% width to prevent horizontal edge gaps */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/masjid%20watercolor.webp"
+                  alt="Ilustrasi cat air Pendopo Masjid Mangunharjo"
+                  width={1600}
+                  height={1112}
+                  className="absolute bottom-0 left-1/2 h-auto w-[116%] max-w-none -translate-x-[44.6%] select-none brightness-[1.08] contrast-[1.06]"
+                />
+              </ScrollParallax>
+            </div>
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-16 bg-gradient-to-b from-[#F5F3EE] to-transparent"
+              className="pointer-events-none absolute inset-x-0 -top-px z-[1] h-14"
+              style={{
+                background:
+                  "linear-gradient(to bottom, #F5F3EE 0%, rgba(245,243,238,0.82) 35%, rgba(245,243,238,0) 100%)",
+              }}
             />
           </div>
         </section>
