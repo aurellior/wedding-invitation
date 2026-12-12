@@ -330,9 +330,13 @@ export default function GuestManagementClient({
     );
     const normalizedPhone = normalizeIndonesianPhone(guest.phone);
 
+    const normalizedMessage = message.replace(/\r\n/g, "\n");
+    const encodedMessage = encodeURIComponent(normalizedMessage);
+
+    // Use api.whatsapp.com/send directly so UTF-8 4-byte emojis survive redirect on mobile WhatsApp
     const waUrl = normalizedPhone
-      ? `https://wa.me/${normalizedPhone}?text=${encodeURIComponent(message)}`
-      : `https://wa.me/?text=${encodeURIComponent(message)}`;
+      ? `https://api.whatsapp.com/send?phone=${encodeURIComponent(normalizedPhone)}&text=${encodedMessage}`
+      : `https://api.whatsapp.com/send?text=${encodedMessage}`;
 
     window.open(waUrl, "_blank", "noopener,noreferrer");
 
