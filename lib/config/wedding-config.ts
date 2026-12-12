@@ -1,3 +1,5 @@
+import type { StorySectionConfig } from "@/types/wedding";
+
 export interface BankAccount {
   id: string;
   bankName: string;
@@ -40,6 +42,7 @@ export interface WeddingContentConfig {
     translation: string;
     source: string;
   };
+  story?: StorySectionConfig;
   events: WeddingEventDetail[];
   gifts: {
     accounts: BankAccount[];
@@ -78,6 +81,82 @@ export const DEFAULT_WHATSAPP_TEMPLATE = [
   "*{mempelai_pria} & {mempelai_wanita}*",
 ].join("\n");
 
+export const DEFAULT_STORY_SECTION: StorySectionConfig = {
+  eyebrow: "CERITA KAMI",
+  intro:
+    "Dari dua orang asing yang sempat berpapasan, hingga dipertemukan takdir menuju babak baru.",
+  milestones: [
+    {
+      id: "masa-sma",
+      era: "Masa SMA",
+      subtitle: "Sebatas tau tanpa kenal",
+      description:
+        "Berada di bawah atap almamater yang sama di sudut kabupaten Magelang, langkah kami mungkin pernah berpapasan di setapak jalan sekolah. Namun saat itu, kami hanyalah dua orang asing yang belum ditakdirkan untuk saling mengenal.",
+      asset: {
+        layout: "layered",
+        items: [
+          {
+            src: "/images/kholisSMA.webp",
+            alt: "Ilustrasi Kholis masa SMA",
+            width: 1400,
+            height: 973,
+          },
+          {
+            src: "/images/velaSMA.webp",
+            alt: "Ilustrasi Vela masa SMA",
+            width: 1400,
+            height: 973,
+          },
+        ],
+      },
+    },
+    {
+      id: "masa-kuliah",
+      era: "Masa Kuliah",
+      subtitle:
+        "Pertemanan & lingkungan yang sama namun tak pernah saling sapa",
+      description:
+        "Ternyata takdir kembali mendekatkan jarak. Kami menempuh pendidikan di lingkungan kampus yang sama, bahkan dikelilingi lingkaran pertemanan yang serupa. Anehnya, semesta masih menyimpan rapat perkenalan kami tetap tanpa sapa, tanpa interaksi.",
+      asset: {
+        layout: "framed-zoom",
+        items: [
+          {
+            src: "/images/undip.webp",
+            alt: "Ilustrasi Patung Diponegoro Undip",
+            width: 1400,
+            height: 973,
+          },
+        ],
+      },
+    },
+    {
+      id: "bandung",
+      era: "Bandung",
+      subtitle: "Di kota orang asing",
+      description:
+        "Hingga akhirnya, di tanah perantauan, Bandung menjadi saksi bertemunya dua garis takdir yang selama ini sejajar. Di kota ini kami mulai berinteraksi, bertukar cerita, dan menyadari bahwa orang yang selama ini dicari ternyata pernah berada begitu dekat.",
+      asset: {
+        layout: "single",
+        items: [
+          {
+            src: "/images/kholis-vela1.webp",
+            alt: "Ilustrasi Kholis dan Vela di Bandung",
+            width: 1392,
+            height: 685,
+          },
+        ],
+      },
+    },
+    {
+      id: "hari-ini",
+      era: "Hari Ini",
+      description:
+        "Dari dua orang asing di masa lalu, kini kami siap mengikat janji untuk berjalan beriringan. Dengan restu kedua orang tua, kami memantapkan hati memulai babak baru sebagai keluarga.",
+      highlight: true,
+    },
+  ],
+};
+
 export const DEFAULT_WEDDING_CONFIG: WeddingContentConfig = {
   couple: {
     groom: {
@@ -105,6 +184,7 @@ export const DEFAULT_WEDDING_CONFIG: WeddingContentConfig = {
       "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.",
     source: "QS. Ar-Rum: 21",
   },
+  story: DEFAULT_STORY_SECTION,
   events: [
     {
       id: "akad",
@@ -195,6 +275,24 @@ export function mergeWithDefaultConfig(
       ...DEFAULT_WEDDING_CONFIG.quote,
       ...(partial.quote ?? {}),
     },
+    story:
+      partial.story &&
+      Array.isArray(partial.story.milestones) &&
+      partial.story.milestones.length > 0
+        ? {
+            eyebrow: partial.story.eyebrow ?? DEFAULT_STORY_SECTION.eyebrow,
+            intro: partial.story.intro ?? DEFAULT_STORY_SECTION.intro,
+            milestones: partial.story.milestones.map((milestone) => ({
+              ...milestone,
+              asset: milestone.asset
+                ? {
+                    layout: milestone.asset.layout,
+                    items: milestone.asset.items.map((item) => ({ ...item })),
+                  }
+                : undefined,
+            })),
+          }
+        : structuredClone(DEFAULT_STORY_SECTION),
     events:
       Array.isArray(partial.events) && partial.events.length > 0
         ? partial.events.map((ev, idx) => ({

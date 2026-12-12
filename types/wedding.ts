@@ -63,3 +63,32 @@ export interface GalleryPhotoRecord {
   created_at: string;
 }
 
+export type StoryAssetLayout = "single" | "layered" | "framed-zoom";
+
+export interface StoryAssetItem {
+  src: string;
+  alt: string;
+  width?: number;
+  height?: number;
+}
+
+export interface StoryAssetGroup {
+  layout: StoryAssetLayout;
+  items: StoryAssetItem[];
+}
+
+export interface StoryMilestone {
+  id: string;
+  era: string;
+  subtitle?: string;
+  description: string;
+  asset?: StoryAssetGroup;
+  highlight?: boolean;
+}
+
+export interface StorySectionConfig {
+  eyebrow: string;
+  intro?: string;
+  milestones: StoryMilestone[];
+}
+
