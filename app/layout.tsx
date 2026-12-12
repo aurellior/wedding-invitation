@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import {
+  Amiri,
   Cormorant,
   Cormorant_Garamond,
   Great_Vibes,
@@ -63,6 +64,12 @@ const ptSans = PT_Sans({
   variable: "--font-pt-sans",
 });
 
+const amiri = Amiri({
+  subsets: ["arabic", "latin"],
+  weight: ["400", "700"],
+  variable: "--font-arabic",
+});
+
 export async function generateMetadata(): Promise<Metadata> {
   const config = await getWeddingConfig();
   return {
@@ -79,7 +86,7 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${cormorant.variable} ${jakarta.variable} ${playfair.variable} ${raleway.variable} ${splineMono.variable} ${greatVibes.variable} ${cormorantCover.variable} ${ptSans.variable} antialiased`}
+      className={`${cormorant.variable} ${jakarta.variable} ${playfair.variable} ${raleway.variable} ${splineMono.variable} ${greatVibes.variable} ${cormorantCover.variable} ${ptSans.variable} ${amiri.variable} antialiased`}
     >
       <body className="min-h-screen bg-[#FAF7F2] text-[#222624] selection:bg-[#C5A059]/30 selection:text-[#243830]">
         {children}

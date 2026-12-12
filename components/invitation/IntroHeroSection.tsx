@@ -195,13 +195,13 @@ export default function IntroHeroSection({
         }}
         className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-[54%] min-h-[360px] origin-bottom overflow-hidden will-change-transform"
       >
-        {/* Mosque pinnacle in masjid watercolor.png sits at ~44.6% X (left of 50%); anchor 44.6% X to viewport center */}
+        {/* Mosque pinnacle in masjid watercolor.webp sits at ~44.6% X (left of 50%); anchor 44.6% X to viewport center */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/masjid%20watercolor.png"
+          src="/images/masjid%20watercolor.webp"
           alt=""
-          width={2360}
-          height={1640}
+          width={1600}
+          height={1112}
           fetchPriority="high"
           className="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-[44.6%] select-none mix-blend-multiply"
         />
@@ -245,7 +245,7 @@ export default function IntroHeroSection({
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/images/watercolor%20leaves.png"
+            src="/images/watercolor%20leaves.webp"
             alt=""
             className="max-w-none select-none"
             style={{
@@ -295,7 +295,7 @@ export default function IntroHeroSection({
           <div className="h-full w-full -scale-x-100">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/watercolor%20leaves.png"
+              src="/images/watercolor%20leaves.webp"
               alt=""
               className="max-w-none select-none"
               style={{

@@ -107,19 +107,33 @@ export default async function InvitationPage({
         <section
           id="salam"
           aria-label="Salam Pembuka"
-          className="flex flex-col items-center gap-4 bg-[#FBF9F4] px-6 py-12 text-center"
+          className="flex flex-col items-center bg-[#FBF9F4] px-6 py-12 text-center"
         >
-          <p className="font-cover-headline text-[18px] font-semibold italic leading-[24px] tracking-[0.25px] text-[#3B4324]">
-            Assalamu&apos;alaikum warahmatullahi wabarakatuh
-          </p>
+          <div className="flex w-full flex-col items-center gap-4 rounded-3xl border border-[#C6C8B9] bg-[#F5F3EE] px-6 py-8 text-center">
+            <p className="font-cover-headline text-[18px] font-semibold italic leading-[24px] tracking-[0.25px] text-[#3B4324]">
+              Assalamu&apos;alaikum warahmatullahi wabarakatuh
+            </p>
 
-          <blockquote className="max-w-prose font-cover-headline text-[17px] font-normal leading-[26px] tracking-[0.1px] text-[#3B4324] text-pretty">
-            &ldquo;{config.quote.translation}&rdquo;
-          </blockquote>
+            <div className="h-px w-12 bg-[#C6C8B9]" aria-hidden="true" />
 
-          <span className="font-cover-body text-[12px] font-normal leading-[18px] tracking-[0.25px] text-[#534E40]">
-            ({config.quote.source})
-          </span>
+            {config.quote.arabic?.trim() && (
+              <p
+                dir="rtl"
+                lang="ar"
+                className="font-arabic max-w-prose text-[22px] font-normal leading-[2.1] text-[#3B4324]"
+              >
+                {config.quote.arabic}
+              </p>
+            )}
+
+            <blockquote className="max-w-prose font-cover-headline text-[17px] font-normal leading-[26px] tracking-[0.1px] text-[#534E40] text-pretty">
+              &ldquo;{config.quote.translation}&rdquo;
+            </blockquote>
+
+            <span className="font-cover-body text-[12px] font-normal leading-[18px] tracking-[0.25px] text-[#534E40]">
+              ({config.quote.source})
+            </span>
+          </div>
         </section>
 
         {/* 2. Mempelai */}
@@ -141,10 +155,10 @@ export default async function InvitationPage({
           {/* Bride's veil train extends canvas width on the right (~47.3%–97.4% vs groom ~6.2%–45.4%); shift +4.5% so couple's visual midpoint (~45.5%) aligns with section center */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/images/kholis%20vela.png"
+            src="/images/kholis%20vela.webp"
             alt={`Ilustrasi Mempelai ${coupleSignature} dalam busana pengantin Jawa`}
-            width={1640}
-            height={2360}
+            width={1112}
+            height={1600}
             className="h-auto w-56 translate-x-[4.5%] object-contain"
           />
 
@@ -187,7 +201,7 @@ export default async function InvitationPage({
           <div className="relative h-44 w-full overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/Artboard%201.png"
+              src="/images/Artboard%201.webp"
               alt=""
               aria-hidden="true"
               className="h-full w-full object-cover object-top"
@@ -216,13 +230,13 @@ export default async function InvitationPage({
                 <div className="relative h-24 w-44">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/images/kholisSMA.png"
+                    src="/images/kholisSMA.webp"
                     alt="Ilustrasi Kholis masa SMA"
                     className="absolute inset-0 h-full w-full object-contain"
                   />
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/images/velaSMA.png"
+                    src="/images/velaSMA.webp"
                     alt="Ilustrasi Vela masa SMA"
                     className="absolute inset-0 h-full w-full object-contain"
                   />
@@ -240,7 +254,7 @@ export default async function InvitationPage({
                 <div className="flex h-28 w-48 items-center justify-center overflow-hidden">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/images/undip.png"
+                    src="/images/undip.webp"
                     alt="Ilustrasi Patung Diponegoro Undip"
                     className="h-full w-full translate-y-[25%] scale-[2.25] object-contain"
                   />
@@ -258,7 +272,7 @@ export default async function InvitationPage({
               <article className="flex flex-col items-center gap-2 rounded-2xl border border-[#C6C8B9]/40 bg-[#FBF9F4] p-6 text-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/images/kholis-vela1.png"
+                  src="/images/kholis-vela1.webp"
                   alt="Ilustrasi Kholis dan Vela di Bandung"
                   className="h-24 w-auto object-contain"
                 />
@@ -277,7 +291,7 @@ export default async function InvitationPage({
           <div className="relative h-44 w-full overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/masjid%20watercolor.png"
+              src="/images/masjid%20watercolor.webp"
               alt="Ilustrasi cat air Pendopo Masjid Mangunharjo"
               className="h-full w-full object-cover object-bottom"
             />
@@ -323,7 +337,7 @@ export default async function InvitationPage({
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/images/masjid%20watercolor.png"
+            src="/images/masjid%20watercolor.webp"
             alt=""
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 bottom-0 h-auto w-full opacity-35 mix-blend-multiply"

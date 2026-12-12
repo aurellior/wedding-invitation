@@ -41,6 +41,10 @@
   .font-cover-mono {
     font-family: var(--font-spline-mono), monospace;
   }
+
+  .font-arabic {
+    font-family: var(--font-arabic), "Amiri", "Traditional Arabic", serif;
+  }
 }
 
 /* Custom delicate scrollbar */

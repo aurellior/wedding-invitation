@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -19,6 +19,8 @@ import {
   Users,
   Sparkles,
   AlertCircle,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import type {
   Guest,
@@ -43,6 +45,40 @@ const CATEGORIES: GuestCategory[] = [
   "Rekan Kerja",
   "Umum",
 ];
+
+const GUESTS_PER_PAGE = 10;
+
+function getPaginationItems(
+  currentPage: number,
+  totalPages: number
+): (number | "ellipsis")[] {
+  if (totalPages <= 7) {
+    return Array.from({ length: totalPages }, (_, idx) => idx + 1);
+  }
+  if (currentPage <= 4) {
+    return [1, 2, 3, 4, 5, "ellipsis", totalPages];
+  }
+  if (currentPage >= totalPages - 3) {
+    return [
+      1,
+      "ellipsis",
+      totalPages - 4,
+      totalPages - 3,
+      totalPages - 2,
+      totalPages - 1,
+      totalPages,
+    ];
+  }
+  return [
+    1,
+    "ellipsis",
+    currentPage - 1,
+    currentPage,
+    currentPage + 1,
+    "ellipsis",
+    totalPages,
+  ];
+}
 
 export { normalizeIndonesianPhone };
 
@@ -94,6 +130,7 @@ export default function GuestManagementClient({
   const [guests, setGuests] = useState<Guest[]>(initialGuests);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("Semua");
+  const [currentPage, setCurrentPage] = useState<number>(1);
   const [copiedGuestId, setCopiedGuestId] = useState<string | null>(null);
 
   // Modal state for Add / Edit Guest
@@ -132,6 +169,28 @@ export default function GuestManagementClient({
       return matchesCategory && matchesSearch;
     });
   }, [guests, searchQuery, selectedCategory]);
+
+  const totalFiltered = filteredGuests.length;
+  const totalPages = Math.max(1, Math.ceil(totalFiltered / GUESTS_PER_PAGE));
+  const effectivePage = Math.min(currentPage, totalPages);
+  const startIndex = (effectivePage - 1) * GUESTS_PER_PAGE;
+  const endIndex = Math.min(startIndex + GUESTS_PER_PAGE, totalFiltered);
+
+  const paginatedGuests = useMemo(
+    () => filteredGuests.slice(startIndex, startIndex + GUESTS_PER_PAGE),
+    [filteredGuests, startIndex]
+  );
+
+  const paginationItems = useMemo(
+    () => getPaginationItems(effectivePage, totalPages),
+    [effectivePage, totalPages]
+  );
+
+  useEffect(() => {
+    if (currentPage > totalPages) {
+      setCurrentPage(totalPages);
+    }
+  }, [currentPage, totalPages]);
 
   const openAddModal = () => {
     setEditingGuest(null);
@@ -205,6 +264,7 @@ export default function GuestManagementClient({
         }
         const created: Guest = json.data;
         setGuests((prev) => [created, ...prev]);
+        setCurrentPage(1);
       }
 
       setIsModalOpen(false);
@@ -374,7 +434,10 @@ export default function GuestManagementClient({
               <button
                 key={cat}
                 type="button"
-                onClick={() => setSelectedCategory(cat)}
+                onClick={() => {
+                  setSelectedCategory(cat);
+                  setCurrentPage(1);
+                }}
                 className={`px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${active
                   ? "bg-[#243830] text-[#FAF7F2] shadow-xs"
                   : "bg-[#FAF7F2] text-[#4A6358] hover:bg-[#F2ECE1] hover:text-[#243830]"
@@ -392,14 +455,20 @@ export default function GuestManagementClient({
           <input
             type="text"
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={(e) => {
+              setSearchQuery(e.target.value);
+              setCurrentPage(1);
+            }}
             placeholder="Cari nama tamu atau nomor WhatsApp..."
             className="w-full pl-10 pr-9 py-2.5 rounded-xl border border-[#E5D1A7] bg-[#FAF7F2]/60 text-xs text-[#222624] placeholder:text-[#4A6358]/60 focus:outline-none focus:ring-2 focus:ring-[#C5A059] focus:bg-white"
           />
           {searchQuery && (
             <button
               type="button"
-              onClick={() => setSearchQuery("")}
+              onClick={() => {
+                setSearchQuery("");
+                setCurrentPage(1);
+              }}
               aria-label="Reset pencarian"
               className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#4A6358] hover:text-[#243830] cursor-pointer"
             >
@@ -441,7 +510,7 @@ export default function GuestManagementClient({
                   </td>
                 </tr>
               ) : (
-                filteredGuests.map((guest) => {
+                paginatedGuests.map((guest) => {
                   const rsvp = rsvpByGuestId.get(guest.id);
                   const isCopied = copiedGuestId === guest.id;
                   const previewHref = `/?to=${encodeURIComponent(guest.name)}`;
@@ -596,6 +665,79 @@ export default function GuestManagementClient({
             </tbody>
           </table>
         </div>
+
+        {/* Pagination Bar (Max 10 Guests per Page) */}
+        {totalFiltered > 0 && (
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-[#E5D1A7]/60 bg-[#FAF7F2]/70 px-5 py-3.5">
+            <p className="text-xs text-[#4A6358] tabular-nums">
+              Menampilkan{" "}
+              <strong className="font-semibold text-[#243830]">
+                {startIndex + 1}–{endIndex}
+              </strong>{" "}
+              dari{" "}
+              <strong className="font-semibold text-[#243830]">
+                {totalFiltered}
+              </strong>{" "}
+              tamu
+            </p>
+
+            {totalPages > 1 && (
+              <nav
+                aria-label="Navigasi halaman daftar tamu"
+                className="flex flex-wrap items-center justify-center gap-1.5"
+              >
+                <button
+                  type="button"
+                  onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                  disabled={effectivePage <= 1}
+                  aria-label="Halaman sebelumnya"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#E5D1A7] bg-white text-[#243830] transition-colors hover:bg-[#F2ECE1] active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#243830]"
+                >
+                  <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                </button>
+
+                {paginationItems.map((item, idx) =>
+                  item === "ellipsis" ? (
+                    <span
+                      key={`ellipsis-${idx}`}
+                      aria-hidden="true"
+                      className="inline-flex h-9 min-w-7 items-center justify-center px-1 text-xs font-semibold text-[#4A6358]"
+                    >
+                      &hellip;
+                    </span>
+                  ) : (
+                    <button
+                      key={item}
+                      type="button"
+                      onClick={() => setCurrentPage(item)}
+                      aria-label={`Halaman ${item}`}
+                      aria-current={item === effectivePage ? "page" : undefined}
+                      className={`inline-flex h-9 min-w-9 items-center justify-center rounded-xl px-2.5 text-xs font-semibold tabular-nums transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#243830] ${
+                        item === effectivePage
+                          ? "bg-[#243830] text-[#FAF7F2] shadow-xs border border-[#243830]"
+                          : "border border-[#E5D1A7] bg-white text-[#243830] hover:bg-[#F2ECE1] hover:border-[#C5A059]"
+                      }`}
+                    >
+                      {item}
+                    </button>
+                  )
+                )}
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    setCurrentPage((p) => Math.min(totalPages, p + 1))
+                  }
+                  disabled={effectivePage >= totalPages}
+                  aria-label="Halaman berikutnya"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#E5D1A7] bg-white text-[#243830] transition-colors hover:bg-[#F2ECE1] active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#243830]"
+                >
+                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </nav>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Modal Tambah / Edit Tamu */}

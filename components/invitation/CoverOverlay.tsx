@@ -139,11 +139,11 @@ export default function CoverOverlay({
             className="relative mx-auto flex h-full w-full max-w-md items-stretch justify-center overflow-hidden bg-[#F5F3EE] shadow-[0_0_50px_rgba(58,74,28,0.12)]"
           >
             {/* Matched-world Watercolor Backdrop (matches starting scale of IntroHeroSection behind it) */}
-            {/* Mosque pinnacle in Artboard 1.png sits at ~47.1% X (slightly left of 50%); anchor 47.1% X to viewport center */}
+            {/* Mosque pinnacle in Artboard 1.webp sits at ~47.1% X (slightly left of 50%); anchor 47.1% X to viewport center */}
             <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/Artboard%201.png"
+                src="/images/Artboard%201.webp"
                 alt=""
                 width={1080}
                 height={1920}
