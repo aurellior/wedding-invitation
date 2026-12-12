@@ -288,7 +288,7 @@ export default function AudioController({
               initial={{ opacity: 0, y: 6, scale: 0.95 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 6, scale: 0.95 }}
-              className="pointer-events-none max-w-[230px] rounded-xl border border-[#C6C8B9] bg-[#FBF9F4]/95 px-3.5 py-2 text-right text-xs text-[#3B4324] shadow-lg backdrop-blur-md"
+              className="pointer-events-none max-w-[230px] rounded-xl border border-[#C6C8B9] bg-[#FBF9F4]/98 px-3.5 py-2 text-right text-xs text-[#3B4324] shadow-lg"
             >
               <p className="font-bold text-[#3A4A1C]">
                 {audioConfig.title}
@@ -302,7 +302,7 @@ export default function AudioController({
           )}
         </AnimatePresence>
 
-        <div className="flex items-center gap-1.5 rounded-full border border-[#C6C8B9] bg-[#FBF9F4]/95 p-1.5 text-[#3B4324] shadow-[0_8px_24px_rgba(58,74,28,0.18)] backdrop-blur-md">
+        <div className="flex items-center gap-1.5 rounded-full border border-[#C6C8B9] bg-[#FBF9F4]/98 p-1.5 text-[#3B4324] shadow-[0_8px_24px_rgba(58,74,28,0.18)]">
           <button
             type="button"
             onClick={toggleMute}

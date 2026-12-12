@@ -8,6 +8,7 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
+import { useIsLowEndDevice } from "@/lib/utils/device-performance";
 
 export const SCROLL_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -185,6 +186,7 @@ export function ScrollParallax({
 }: ScrollParallaxProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const prefersReducedMotion = useReducedMotion();
+  const isLowEndDevice = useIsLowEndDevice();
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -192,19 +194,16 @@ export function ScrollParallax({
   });
 
   const y = useTransform(scrollYProgress, [0, 1], [-distance, distance]);
+  const shouldParallax = !prefersReducedMotion && !isLowEndDevice;
 
   return (
     <div ref={containerRef} className={className}>
-      {prefersReducedMotion ? (
-        <div className={innerClassName}>{children}</div>
-      ) : (
-        <motion.div
-          style={{ y }}
-          className={`will-change-transform ${innerClassName ?? ""}`}
-        >
-          {children}
-        </motion.div>
-      )}
+      <motion.div
+        style={shouldParallax ? { y } : undefined}
+        className={`${shouldParallax ? "will-change-transform " : ""}${innerClassName ?? ""}`}
+      >
+        {children}
+      </motion.div>
     </div>
   );
 }

@@ -1,12 +1,13 @@
 "use client";
 
-import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import React, { useRef } from "react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import {
   DEFAULT_WEDDING_CONFIG,
   type WeddingContentConfig,
 } from "@/lib/config/wedding-config";
+import { useIsLowEndDevice } from "@/lib/utils/device-performance";
 
 export interface IntroHeroSectionProps {
   isOpened: boolean;
@@ -33,11 +34,13 @@ function DelicateButterfly({
   accentColor = "#E6DCBD",
   size = 30,
   flapDuration = 0.28,
+  isActive = true,
 }: {
   wingColor?: string;
   accentColor?: string;
   size?: number;
   flapDuration?: number;
+  isActive?: boolean;
 }) {
   return (
     <svg
@@ -46,17 +49,20 @@ function DelicateButterfly({
       viewBox="0 0 48 48"
       fill="none"
       aria-hidden="true"
-      className="drop-shadow-[0_2px_4px_rgba(58,74,28,0.18)]"
     >
       {/* Left wing */}
       <motion.g
         style={{ originX: "24px", originY: "24px" }}
-        animate={{ scaleX: [1, 0.24, 1] }}
-        transition={{
-          duration: flapDuration,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
+        animate={isActive ? { scaleX: [1, 0.24, 1] } : { scaleX: 1 }}
+        transition={
+          isActive
+            ? {
+                duration: flapDuration,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }
+            : { duration: 0.2 }
+        }
       >
         <path
           d="M23.5 23C19 14 9 9.5 6.5 16.5C4.5 22 13 26.5 22 25.5C15 27.5 11.5 34 16 37C19.5 39 23 32.5 23.5 26.5Z"
@@ -73,12 +79,16 @@ function DelicateButterfly({
       {/* Right wing */}
       <motion.g
         style={{ originX: "24px", originY: "24px" }}
-        animate={{ scaleX: [1, 0.24, 1] }}
-        transition={{
-          duration: flapDuration,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
+        animate={isActive ? { scaleX: [1, 0.24, 1] } : { scaleX: 1 }}
+        transition={
+          isActive
+            ? {
+                duration: flapDuration,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }
+            : { duration: 0.2 }
+        }
       >
         <path
           d="M24.5 23C29 14 39 9.5 41.5 16.5C43.5 22 35 26.5 26 25.5C33 27.5 36.5 34 32 37C28.5 39 25 32.5 24.5 26.5Z"
@@ -130,8 +140,18 @@ export default function IntroHeroSection({
   isOpened,
   config = DEFAULT_WEDDING_CONFIG,
 }: IntroHeroSectionProps) {
+  const heroRef = useRef<HTMLElement | null>(null);
+  const isHeroInView = useInView(heroRef, { margin: "100px 0px" });
   const prefersReducedMotion = useReducedMotion();
+  const isLowEndDevice = useIsLowEndDevice();
   const coupleTitle = `${config.couple.bride.nickname} & ${config.couple.groom.nickname}`;
+
+  // Pause all infinite ambient hero loops automatically once scrolled out of view
+  const isAmbientActive = isOpened && isHeroInView && !prefersReducedMotion;
+  const gpuHintClass = isOpened && isHeroInView ? "will-change-transform" : "";
+  const visibleBokeh = isLowEndDevice
+    ? AMBIENT_BOKEH.filter((_, idx) => idx % 2 === 0)
+    : AMBIENT_BOKEH;
 
   const handleScrollDown = () => {
     const salamEl = document.getElementById("salam");
@@ -142,6 +162,7 @@ export default function IntroHeroSection({
 
   return (
     <section
+      ref={heroRef}
       id="hero-intro"
       aria-label="Pembuka Undangan"
       className="relative flex h-[100svh] min-h-[640px] max-h-[920px] w-full flex-col items-center justify-center overflow-hidden bg-[#E7ECEB] text-center"
@@ -165,7 +186,7 @@ export default function IntroHeroSection({
           background:
             "radial-gradient(ellipse 90% 50% at 50% 24%, #F3F5F4 0%, #E7ECEB 48%, #ECEFE9 78%, #FBF9F4 100%)",
         }}
-        className="pointer-events-none absolute inset-0 z-0 will-change-transform"
+        className={`pointer-events-none absolute inset-0 z-0 ${gpuHintClass}`}
       />
 
       {/* PLANE 2: Single Midground Pendopo Masjid, Palms & Lower Foliage (2.5D Dolly-Out) */}
@@ -193,7 +214,7 @@ export default function IntroHeroSection({
           maskImage:
             "linear-gradient(to top, rgba(0,0,0,1) 66%, rgba(0,0,0,0) 100%)",
         }}
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-[54%] min-h-[360px] origin-bottom overflow-hidden will-change-transform"
+        className={`pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-[54%] min-h-[360px] origin-bottom overflow-hidden ${gpuHintClass}`}
       >
         {/* Mosque pinnacle in masjid watercolor.webp sits at ~44.6% X (left of 50%); anchor 44.6% X to viewport center */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -227,20 +248,22 @@ export default function IntroHeroSection({
           duration: prefersReducedMotion ? 0.01 : 2.25,
           ease: CINEMATIC_EASE,
         }}
-        className="pointer-events-none absolute -left-3 -top-3 z-[6] origin-top-left will-change-transform"
+        className={`pointer-events-none absolute -left-3 -top-3 z-[6] origin-top-left ${gpuHintClass}`}
       >
         <motion.div
           animate={
-            isOpened && !prefersReducedMotion
-              ? { rotate: [0, 1.8, -1.0, 0] }
-              : { rotate: 0 }
+            isAmbientActive ? { rotate: [0, 1.8, -1.0, 0] } : { rotate: 0 }
           }
-          transition={{
-            delay: 2.2,
-            duration: 7.5,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
+          transition={
+            isAmbientActive
+              ? {
+                  delay: 2.2,
+                  duration: 7.5,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }
+              : { duration: 0.3 }
+          }
           className="relative h-[196px] w-[195px] origin-top-left overflow-hidden"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -276,20 +299,22 @@ export default function IntroHeroSection({
           duration: prefersReducedMotion ? 0.01 : 2.25,
           ease: CINEMATIC_EASE,
         }}
-        className="pointer-events-none absolute -right-3 -top-3 z-[6] origin-top-right will-change-transform"
+        className={`pointer-events-none absolute -right-3 -top-3 z-[6] origin-top-right ${gpuHintClass}`}
       >
         <motion.div
           animate={
-            isOpened && !prefersReducedMotion
-              ? { rotate: [0, -1.6, 1.1, 0] }
-              : { rotate: 0 }
+            isAmbientActive ? { rotate: [0, -1.6, 1.1, 0] } : { rotate: 0 }
           }
-          transition={{
-            delay: 2.3,
-            duration: 8.2,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
+          transition={
+            isAmbientActive
+              ? {
+                  delay: 2.3,
+                  duration: 8.2,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }
+              : { duration: 0.3 }
+          }
           className="relative h-[196px] w-[195px] origin-top-right overflow-hidden"
         >
           <div className="h-full w-full -scale-x-100">
@@ -308,14 +333,14 @@ export default function IntroHeroSection({
         </motion.div>
       </motion.div>
 
-      {/* PLANE 4: Living Atmospheric Motion (Drifting Bokeh, Gliding Birds & Fluttering Butterflies) */}
-      {!prefersReducedMotion && isOpened && (
+      {/* PLANE 4: Living Atmospheric Motion (Auto-paused when hero scrolls out of view) */}
+      {isAmbientActive && (
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-[8] overflow-hidden"
         >
-          {/* Floating sunlight bokeh particles */}
-          {AMBIENT_BOKEH.map((dot) => (
+          {/* Floating sunlight bokeh particles (reduced to 5 on low-end devices) */}
+          {visibleBokeh.map((dot) => (
             <motion.span
               key={dot.id}
               style={{
@@ -381,12 +406,12 @@ export default function IntroHeroSection({
             <DistantBird size={15} />
           </motion.div>
 
-          {/* Fluttering Butterfly 1: Rises gracefully from lower-left toward upper-right */}
+          {/* Fluttering Butterfly 1: Pure GPU transform flight from lower-left toward upper-right */}
           <motion.div
-            initial={{ left: "14%", top: "78%", opacity: 0, rotate: 18, scale: 0.75 }}
+            initial={{ x: 0, y: 0, opacity: 0, rotate: 18, scale: 0.75 }}
             animate={{
-              left: ["14%", "34%", "54%", "76%", "92%"],
-              top: ["78%", "62%", "48%", "31%", "16%"],
+              x: [0, 78, 156, 240, 304],
+              y: [0, -110, -210, -330, -430],
               opacity: [0, 0.92, 0.95, 0.78, 0],
               rotate: [18, 28, 12, 24, 15],
               scale: [0.75, 1.0, 0.92, 0.86, 0.72],
@@ -398,22 +423,23 @@ export default function IntroHeroSection({
               repeatDelay: 6.5,
               ease: "easeInOut",
             }}
-            className="absolute"
+            className="absolute left-[14%] top-[78%]"
           >
             <DelicateButterfly
               wingColor="#96A46E"
               accentColor="#EFE7CC"
               size={30}
               flapDuration={0.25}
+              isActive={isAmbientActive}
             />
           </motion.div>
 
-          {/* Fluttering Butterfly 2: Rises gracefully from lower-right toward upper-left */}
+          {/* Fluttering Butterfly 2: Pure GPU transform flight from lower-right toward upper-left */}
           <motion.div
-            initial={{ left: "72%", top: "82%", opacity: 0, rotate: -22, scale: 0.7 }}
+            initial={{ x: 0, y: 0, opacity: 0, rotate: -22, scale: 0.7 }}
             animate={{
-              left: ["72%", "56%", "38%", "20%", "4%"],
-              top: ["82%", "66%", "52%", "34%", "20%"],
+              x: [0, -64, -134, -204, -268],
+              y: [0, -110, -210, -330, -420],
               opacity: [0, 0.88, 0.9, 0.72, 0],
               rotate: [-22, -14, -26, -18, -24],
               scale: [0.7, 0.92, 0.86, 0.8, 0.65],
@@ -425,13 +451,14 @@ export default function IntroHeroSection({
               repeatDelay: 7.2,
               ease: "easeInOut",
             }}
-            className="absolute"
+            className="absolute left-[72%] top-[82%]"
           >
             <DelicateButterfly
               wingColor="#B8A97C"
               accentColor="#F7F1DC"
               size={25}
               flapDuration={0.29}
+              isActive={isAmbientActive}
             />
           </motion.div>
         </div>
@@ -555,12 +582,16 @@ export default function IntroHeroSection({
         className="absolute bottom-4 left-1/2 z-[16] flex -translate-x-1/2 cursor-pointer items-center justify-center rounded-full p-2 text-[#3B4324]/85 transition-colors hover:text-[#3A4A1C] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3A4A1C]"
       >
         <motion.span
-          animate={prefersReducedMotion ? undefined : { y: [0, 5, 0] }}
-          transition={{
-            duration: 1.8,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
+          animate={isAmbientActive ? { y: [0, 5, 0] } : { y: 0 }}
+          transition={
+            isAmbientActive
+              ? {
+                  duration: 1.8,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }
+              : { duration: 0.2 }
+          }
         >
           <ChevronDown className="h-5 w-5" aria-hidden="true" />
         </motion.span>
