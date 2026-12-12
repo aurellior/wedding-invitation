@@ -62,9 +62,9 @@ function formatIndonesianDateDisplay(isoDate: string): string {
   const year = Number(match[1]);
   const month = Number(match[2]);
   const day = Number(match[3]);
-  const dateObj = new Date(year, month - 1, day);
+  const dateObj = new Date(Date.UTC(year, month - 1, day));
   if (Number.isNaN(dateObj.getTime())) return isoDate;
-  const dayName = INDONESIAN_DAYS[dateObj.getDay()];
+  const dayName = INDONESIAN_DAYS[dateObj.getUTCDay()];
   const monthName = INDONESIAN_MONTHS[month - 1];
   if (!dayName || !monthName) return isoDate;
   return `${dayName}, ${day} ${monthName} ${year}`;

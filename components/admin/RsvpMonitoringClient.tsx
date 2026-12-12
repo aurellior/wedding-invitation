@@ -23,7 +23,11 @@ import {
   type WeddingContentConfig,
 } from "@/lib/config/wedding-config";
 import { escapeCsvCell } from "@/lib/security/rate-limit";
-import { formatDateId, truncateText } from "@/lib/utils/format";
+import {
+  formatDateId,
+  formatDateStampWib,
+  truncateText,
+} from "@/lib/utils/format";
 import { AttendanceStatusBadge } from "./AttendanceStatusBadge";
 
 type FilterStatus =
@@ -189,9 +193,7 @@ export default function RsvpMonitoringClient({
       .replace(/[^a-z0-9]+/g, "-");
     const link = document.createElement("a");
     link.href = url;
-    link.download = `rekap-rsvp-${groomSlug}-${brideSlug}-${new Date()
-      .toISOString()
-      .slice(0, 10)}.csv`;
+    link.download = `rekap-rsvp-${groomSlug}-${brideSlug}-${formatDateStampWib()}.csv`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
