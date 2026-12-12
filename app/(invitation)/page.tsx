@@ -340,13 +340,16 @@ export default async function InvitationPage({
             <ScrollParallax
               distance={12}
               className="relative h-full w-full"
-              innerClassName="h-full w-full scale-[1.16]"
+              innerClassName="relative -top-4 h-[calc(100%+32px)] w-full"
             >
+              {/* Mosque pinnacle in masjid watercolor.webp sits at ~44.6% X (left of 50%); anchor 44.6% X to container center with 116% width to prevent horizontal edge gaps */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/images/masjid%20watercolor.webp"
                 alt="Ilustrasi cat air Pendopo Masjid Mangunharjo"
-                className="h-full w-full object-cover object-bottom"
+                width={1600}
+                height={1112}
+                className="absolute bottom-0 left-1/2 h-auto w-[116%] max-w-none -translate-x-[44.6%] select-none"
               />
             </ScrollParallax>
             <div
@@ -392,14 +395,17 @@ export default async function InvitationPage({
           <ScrollParallax
             distance={10}
             className="pointer-events-none absolute inset-x-0 bottom-0"
-            innerClassName="w-full translate-y-2.5"
+            innerClassName="w-full translate-y-3"
           >
+            {/* Mosque pinnacle in masjid watercolor.webp sits at ~44.6% X (left of 50%); anchor 44.6% X to section center with 116% width to prevent horizontal edge gaps */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/masjid%20watercolor.webp"
               alt=""
               aria-hidden="true"
-              className="h-auto w-full opacity-35 mix-blend-multiply"
+              width={1600}
+              height={1112}
+              className="relative left-1/2 block h-auto w-[116%] max-w-none -translate-x-[44.6%] select-none opacity-35 mix-blend-multiply"
             />
           </ScrollParallax>
           <div
